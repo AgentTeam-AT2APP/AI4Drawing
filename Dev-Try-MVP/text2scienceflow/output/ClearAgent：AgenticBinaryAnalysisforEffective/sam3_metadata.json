@@ -1,0 +1,117 @@
+{
+  "image_path": "./output/ClearAgent：AgenticBinaryAnalysisforEffective/ClearAgent：AgenticBinaryAnalysisforEffective_page1.png",
+  "image_size": {
+    "width": 2550,
+    "height": 3300
+  },
+  "total_elements": 1,
+  "by_group": {
+    "unknown": [
+      {
+        "id": 0,
+        "element_type": "picture",
+        "bbox": [
+          0,
+          0,
+          2550,
+          3300
+        ],
+        "score": 1.0,
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            2550,
+            0
+          ],
+          [
+            2550,
+            3300
+          ],
+          [
+            0,
+            3300
+          ]
+        ],
+        "layer_level": 5,
+        "has_xml": false,
+        "source_prompt": "fallback_no_sam3_model",
+        "source_group": "unknown"
+      }
+    ]
+  },
+  "by_type": {
+    "picture": [
+      {
+        "id": 0,
+        "element_type": "picture",
+        "bbox": [
+          0,
+          0,
+          2550,
+          3300
+        ],
+        "score": 1.0,
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            2550,
+            0
+          ],
+          [
+            2550,
+            3300
+          ],
+          [
+            0,
+            3300
+          ]
+        ],
+        "layer_level": 5,
+        "has_xml": false,
+        "source_prompt": "fallback_no_sam3_model",
+        "source_group": "unknown"
+      }
+    ]
+  },
+  "elements": [
+    {
+      "id": 0,
+      "element_type": "picture",
+      "bbox": [
+        0,
+        0,
+        2550,
+        3300
+      ],
+      "score": 1.0,
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          2550,
+          0
+        ],
+        [
+          2550,
+          3300
+        ],
+        [
+          0,
+          3300
+        ]
+      ],
+      "layer_level": 5,
+      "has_xml": false,
+      "source_prompt": "fallback_no_sam3_model",
+      "source_group": "unknown"
+    }
+  ]
+}

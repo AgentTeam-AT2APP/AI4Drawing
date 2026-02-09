@@ -1,0 +1,1007 @@
+{
+    "pdf_info": [
+        {
+            "preproc_blocks": [
+                {
+                    "type": "text",
+                    "bbox": [
+                        5,
+                        10,
+                        801,
+                        381
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                160,
+                                21,
+                                632,
+                                64
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        160,
+                                        21,
+                                        632,
+                                        64
+                                    ],
+                                    "score": 0.991,
+                                    "content": "Vulnerability Detection Pipeline",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 0
+                        },
+                        {
+                            "bbox": [
+                                201,
+                                72,
+                                748,
+                                104
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        201,
+                                        72,
+                                        268,
+                                        104
+                                    ],
+                                    "score": 0.985,
+                                    "content": "Static",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        363,
+                                        73,
+                                        484,
+                                        104
+                                    ],
+                                    "score": 0.999,
+                                    "content": "On-Demand",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        617,
+                                        72,
+                                        748,
+                                        104
+                                    ],
+                                    "score": 0.999,
+                                    "content": "Vulnerability",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 1
+                        },
+                        {
+                            "bbox": [
+                                177,
+                                96,
+                                749,
+                                127
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        177,
+                                        96,
+                                        293,
+                                        125
+                                    ],
+                                    "score": 0.999,
+                                    "content": "Translation",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        352,
+                                        96,
+                                        495,
+                                        127
+                                    ],
+                                    "score": 0.985,
+                                    "content": "Decompilation",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        616,
+                                        96,
+                                        749,
+                                        125
+                                    ],
+                                    "score": 0.97,
+                                    "content": "Identification",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 2
+                        },
+                        {
+                            "bbox": [
+                                620,
+                                123,
+                                793,
+                                157
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        620,
+                                        123,
+                                        793,
+                                        157
+                                    ],
+                                    "score": 0.93,
+                                    "content": "CWE-120: Buffer Copy",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 3
+                        },
+                        {
+                            "bbox": [
+                                35,
+                                141,
+                                758,
+                                173
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        35,
+                                        144,
+                                        99,
+                                        173
+                                    ],
+                                    "score": 0.996,
+                                    "content": "0101",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        178,
+                                        141,
+                                        263,
+                                        169
+                                    ],
+                                    "score": 0.935,
+                                    "content": "define i32",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        621,
+                                        145,
+                                        758,
+                                        173
+                                    ],
+                                    "score": 0.981,
+                                    "content": "without Checking",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 4
+                        },
+                        {
+                            "bbox": [
+                                36,
+                                159,
+                                723,
+                                218
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        36,
+                                        165,
+                                        118,
+                                        212
+                                    ],
+                                    "score": 0.971,
+                                    "content": "010101",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        179,
+                                        162,
+                                        261,
+                                        207
+                                    ],
+                                    "score": 0.894,
+                                    "content": "@main0 {",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        447,
+                                        159,
+                                        574,
+                                        218
+                                    ],
+                                    "score": 0.607,
+                                    "content": "inchar er.",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        620,
+                                        165,
+                                        723,
+                                        192
+                                    ],
+                                    "score": 0.979,
+                                    "content": "Size of Input",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 5
+                        },
+                        {
+                            "bbox": [
+                                37,
+                                205,
+                                703,
+                                231
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        37,
+                                        205,
+                                        117,
+                                        231
+                                    ],
+                                    "score": 0.999,
+                                    "content": "010101",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        192,
+                                        210,
+                                        214,
+                                        226
+                                    ],
+                                    "score": 0.611,
+                                    "content": "\"",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        619,
+                                        205,
+                                        703,
+                                        229
+                                    ],
+                                    "score": 0.994,
+                                    "content": "CWE-787:",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 6
+                        },
+                        {
+                            "bbox": [
+                                34,
+                                223,
+                                784,
+                                255
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        34,
+                                        223,
+                                        120,
+                                        255
+                                    ],
+                                    "score": 0.911,
+                                    "content": "010101",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        619,
+                                        223,
+                                        784,
+                                        249
+                                    ],
+                                    "score": 0.969,
+                                    "content": "Out-of-bounds Write",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 7
+                        },
+                        {
+                            "bbox": [
+                                41,
+                                254,
+                                716,
+                                307
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        41,
+                                        257,
+                                        113,
+                                        290
+                                    ],
+                                    "score": 0.998,
+                                    "content": "Binary",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        192,
+                                        261,
+                                        277,
+                                        289
+                                    ],
+                                    "score": 0.934,
+                                    "content": "LLVM IR",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        317,
+                                        257,
+                                        435,
+                                        282
+                                    ],
+                                    "score": 0.999,
+                                    "content": "On-Demand",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        460,
+                                        261,
+                                        560,
+                                        292
+                                    ],
+                                    "score": 0.988,
+                                    "content": "Pseudo-C",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        684,
+                                        254,
+                                        716,
+                                        307
+                                    ],
+                                    "score": 0.825,
+                                    "content": "↓",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 8
+                        },
+                        {
+                            "bbox": [
+                                45,
+                                279,
+                                540,
+                                315
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        45,
+                                        281,
+                                        107,
+                                        312
+                                    ],
+                                    "score": 0.996,
+                                    "content": "Input",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        303,
+                                        279,
+                                        446,
+                                        307
+                                    ],
+                                    "score": 0.999,
+                                    "content": "Decompilation",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        479,
+                                        286,
+                                        540,
+                                        315
+                                    ],
+                                    "score": 0.996,
+                                    "content": "Code",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 9
+                        },
+                        {
+                            "bbox": [
+                                631,
+                                314,
+                                765,
+                                346
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        631,
+                                        314,
+                                        765,
+                                        346
+                                    ],
+                                    "score": 0.998,
+                                    "content": "Vulnerability",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 10
+                        },
+                        {
+                            "bbox": [
+                                220,
+                                327,
+                                784,
+                                371
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        220,
+                                        327,
+                                        447,
+                                        360
+                                    ],
+                                    "score": 0.99,
+                                    "content": "Phased Strategy Design",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        614,
+                                        336,
+                                        784,
+                                        371
+                                    ],
+                                    "score": 0.984,
+                                    "content": "Detection Report",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 11
+                        }
+                    ],
+                    "index": 5.5
+                }
+            ],
+            "page_idx": 0,
+            "page_size": [
+                801,
+                386
+            ],
+            "discarded_blocks": [],
+            "para_blocks": [
+                {
+                    "type": "list",
+                    "bbox": [
+                        5,
+                        10,
+                        801,
+                        381
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                160,
+                                21,
+                                632,
+                                64
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        160,
+                                        21,
+                                        632,
+                                        64
+                                    ],
+                                    "score": 0.991,
+                                    "content": "Vulnerability Detection Pipeline",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 0,
+                            "is_list_end_line": true
+                        },
+                        {
+                            "bbox": [
+                                201,
+                                72,
+                                748,
+                                104
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        201,
+                                        72,
+                                        268,
+                                        104
+                                    ],
+                                    "score": 0.985,
+                                    "content": "Static",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        363,
+                                        73,
+                                        484,
+                                        104
+                                    ],
+                                    "score": 0.999,
+                                    "content": "On-Demand",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        617,
+                                        72,
+                                        748,
+                                        104
+                                    ],
+                                    "score": 0.999,
+                                    "content": "Vulnerability",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 1,
+                            "is_list_end_line": true
+                        },
+                        {
+                            "bbox": [
+                                177,
+                                96,
+                                749,
+                                127
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        177,
+                                        96,
+                                        293,
+                                        125
+                                    ],
+                                    "score": 0.999,
+                                    "content": "Translation",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        352,
+                                        96,
+                                        495,
+                                        127
+                                    ],
+                                    "score": 0.985,
+                                    "content": "Decompilation",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        616,
+                                        96,
+                                        749,
+                                        125
+                                    ],
+                                    "score": 0.97,
+                                    "content": "Identification",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 2,
+                            "is_list_end_line": true
+                        },
+                        {
+                            "bbox": [
+                                620,
+                                123,
+                                793,
+                                157
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        620,
+                                        123,
+                                        793,
+                                        157
+                                    ],
+                                    "score": 0.93,
+                                    "content": "CWE-120: Buffer Copy",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 3
+                        },
+                        {
+                            "bbox": [
+                                35,
+                                141,
+                                758,
+                                173
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        35,
+                                        144,
+                                        99,
+                                        173
+                                    ],
+                                    "score": 0.996,
+                                    "content": "0101",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        178,
+                                        141,
+                                        263,
+                                        169
+                                    ],
+                                    "score": 0.935,
+                                    "content": "define i32",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        621,
+                                        145,
+                                        758,
+                                        173
+                                    ],
+                                    "score": 0.981,
+                                    "content": "without Checking",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 4,
+                            "is_list_start_line": true
+                        },
+                        {
+                            "bbox": [
+                                36,
+                                159,
+                                723,
+                                218
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        36,
+                                        165,
+                                        118,
+                                        212
+                                    ],
+                                    "score": 0.971,
+                                    "content": "010101",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        179,
+                                        162,
+                                        261,
+                                        207
+                                    ],
+                                    "score": 0.894,
+                                    "content": "@main0 {",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        447,
+                                        159,
+                                        574,
+                                        218
+                                    ],
+                                    "score": 0.607,
+                                    "content": "inchar er.",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        620,
+                                        165,
+                                        723,
+                                        192
+                                    ],
+                                    "score": 0.979,
+                                    "content": "Size of Input",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 5,
+                            "is_list_start_line": true,
+                            "is_list_end_line": true
+                        },
+                        {
+                            "bbox": [
+                                37,
+                                205,
+                                703,
+                                231
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        37,
+                                        205,
+                                        117,
+                                        231
+                                    ],
+                                    "score": 0.999,
+                                    "content": "010101",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        192,
+                                        210,
+                                        214,
+                                        226
+                                    ],
+                                    "score": 0.611,
+                                    "content": "\"",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        619,
+                                        205,
+                                        703,
+                                        229
+                                    ],
+                                    "score": 0.994,
+                                    "content": "CWE-787:",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 6,
+                            "is_list_start_line": true,
+                            "is_list_end_line": true
+                        },
+                        {
+                            "bbox": [
+                                34,
+                                223,
+                                784,
+                                255
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        34,
+                                        223,
+                                        120,
+                                        255
+                                    ],
+                                    "score": 0.911,
+                                    "content": "010101",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        619,
+                                        223,
+                                        784,
+                                        249
+                                    ],
+                                    "score": 0.969,
+                                    "content": "Out-of-bounds Write",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 7,
+                            "is_list_start_line": true
+                        },
+                        {
+                            "bbox": [
+                                41,
+                                254,
+                                716,
+                                307
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        41,
+                                        257,
+                                        113,
+                                        290
+                                    ],
+                                    "score": 0.998,
+                                    "content": "Binary",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        192,
+                                        261,
+                                        277,
+                                        289
+                                    ],
+                                    "score": 0.934,
+                                    "content": "LLVM IR",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        317,
+                                        257,
+                                        435,
+                                        282
+                                    ],
+                                    "score": 0.999,
+                                    "content": "On-Demand",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        460,
+                                        261,
+                                        560,
+                                        292
+                                    ],
+                                    "score": 0.988,
+                                    "content": "Pseudo-C",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        684,
+                                        254,
+                                        716,
+                                        307
+                                    ],
+                                    "score": 0.825,
+                                    "content": "↓",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 8,
+                            "is_list_start_line": true,
+                            "is_list_end_line": true
+                        },
+                        {
+                            "bbox": [
+                                45,
+                                279,
+                                540,
+                                315
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        45,
+                                        281,
+                                        107,
+                                        312
+                                    ],
+                                    "score": 0.996,
+                                    "content": "Input",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        303,
+                                        279,
+                                        446,
+                                        307
+                                    ],
+                                    "score": 0.999,
+                                    "content": "Decompilation",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        479,
+                                        286,
+                                        540,
+                                        315
+                                    ],
+                                    "score": 0.996,
+                                    "content": "Code",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 9,
+                            "is_list_start_line": true,
+                            "is_list_end_line": true
+                        },
+                        {
+                            "bbox": [
+                                631,
+                                314,
+                                765,
+                                346
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        631,
+                                        314,
+                                        765,
+                                        346
+                                    ],
+                                    "score": 0.998,
+                                    "content": "Vulnerability",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 10
+                        },
+                        {
+                            "bbox": [
+                                220,
+                                327,
+                                784,
+                                371
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        220,
+                                        327,
+                                        447,
+                                        360
+                                    ],
+                                    "score": 0.99,
+                                    "content": "Phased Strategy Design",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        614,
+                                        336,
+                                        784,
+                                        371
+                                    ],
+                                    "score": 0.984,
+                                    "content": "Detection Report",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 11
+                        }
+                    ],
+                    "index": 5.5,
+                    "bbox_fs": [
+                        34,
+                        21,
+                        793,
+                        371
+                    ]
+                }
+            ]
+        }
+    ],
+    "_backend": "pipeline",
+    "_version_name": "2.7.4"
+}

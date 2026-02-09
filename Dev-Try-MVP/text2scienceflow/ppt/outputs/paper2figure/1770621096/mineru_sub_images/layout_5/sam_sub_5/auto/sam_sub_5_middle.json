@@ -1,0 +1,286 @@
+{
+    "pdf_info": [
+        {
+            "preproc_blocks": [
+                {
+                    "type": "image",
+                    "bbox": [
+                        0,
+                        0,
+                        185,
+                        152
+                    ],
+                    "blocks": [
+                        {
+                            "type": "image_body",
+                            "bbox": [
+                                0,
+                                0,
+                                185,
+                                152
+                            ],
+                            "group_id": 0,
+                            "lines": [],
+                            "index": 2,
+                            "virtual_lines": [
+                                {
+                                    "bbox": [
+                                        0,
+                                        0,
+                                        185,
+                                        50.666666666666664
+                                    ],
+                                    "spans": [],
+                                    "index": 0
+                                },
+                                {
+                                    "bbox": [
+                                        0,
+                                        50.666666666666664,
+                                        185,
+                                        101.33333333333333
+                                    ],
+                                    "spans": [],
+                                    "index": 2
+                                },
+                                {
+                                    "bbox": [
+                                        0,
+                                        101.33333333333333,
+                                        185,
+                                        152.0
+                                    ],
+                                    "spans": [],
+                                    "index": 3
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        1,
+                        33,
+                        172,
+                        217
+                    ],
+                    "blocks": [
+                        {
+                            "type": "image_body",
+                            "bbox": [
+                                1,
+                                33,
+                                172,
+                                217
+                            ],
+                            "group_id": 1,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        1,
+                                        33,
+                                        172,
+                                        217
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                1,
+                                                33,
+                                                172,
+                                                217
+                                            ],
+                                            "score": 0.112,
+                                            "type": "image",
+                                            "image_path": "c74a45a279cfdc9adc0095a2e37ba41894dbb74a46b9d6d569bc45cdee4cca47.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 4,
+                            "virtual_lines": [
+                                {
+                                    "bbox": [
+                                        1,
+                                        33,
+                                        172,
+                                        94.33333333333334
+                                    ],
+                                    "spans": [],
+                                    "index": 1
+                                },
+                                {
+                                    "bbox": [
+                                        1,
+                                        94.33333333333334,
+                                        172,
+                                        155.66666666666669
+                                    ],
+                                    "spans": [],
+                                    "index": 4
+                                },
+                                {
+                                    "bbox": [
+                                        1,
+                                        155.66666666666669,
+                                        172,
+                                        217.00000000000003
+                                    ],
+                                    "spans": [],
+                                    "index": 5
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 4
+                }
+            ],
+            "page_idx": 0,
+            "page_size": [
+                188,
+                217
+            ],
+            "discarded_blocks": [],
+            "para_blocks": [
+                {
+                    "type": "image",
+                    "bbox": [
+                        0,
+                        0,
+                        185,
+                        152
+                    ],
+                    "blocks": [
+                        {
+                            "type": "image_body",
+                            "bbox": [
+                                0,
+                                0,
+                                185,
+                                152
+                            ],
+                            "group_id": 0,
+                            "lines": [],
+                            "index": 2,
+                            "virtual_lines": [
+                                {
+                                    "bbox": [
+                                        0,
+                                        0,
+                                        185,
+                                        50.666666666666664
+                                    ],
+                                    "spans": [],
+                                    "index": 0
+                                },
+                                {
+                                    "bbox": [
+                                        0,
+                                        50.666666666666664,
+                                        185,
+                                        101.33333333333333
+                                    ],
+                                    "spans": [],
+                                    "index": 2
+                                },
+                                {
+                                    "bbox": [
+                                        0,
+                                        101.33333333333333,
+                                        185,
+                                        152.0
+                                    ],
+                                    "spans": [],
+                                    "index": 3
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        1,
+                        33,
+                        172,
+                        217
+                    ],
+                    "blocks": [
+                        {
+                            "type": "image_body",
+                            "bbox": [
+                                1,
+                                33,
+                                172,
+                                217
+                            ],
+                            "group_id": 1,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        1,
+                                        33,
+                                        172,
+                                        217
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                1,
+                                                33,
+                                                172,
+                                                217
+                                            ],
+                                            "score": 0.112,
+                                            "type": "image",
+                                            "image_path": "c74a45a279cfdc9adc0095a2e37ba41894dbb74a46b9d6d569bc45cdee4cca47.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 4,
+                            "virtual_lines": [
+                                {
+                                    "bbox": [
+                                        1,
+                                        33,
+                                        172,
+                                        94.33333333333334
+                                    ],
+                                    "spans": [],
+                                    "index": 1
+                                },
+                                {
+                                    "bbox": [
+                                        1,
+                                        94.33333333333334,
+                                        172,
+                                        155.66666666666669
+                                    ],
+                                    "spans": [],
+                                    "index": 4
+                                },
+                                {
+                                    "bbox": [
+                                        1,
+                                        155.66666666666669,
+                                        172,
+                                        217.00000000000003
+                                    ],
+                                    "spans": [],
+                                    "index": 5
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 4
+                }
+            ]
+        }
+    ],
+    "_backend": "pipeline",
+    "_version_name": "2.7.4"
+}

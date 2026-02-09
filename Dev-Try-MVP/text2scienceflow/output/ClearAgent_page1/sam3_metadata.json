@@ -1,0 +1,117 @@
+{
+  "image_path": "draw.io(editbanana)/input/ClearAgent_page1.png",
+  "image_size": {
+    "width": 1224,
+    "height": 1584
+  },
+  "total_elements": 1,
+  "by_group": {
+    "unknown": [
+      {
+        "id": 0,
+        "element_type": "picture",
+        "bbox": [
+          0,
+          0,
+          1224,
+          1584
+        ],
+        "score": 1.0,
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1224,
+            0
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            0,
+            1584
+          ]
+        ],
+        "layer_level": 5,
+        "has_xml": false,
+        "source_prompt": "fallback_no_sam3_model",
+        "source_group": "unknown"
+      }
+    ]
+  },
+  "by_type": {
+    "picture": [
+      {
+        "id": 0,
+        "element_type": "picture",
+        "bbox": [
+          0,
+          0,
+          1224,
+          1584
+        ],
+        "score": 1.0,
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            1224,
+            0
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            0,
+            1584
+          ]
+        ],
+        "layer_level": 5,
+        "has_xml": false,
+        "source_prompt": "fallback_no_sam3_model",
+        "source_group": "unknown"
+      }
+    ]
+  },
+  "elements": [
+    {
+      "id": 0,
+      "element_type": "picture",
+      "bbox": [
+        0,
+        0,
+        1224,
+        1584
+      ],
+      "score": 1.0,
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          1224,
+          0
+        ],
+        [
+          1224,
+          1584
+        ],
+        [
+          0,
+          1584
+        ]
+      ],
+      "layer_level": 5,
+      "has_xml": false,
+      "source_prompt": "fallback_no_sam3_model",
+      "source_group": "unknown"
+    }
+  ]
+}

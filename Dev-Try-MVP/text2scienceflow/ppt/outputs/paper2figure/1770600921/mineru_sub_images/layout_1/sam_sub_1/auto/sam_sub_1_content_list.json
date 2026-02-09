@@ -1,0 +1,47 @@
+[
+    {
+        "type": "text",
+        "text": "2 Binary Language Server ",
+        "text_level": 1,
+        "bbox": [
+            276,
+            52,
+            808,
+            160
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "QUERY AGENT TOOL RECOVER AGENT TOOL func_A(int,char°) funBcals int Memory address func_B   \ncalls func_A func_A(int, char\\*) Global Variable Predecessor struct point   \nPredecessor Successor Global Reference Basic Block Variable Pointers ",
+        "bbox": [
+            22,
+            212,
+            986,
+            981
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "",
+        "bbox": [
+            219,
+            18,
+            314,
+            188
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2 ",
+        "bbox": [
+            0,
+            0,
+            70,
+            123
+        ],
+        "page_idx": 0
+    }
+]
