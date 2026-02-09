@@ -1,1 +1,0 @@
-![](images/c0dc2a8bd1f10fdeb7bd650b8f61db3a246d9c626e0c9ebcea6f245cd2830922.jpg)
