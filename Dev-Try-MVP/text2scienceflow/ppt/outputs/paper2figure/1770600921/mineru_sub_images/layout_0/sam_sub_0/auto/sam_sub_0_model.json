@@ -1,0 +1,666 @@
+[
+    {
+        "layout_dets": [
+            {
+                "category_id": 3,
+                "poly": [
+                    40,
+                    278,
+                    1667,
+                    278,
+                    1667,
+                    1857,
+                    40,
+                    1857
+                ],
+                "score": 0.88
+            },
+            {
+                "category_id": 0,
+                "poly": [
+                    405,
+                    64,
+                    1601,
+                    64,
+                    1601,
+                    174,
+                    405,
+                    174
+                ],
+                "score": 0.648
+            },
+            {
+                "category_id": 2,
+                "poly": [
+                    0,
+                    1,
+                    140,
+                    1,
+                    140,
+                    132,
+                    0,
+                    132
+                ],
+                "score": 0.196
+            },
+            {
+                "category_id": 2,
+                "poly": [
+                    185,
+                    15,
+                    372,
+                    15,
+                    372,
+                    196,
+                    185,
+                    196
+                ],
+                "score": 0.15
+            },
+            {
+                "category_id": 2,
+                "poly": [
+                    39,
+                    14,
+                    99,
+                    14,
+                    99,
+                    112,
+                    39,
+                    112
+                ],
+                "score": 0.116
+            },
+            {
+                "category_id": 14,
+                "poly": [
+                    264,
+                    942,
+                    1230,
+                    942,
+                    1230,
+                    1718,
+                    264,
+                    1718
+                ],
+                "score": 0.96,
+                "latex": "\\begin{array} { r l } & { \\frac { \\bigotimes \\bigotimes \\bigotimes \\bigotimes \\bigotimes \\bigotimes \\bigotimes } { \\bigotimes \\bigotimes \\bigotimes \\bigotimes \\bigotimes } \\qquad \\overset { \\widehat { \\mathcal { J } } } { \\underset { \\mathrm { R i s f i e } } { \\bigotimes \\bigotimes } } } \\\\ & { \\overset { \\mathrm { o f } } { \\underset { \\mathrm { o p t } } { \\bigotimes } } \\qquad \\overset { \\widehat { \\mathcal { J } } } { \\underset { \\mathrm { R i s f i e } } { \\bigotimes } } } \\\\ & { \\overset { \\mathrm { C O } } { \\underset { \\mathrm { C O } } { \\bigotimes } } \\underset { \\mathrm { C O } } { \\bigotimes \\bigotimes } } \\\\ & { \\overset { \\mathrm { C O } } { \\underset { \\mathrm { o p t } } { \\bigotimes } } \\underset { \\mathrm { C H z } } { \\bigotimes } } \\end{array} \\overset { \\longleftrightarrow } { \\longrightarrow } \\begin{array} { r l } & { \\sum _ { i , j } } \\\\ & { \\frac { \\widehat { \\mathcal { J } } _ { i j } } { \\bigotimes \\bigotimes } } \\\\ & { \\frac { \\bigotimes \\bigotimes \\bigotimes } { \\bigotimes \\bigotimes \\bigotimes } } \\\\ & { \\mathrm { R i s e } } \\end{array}"
+            },
+            {
+                "category_id": 14,
+                "poly": [
+                    168,
+                    611,
+                    1133,
+                    611,
+                    1133,
+                    1410,
+                    168,
+                    1410
+                ],
+                "score": 0.87,
+                "latex": "\\begin{array} { r } { \\overbrace { \\bigoplus _ { \\varrho = \\emptyset } \\big ( \\bigoplus _ { \\varrho = \\emptyset } \\big ) } ^ { \\bigoplus } \\overbrace { \\big ( \\bigoplus _ { \\varrho = \\emptyset } \\big ) \\big ( \\bigoplus _ { \\varrho = \\emptyset } \\big ) } ^ { \\big ( \\sharp - \\sharp \\big ) } \\overbrace { \\big ( \\bigoplus _ { \\varrho = \\emptyset } \\big ) } ^ { \\big ( \\sharp - \\sharp \\big ) } \\overbrace { \\big ( \\bigoplus _ { \\varrho = \\emptyset } \\big ) } ^ { \\big ( \\sharp \\big ) } \\bigg | ^ { \\widehat { \\varrho } } } \\\\ { \\widehat { \\big ) } \\overbrace { \\big ( \\bigoplus _ { \\varrho = \\emptyset } \\big ) } ^ { \\big ( \\sharp ) } \\overbrace { \\big ( \\bigoplus _ { \\varrho = \\emptyset } \\big ) } ^ { \\big ( \\sharp - \\sharp \\big ) } \\ \\overbrace { \\big ( \\bigoplus _ { \\varrho = \\emptyset } \\big ) } ^ { \\big ( \\sharp - \\operatorname { I n } \\big ) } \\ \\underbrace { ( \\overbrace { \\big ( \\bigoplus _ { \\varrho = \\emptyset } \\big ) } ^ { \\big ( \\sharp \\big ) } \\big ) } _ { \\big ( \\sharp = \\emptyset \\big ) } } \\end{array}"
+            },
+            {
+                "category_id": 14,
+                "poly": [
+                    136,
+                    302,
+                    1101,
+                    302,
+                    1101,
+                    1020,
+                    136,
+                    1020
+                ],
+                "score": 0.51,
+                "latex": "\\left. \\begin{array} { c } { { \\left[ \\equiv \\displaystyle { \\frac { \\equiv 0 } { \\equiv } } \\right] } } \\\\ { { \\left. \\equiv \\equiv \\right| } } \\\\ { { \\ldots } } \\\\ { { \\ldots } } \\\\ { { \\widehat { \\left( \\mathrm { e m p r o m p t } \\atop { \\varsigma \\equiv \\equiv \\emptyset } \\right) \\underbrace { \\left( \\overline { { { \\widehat { \\bf { e } } ^ { \\prime } \\widehat { \\bf { e } } ^ { \\prime } } } } \\right) } } _ { \\varepsilon \\in \\widehat { \\left( \\mathrm { e m p r o m p t } \\right) } } \\widehat { \\left( \\overline { { { \\widehat { \\bf { e } } ^ { \\prime } \\widehat { \\bf { e } } ^ { \\prime } } } } \\right) } } }  \\end{array} \\right\\}"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1072.0,
+                    280.0,
+                    1592.0,
+                    280.0,
+                    1592.0,
+                    370.0,
+                    1072.0,
+                    370.0
+                ],
+                "score": 0.995,
+                "text": "Binary Database"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1148.0,
+                    501.0,
+                    1246.0,
+                    501.0,
+                    1246.0,
+                    566.0,
+                    1148.0,
+                    566.0
+                ],
+                "score": 0.695,
+                "text": "MOV."
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1264.0,
+                    516.0,
+                    1387.0,
+                    516.0,
+                    1387.0,
+                    570.0,
+                    1264.0,
+                    570.0
+                ],
+                "score": 0.943,
+                "text": "PUSH,"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1400.0,
+                    513.0,
+                    1512.0,
+                    513.0,
+                    1512.0,
+                    562.0,
+                    1400.0,
+                    562.0
+                ],
+                "score": 0.987,
+                "text": "CALL"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1147.0,
+                    538.0,
+                    1245.0,
+                    538.0,
+                    1245.0,
+                    638.0,
+                    1147.0,
+                    638.0
+                ],
+                "score": 0.759,
+                "text": "MOV"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1263.0,
+                    550.0,
+                    1402.0,
+                    550.0,
+                    1402.0,
+                    648.0,
+                    1263.0,
+                    648.0
+                ],
+                "score": 0.734,
+                "text": "PUsH,"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    49.0,
+                    689.0,
+                    135.0,
+                    689.0,
+                    135.0,
+                    764.0,
+                    49.0,
+                    764.0
+                ],
+                "score": 0.91,
+                "text": "Sys"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1134.0,
+                    664.0,
+                    1554.0,
+                    664.0,
+                    1554.0,
+                    768.0,
+                    1134.0,
+                    768.0
+                ],
+                "score": 0.961,
+                "text": "Assembly Code"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1345.0,
+                    808.0,
+                    1416.0,
+                    808.0,
+                    1416.0,
+                    862.0,
+                    1345.0,
+                    862.0
+                ],
+                "score": 0.813,
+                "text": "%2"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1231.0,
+                    948.0,
+                    1450.0,
+                    948.0,
+                    1450.0,
+                    1024.0,
+                    1231.0,
+                    1024.0
+                ],
+                "score": 0.971,
+                "text": "LLVM IR"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    91.0,
+                    1108.0,
+                    167.0,
+                    1108.0,
+                    167.0,
+                    1173.0,
+                    91.0,
+                    1173.0
+                ],
+                "score": 0.992,
+                "text": "DF"
+            },
+            {
+                "category_id": 16,
+                "poly": [
+                    1231.0,
+                    1010.0,
+                    1623.0,
+                    1010.0,
+                    1623.0,
+                    1233.0,
+                    1231.0,
+                    1233.0
+                ],
+                "score": 0.254,
+                "text": "11"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    84.0,
+                    1180.0,
+                    167.0,
+                    1180.0,
+                    167.0,
+                    1250.0,
+                    84.0,
+                    1250.0
+                ],
+                "score": 0.772,
+                "text": "Ex"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    119.0,
+                    1229.0,
+                    167.0,
+                    1229.0,
+                    167.0,
+                    1322.0,
+                    119.0,
+                    1322.0
+                ],
+                "score": 0.612,
+                "text": "S"
+            },
+            {
+                "category_id": 16,
+                "poly": [
+                    1255.0,
+                    1234.0,
+                    1320.0,
+                    1234.0,
+                    1320.0,
+                    1281.0,
+                    1255.0,
+                    1281.0
+                ],
+                "score": 0.289,
+                "text": "2"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1351.0,
+                    1231.0,
+                    1423.0,
+                    1231.0,
+                    1423.0,
+                    1283.0,
+                    1351.0,
+                    1283.0
+                ],
+                "score": 0.615,
+                "text": "凸"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1443.0,
+                    1231.0,
+                    1524.0,
+                    1231.0,
+                    1524.0,
+                    1285.0,
+                    1443.0,
+                    1285.0
+                ],
+                "score": 1.0,
+                "text": ""
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1231.0,
+                    1315.0,
+                    1563.0,
+                    1315.0,
+                    1563.0,
+                    1393.0,
+                    1231.0,
+                    1393.0
+                ],
+                "score": 0.938,
+                "text": "ry Interface"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1392.0,
+                    1436.0,
+                    1466.0,
+                    1436.0,
+                    1466.0,
+                    1466.0,
+                    1392.0,
+                    1466.0
+                ],
+                "score": 0.849,
+                "text": "000"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1231.0,
+                    1636.0,
+                    1250.0,
+                    1636.0,
+                    1250.0,
+                    1706.0,
+                    1231.0,
+                    1706.0
+                ],
+                "score": 1.0,
+                "text": ""
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1381.0,
+                    1641.0,
+                    1612.0,
+                    1641.0,
+                    1612.0,
+                    1700.0,
+                    1381.0,
+                    1700.0
+                ],
+                "score": 0.998,
+                "text": "Terminal"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1087.0,
+                    1687.0,
+                    1292.0,
+                    1687.0,
+                    1292.0,
+                    1764.0,
+                    1087.0,
+                    1764.0
+                ],
+                "score": 0.996,
+                "text": "System"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1398.0,
+                    1691.0,
+                    1593.0,
+                    1691.0,
+                    1593.0,
+                    1759.0,
+                    1398.0,
+                    1759.0
+                ],
+                "score": 0.994,
+                "text": "Access"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    255.0,
+                    1772.0,
+                    759.0,
+                    1772.0,
+                    759.0,
+                    1853.0,
+                    255.0,
+                    1853.0
+                ],
+                "score": 0.998,
+                "text": "Chain-of-Thought"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1205.0,
+                    1772.0,
+                    1464.0,
+                    1772.0,
+                    1464.0,
+                    1848.0,
+                    1205.0,
+                    1848.0
+                ],
+                "score": 0.947,
+                "text": "OS Tools"
+            },
+            {
+                "category_id": 16,
+                "poly": [
+                    1378.0,
+                    583.0,
+                    1381.0,
+                    583.0,
+                    1381.0,
+                    598.0,
+                    1378.0,
+                    598.0
+                ],
+                "score": 0.472,
+                "text": "1"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1126.0,
+                    796.0,
+                    1347.0,
+                    796.0,
+                    1347.0,
+                    861.0,
+                    1126.0,
+                    861.0
+                ],
+                "score": 0.816,
+                "text": "%1 = 1oad,"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1384.0,
+                    798.5,
+                    1531.0,
+                    798.5,
+                    1531.0,
+                    858.0,
+                    1384.0,
+                    858.0
+                ],
+                "score": 0.944,
+                "text": "2= add"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1125.75,
+                    838.0,
+                    1343.75,
+                    838.0,
+                    1343.75,
+                    897.5,
+                    1125.75,
+                    897.5
+                ],
+                "score": 0.852,
+                "text": "%2= load,"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    1338.0,
+                    838.0,
+                    1531.0,
+                    838.0,
+                    1531.0,
+                    899.5,
+                    1338.0,
+                    899.5
+                ],
+                "score": 0.917,
+                "text": "%2=add"
+            },
+            {
+                "category_id": 16,
+                "poly": [
+                    478.0,
+                    1605.0,
+                    549.0,
+                    1605.0,
+                    549.0,
+                    1752.0,
+                    478.0,
+                    1752.0
+                ],
+                "score": 0.191,
+                "text": "2"
+            },
+            {
+                "category_id": 16,
+                "poly": [
+                    605.75,
+                    1673.0,
+                    630.75,
+                    1673.0,
+                    630.75,
+                    1692.0,
+                    605.75,
+                    1692.0
+                ],
+                "score": 0.052,
+                "text": "福"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    397.0,
+                    55.0,
+                    1605.0,
+                    55.0,
+                    1605.0,
+                    178.0,
+                    397.0,
+                    178.0
+                ],
+                "score": 0.99,
+                "text": "ClearAgent System Overview"
+            },
+            {
+                "category_id": 16,
+                "poly": [
+                    -13.0,
+                    -25.0,
+                    165.0,
+                    -25.0,
+                    165.0,
+                    167.0,
+                    -13.0,
+                    167.0
+                ],
+                "score": 0.219,
+                "text": "□"
+            },
+            {
+                "category_id": 16,
+                "poly": [
+                    148.0,
+                    -14.0,
+                    406.0,
+                    -14.0,
+                    406.0,
+                    226.0,
+                    148.0,
+                    226.0
+                ],
+                "score": 0.438,
+                "text": "M"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    27.0,
+                    8.0,
+                    113.0,
+                    8.0,
+                    113.0,
+                    127.0,
+                    27.0,
+                    127.0
+                ],
+                "score": 0.99,
+                "text": "1"
+            }
+        ],
+        "page_info": {
+            "page_no": 0,
+            "width": 1753,
+            "height": 1900
+        }
+    }
+]

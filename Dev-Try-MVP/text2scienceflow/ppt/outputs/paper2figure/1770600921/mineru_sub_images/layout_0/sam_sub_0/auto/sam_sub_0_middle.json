@@ -1,0 +1,285 @@
+{
+    "pdf_info": [
+        {
+            "preproc_blocks": [
+                {
+                    "type": "title",
+                    "bbox": [
+                        145,
+                        23,
+                        576,
+                        62
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                142,
+                                19,
+                                577,
+                                64
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        142,
+                                        19,
+                                        577,
+                                        64
+                                    ],
+                                    "score": 0.99,
+                                    "content": "ClearAgent System Overview",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 0
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        14,
+                        100,
+                        600,
+                        668
+                    ],
+                    "blocks": [
+                        {
+                            "type": "image_body",
+                            "bbox": [
+                                14,
+                                100,
+                                600,
+                                668
+                            ],
+                            "group_id": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        14,
+                                        100,
+                                        600,
+                                        668
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                14,
+                                                100,
+                                                600,
+                                                668
+                                            ],
+                                            "score": 0.88,
+                                            "type": "image",
+                                            "image_path": "12bf4db29e2be095f81be42d14bd83834d6bf33788c3e85d6e8d75deccd942e3.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 2,
+                            "virtual_lines": [
+                                {
+                                    "bbox": [
+                                        14,
+                                        100,
+                                        600,
+                                        289.33333333333337
+                                    ],
+                                    "spans": [],
+                                    "index": 1
+                                },
+                                {
+                                    "bbox": [
+                                        14,
+                                        289.33333333333337,
+                                        600,
+                                        478.66666666666674
+                                    ],
+                                    "spans": [],
+                                    "index": 2
+                                },
+                                {
+                                    "bbox": [
+                                        14,
+                                        478.66666666666674,
+                                        600,
+                                        668.0000000000001
+                                    ],
+                                    "spans": [],
+                                    "index": 3
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                }
+            ],
+            "page_idx": 0,
+            "page_size": [
+                631,
+                684
+            ],
+            "discarded_blocks": [
+                {
+                    "type": "discarded",
+                    "bbox": [
+                        0,
+                        0,
+                        50,
+                        47
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                9,
+                                2,
+                                40,
+                                45
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        9,
+                                        2,
+                                        40,
+                                        45
+                                    ],
+                                    "score": 0.99,
+                                    "content": "1",
+                                    "type": "text"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "discarded",
+                    "bbox": [
+                        66,
+                        5,
+                        133,
+                        70
+                    ],
+                    "lines": []
+                }
+            ],
+            "para_blocks": [
+                {
+                    "type": "title",
+                    "bbox": [
+                        145,
+                        23,
+                        576,
+                        62
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                142,
+                                19,
+                                577,
+                                64
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        142,
+                                        19,
+                                        577,
+                                        64
+                                    ],
+                                    "score": 0.99,
+                                    "content": "ClearAgent System Overview",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 0
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        14,
+                        100,
+                        600,
+                        668
+                    ],
+                    "blocks": [
+                        {
+                            "type": "image_body",
+                            "bbox": [
+                                14,
+                                100,
+                                600,
+                                668
+                            ],
+                            "group_id": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        14,
+                                        100,
+                                        600,
+                                        668
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                14,
+                                                100,
+                                                600,
+                                                668
+                                            ],
+                                            "score": 0.88,
+                                            "type": "image",
+                                            "image_path": "12bf4db29e2be095f81be42d14bd83834d6bf33788c3e85d6e8d75deccd942e3.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 2,
+                            "virtual_lines": [
+                                {
+                                    "bbox": [
+                                        14,
+                                        100,
+                                        600,
+                                        289.33333333333337
+                                    ],
+                                    "spans": [],
+                                    "index": 1
+                                },
+                                {
+                                    "bbox": [
+                                        14,
+                                        289.33333333333337,
+                                        600,
+                                        478.66666666666674
+                                    ],
+                                    "spans": [],
+                                    "index": 2
+                                },
+                                {
+                                    "bbox": [
+                                        14,
+                                        478.66666666666674,
+                                        600,
+                                        668.0000000000001
+                                    ],
+                                    "spans": [],
+                                    "index": 3
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                }
+            ]
+        }
+    ],
+    "_backend": "pipeline",
+    "_version_name": "2.7.4"
+}

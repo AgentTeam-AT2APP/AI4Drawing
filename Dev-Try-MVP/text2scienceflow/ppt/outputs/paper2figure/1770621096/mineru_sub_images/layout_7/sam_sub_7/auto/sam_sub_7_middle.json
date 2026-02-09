@@ -1,0 +1,142 @@
+{
+    "pdf_info": [
+        {
+            "preproc_blocks": [
+                {
+                    "type": "text",
+                    "bbox": [
+                        0,
+                        30,
+                        186,
+                        217
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                8,
+                                12,
+                                215,
+                                242
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        8,
+                                        12,
+                                        215,
+                                        242
+                                    ],
+                                    "score": 1.0,
+                                    "content": "",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 0
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "type": "text",
+                    "bbox": [
+                        23,
+                        0,
+                        184,
+                        150
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                23,
+                                0,
+                                184,
+                                150
+                            ],
+                            "spans": [],
+                            "index": 1
+                        }
+                    ],
+                    "index": 1
+                }
+            ],
+            "page_idx": 0,
+            "page_size": [
+                187,
+                217
+            ],
+            "discarded_blocks": [],
+            "para_blocks": [
+                {
+                    "type": "text",
+                    "bbox": [
+                        0,
+                        30,
+                        186,
+                        217
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                8,
+                                12,
+                                215,
+                                242
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        8,
+                                        12,
+                                        215,
+                                        242
+                                    ],
+                                    "score": 1.0,
+                                    "content": "",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 0
+                        }
+                    ],
+                    "index": 0,
+                    "bbox_fs": [
+                        8,
+                        12,
+                        215,
+                        242
+                    ]
+                },
+                {
+                    "type": "text",
+                    "bbox": [
+                        23,
+                        0,
+                        184,
+                        150
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                23,
+                                0,
+                                184,
+                                150
+                            ],
+                            "spans": [],
+                            "index": 1
+                        }
+                    ],
+                    "index": 1,
+                    "bbox_fs": [
+                        23,
+                        0,
+                        184,
+                        150
+                    ]
+                }
+            ]
+        }
+    ],
+    "_backend": "pipeline",
+    "_version_name": "2.7.4"
+}

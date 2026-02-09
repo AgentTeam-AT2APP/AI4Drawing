@@ -1,0 +1,92 @@
+{
+    "pdf_info": [
+        {
+            "preproc_blocks": [
+                {
+                    "type": "text",
+                    "bbox": [
+                        0,
+                        0,
+                        168,
+                        24
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                -2,
+                                -2,
+                                171,
+                                27
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        -2,
+                                        -2,
+                                        171,
+                                        27
+                                    ],
+                                    "score": 0.984,
+                                    "content": "PROCESSING",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 0
+                        }
+                    ],
+                    "index": 0
+                }
+            ],
+            "page_idx": 0,
+            "page_size": [
+                169,
+                25
+            ],
+            "discarded_blocks": [],
+            "para_blocks": [
+                {
+                    "type": "text",
+                    "bbox": [
+                        0,
+                        0,
+                        168,
+                        24
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                -2,
+                                -2,
+                                171,
+                                27
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        -2,
+                                        -2,
+                                        171,
+                                        27
+                                    ],
+                                    "score": 0.984,
+                                    "content": "PROCESSING",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 0
+                        }
+                    ],
+                    "index": 0,
+                    "bbox_fs": [
+                        -2,
+                        -2,
+                        171,
+                        27
+                    ]
+                }
+            ]
+        }
+    ],
+    "_backend": "pipeline",
+    "_version_name": "2.7.4"
+}

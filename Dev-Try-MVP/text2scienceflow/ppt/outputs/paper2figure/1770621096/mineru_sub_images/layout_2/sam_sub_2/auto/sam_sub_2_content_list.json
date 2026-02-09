@@ -1,0 +1,15 @@
+[
+    {
+        "type": "image",
+        "img_path": "images/e256f9d6bdd438d962efdb9b334a17cc63164849df99f066eab56b6f52712fca.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            0,
+            153,
+            767,
+            1000
+        ],
+        "page_idx": 0
+    }
+]

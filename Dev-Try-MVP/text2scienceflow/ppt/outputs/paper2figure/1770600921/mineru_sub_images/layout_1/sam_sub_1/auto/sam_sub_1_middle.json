@@ -1,0 +1,827 @@
+{
+    "pdf_info": [
+        {
+            "preproc_blocks": [
+                {
+                    "type": "title",
+                    "bbox": [
+                        205,
+                        20,
+                        600,
+                        61
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                200,
+                                15,
+                                603,
+                                63
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        200,
+                                        15,
+                                        603,
+                                        63
+                                    ],
+                                    "score": 0.966,
+                                    "content": "2 Binary Language Server",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 0
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "type": "text",
+                    "bbox": [
+                        17,
+                        81,
+                        732,
+                        374
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                65,
+                                92,
+                                713,
+                                119
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        65,
+                                        92,
+                                        310,
+                                        119
+                                    ],
+                                    "score": 0.981,
+                                    "content": "QUERY AGENT TOOL",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        440,
+                                        92,
+                                        713,
+                                        119
+                                    ],
+                                    "score": 0.976,
+                                    "content": "RECOVER AGENT TOOL",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 1
+                        },
+                        {
+                            "bbox": [
+                                46,
+                                132,
+                                703,
+                                175
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        46,
+                                        133,
+                                        194,
+                                        160
+                                    ],
+                                    "score": 0.925,
+                                    "content": "func_A(int,char°)",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        217,
+                                        133,
+                                        309,
+                                        175
+                                    ],
+                                    "score": 0.687,
+                                    "content": "funBcals",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        509,
+                                        141,
+                                        542,
+                                        164
+                                    ],
+                                    "score": 0.992,
+                                    "content": "int",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        578,
+                                        132,
+                                        703,
+                                        154
+                                    ],
+                                    "score": 0.973,
+                                    "content": "Memory address",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 2
+                        },
+                        {
+                            "bbox": [
+                                56,
+                                167,
+                                118,
+                                194
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        56,
+                                        167,
+                                        118,
+                                        194
+                                    ],
+                                    "score": 0.982,
+                                    "content": "func_B",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 3
+                        },
+                        {
+                            "bbox": [
+                                33,
+                                181,
+                                302,
+                                209
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        33,
+                                        184,
+                                        127,
+                                        209
+                                    ],
+                                    "score": 0.931,
+                                    "content": "calls func_A",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        155,
+                                        181,
+                                        302,
+                                        208
+                                    ],
+                                    "score": 0.898,
+                                    "content": "func_A(int, char*)",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 4
+                        },
+                        {
+                            "bbox": [
+                                461,
+                                204,
+                                532,
+                                229
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        461,
+                                        204,
+                                        532,
+                                        229
+                                    ],
+                                    "score": 0.997,
+                                    "content": "Global",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 5
+                        },
+                        {
+                            "bbox": [
+                                452,
+                                223,
+                                542,
+                                250
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        452,
+                                        223,
+                                        542,
+                                        250
+                                    ],
+                                    "score": 0.999,
+                                    "content": "Variable",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 6
+                        },
+                        {
+                            "bbox": [
+                                190,
+                                250,
+                                597,
+                                278
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        190,
+                                        253,
+                                        299,
+                                        278
+                                    ],
+                                    "score": 0.998,
+                                    "content": "Predecessor",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        501,
+                                        250,
+                                        597,
+                                        275
+                                    ],
+                                    "score": 0.981,
+                                    "content": "struct point",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 7
+                        },
+                        {
+                            "bbox": [
+                                24,
+                                298,
+                                313,
+                                322
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        24,
+                                        298,
+                                        117,
+                                        320
+                                    ],
+                                    "score": 0.999,
+                                    "content": "Predecessor",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        234,
+                                        299,
+                                        313,
+                                        322
+                                    ],
+                                    "score": 0.951,
+                                    "content": "Successor",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 8
+                        },
+                        {
+                            "bbox": [
+                                460,
+                                316,
+                                716,
+                                347
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        460,
+                                        316,
+                                        534,
+                                        347
+                                    ],
+                                    "score": 0.995,
+                                    "content": "Global",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        608,
+                                        316,
+                                        716,
+                                        344
+                                    ],
+                                    "score": 0.999,
+                                    "content": "Reference",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 9
+                        },
+                        {
+                            "bbox": [
+                                120,
+                                337,
+                                708,
+                                366
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        120,
+                                        339,
+                                        236,
+                                        366
+                                    ],
+                                    "score": 0.991,
+                                    "content": "Basic Block",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        453,
+                                        339,
+                                        541,
+                                        365
+                                    ],
+                                    "score": 0.998,
+                                    "content": "Variable",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        616,
+                                        337,
+                                        708,
+                                        366
+                                    ],
+                                    "score": 0.997,
+                                    "content": "Pointers",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 10
+                        }
+                    ],
+                    "index": 5.5
+                }
+            ],
+            "page_idx": 0,
+            "page_size": [
+                742,
+                381
+            ],
+            "discarded_blocks": [
+                {
+                    "type": "discarded",
+                    "bbox": [
+                        163,
+                        7,
+                        233,
+                        72
+                    ],
+                    "lines": []
+                },
+                {
+                    "type": "discarded",
+                    "bbox": [
+                        0,
+                        0,
+                        52,
+                        47
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                -9,
+                                -10,
+                                61,
+                                64
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        -9,
+                                        -10,
+                                        61,
+                                        64
+                                    ],
+                                    "score": 0.799,
+                                    "content": "2",
+                                    "type": "text"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "para_blocks": [
+                {
+                    "type": "title",
+                    "bbox": [
+                        205,
+                        20,
+                        600,
+                        61
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                200,
+                                15,
+                                603,
+                                63
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        200,
+                                        15,
+                                        603,
+                                        63
+                                    ],
+                                    "score": 0.966,
+                                    "content": "2 Binary Language Server",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 0
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "type": "list",
+                    "bbox": [
+                        17,
+                        81,
+                        732,
+                        374
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                65,
+                                92,
+                                713,
+                                119
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        65,
+                                        92,
+                                        310,
+                                        119
+                                    ],
+                                    "score": 0.981,
+                                    "content": "QUERY AGENT TOOL",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        440,
+                                        92,
+                                        713,
+                                        119
+                                    ],
+                                    "score": 0.976,
+                                    "content": "RECOVER AGENT TOOL",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 1
+                        },
+                        {
+                            "bbox": [
+                                46,
+                                132,
+                                703,
+                                175
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        46,
+                                        133,
+                                        194,
+                                        160
+                                    ],
+                                    "score": 0.925,
+                                    "content": "func_A(int,char°)",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        217,
+                                        133,
+                                        309,
+                                        175
+                                    ],
+                                    "score": 0.687,
+                                    "content": "funBcals",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        509,
+                                        141,
+                                        542,
+                                        164
+                                    ],
+                                    "score": 0.992,
+                                    "content": "int",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        578,
+                                        132,
+                                        703,
+                                        154
+                                    ],
+                                    "score": 0.973,
+                                    "content": "Memory address",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 2
+                        },
+                        {
+                            "bbox": [
+                                56,
+                                167,
+                                118,
+                                194
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        56,
+                                        167,
+                                        118,
+                                        194
+                                    ],
+                                    "score": 0.982,
+                                    "content": "func_B",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 3,
+                            "is_list_end_line": true
+                        },
+                        {
+                            "bbox": [
+                                33,
+                                181,
+                                302,
+                                209
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        33,
+                                        184,
+                                        127,
+                                        209
+                                    ],
+                                    "score": 0.931,
+                                    "content": "calls func_A",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        155,
+                                        181,
+                                        302,
+                                        208
+                                    ],
+                                    "score": 0.898,
+                                    "content": "func_A(int, char*)",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 4,
+                            "is_list_start_line": true,
+                            "is_list_end_line": true
+                        },
+                        {
+                            "bbox": [
+                                461,
+                                204,
+                                532,
+                                229
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        461,
+                                        204,
+                                        532,
+                                        229
+                                    ],
+                                    "score": 0.997,
+                                    "content": "Global",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 5,
+                            "is_list_end_line": true
+                        },
+                        {
+                            "bbox": [
+                                452,
+                                223,
+                                542,
+                                250
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        452,
+                                        223,
+                                        542,
+                                        250
+                                    ],
+                                    "score": 0.999,
+                                    "content": "Variable",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 6,
+                            "is_list_end_line": true
+                        },
+                        {
+                            "bbox": [
+                                190,
+                                250,
+                                597,
+                                278
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        190,
+                                        253,
+                                        299,
+                                        278
+                                    ],
+                                    "score": 0.998,
+                                    "content": "Predecessor",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        501,
+                                        250,
+                                        597,
+                                        275
+                                    ],
+                                    "score": 0.981,
+                                    "content": "struct point",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 7,
+                            "is_list_end_line": true
+                        },
+                        {
+                            "bbox": [
+                                24,
+                                298,
+                                313,
+                                322
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        24,
+                                        298,
+                                        117,
+                                        320
+                                    ],
+                                    "score": 0.999,
+                                    "content": "Predecessor",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        234,
+                                        299,
+                                        313,
+                                        322
+                                    ],
+                                    "score": 0.951,
+                                    "content": "Successor",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 8,
+                            "is_list_start_line": true,
+                            "is_list_end_line": true
+                        },
+                        {
+                            "bbox": [
+                                460,
+                                316,
+                                716,
+                                347
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        460,
+                                        316,
+                                        534,
+                                        347
+                                    ],
+                                    "score": 0.995,
+                                    "content": "Global",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        608,
+                                        316,
+                                        716,
+                                        344
+                                    ],
+                                    "score": 0.999,
+                                    "content": "Reference",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 9
+                        },
+                        {
+                            "bbox": [
+                                120,
+                                337,
+                                708,
+                                366
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        120,
+                                        339,
+                                        236,
+                                        366
+                                    ],
+                                    "score": 0.991,
+                                    "content": "Basic Block",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        453,
+                                        339,
+                                        541,
+                                        365
+                                    ],
+                                    "score": 0.998,
+                                    "content": "Variable",
+                                    "type": "text"
+                                },
+                                {
+                                    "bbox": [
+                                        616,
+                                        337,
+                                        708,
+                                        366
+                                    ],
+                                    "score": 0.997,
+                                    "content": "Pointers",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 10
+                        }
+                    ],
+                    "index": 5.5,
+                    "bbox_fs": [
+                        24,
+                        92,
+                        716,
+                        366
+                    ]
+                }
+            ]
+        }
+    ],
+    "_backend": "pipeline",
+    "_version_name": "2.7.4"
+}
