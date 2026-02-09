@@ -16,6 +16,19 @@ __pycache__/
 # Generated outputs
 Dev-Try-MVP/text2scienceflow/output/
 Dev-Try-MVP/text2scienceflow/ppt/outputs/
+Dev-Try-MVP/text2scienceflow/roadmap_generator/outputs/
+Dev-Try-MVP/text2scienceflow/roadmap_generator/outputs_v2/
+Dev-Try-MVP/text2scienceflow/roadmap_generator/outputs_v2_density/
+
+# Sensitive inputs
+Dev-Try-MVP/text2scienceflow/input/
+Dev-Try-MVP/text2scienceflow/input/**
+Dev-Try-MVP/text2scienceflow/input/AutoFigure-Edit/
+Dev-Try-MVP/text2scienceflow/AutoFigure-Edit/
+/Dev-Try-MVP/text2scienceflow/input/AutoFigure-Edit/
+/Dev-Try-MVP/text2scienceflow/AutoFigure-Edit/
+/Dev-Try-MVP/text2scienceflow/input/*.pdf
 
 # macOS
 .DS_Store
+.worktrees/
