@@ -1,7 +1,17 @@
-openai>=1.12.0
-lxml>=4.9.0
-cairosvg>=2.7.0
-python-pptx>=0.6.21
-pillow>=10.0.0
-pydantic>=2.5.0
-pytest>=7.4.0
+# RoadmapGenerator Dependencies
+
+# Core dependencies
+pydantic>=2.0.0           # Data validation and schemas
+openai>=1.0.0             # LLM API client
+
+# Export dependencies
+cairosvg>=2.7.0           # SVG to PNG/PDF conversion
+cairocffi>=1.6.0          # Cairo bindings (cairosvg dependency)
+
+# Testing dependencies (optional)
+pytest>=7.0.0             # Testing framework
+pytest-asyncio>=0.21.0    # Async testing support
+
+# Development dependencies (optional)
+black>=23.0.0             # Code formatter
+mypy>=1.0.0               # Type checking
