@@ -6,7 +6,7 @@ Roadmap → Stages → Columns → Groups → Items
 """
 
 from typing import List, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 
 
 class RoadmapItem(BaseModel):
@@ -39,8 +39,7 @@ class InternalFlow(BaseModel):
         description="Target item index within the group"
     )
 
-    class Config:
-        populate_by_name = True  # Allow both 'from' and 'from_'
+    model_config = ConfigDict(populate_by_name=True)
 
 
 class ColumnItems(BaseModel):
@@ -105,8 +104,7 @@ class CrossColumnConnection(BaseModel):
         description="Target reference (e.g., 'right.0', 'center.G1.2')"
     )
 
-    class Config:
-        populate_by_name = True
+    model_config = ConfigDict(populate_by_name=True)
 
 
 class Stage(BaseModel):
@@ -145,4 +143,46 @@ class Stage(BaseModel):
     cross_column_connections: List[CrossColumnConnection] = Field(
         default_factory=list,
         description="Arrows connecting items across columns"
+    )
+
+
+class StageConnection(BaseModel):
+    """Connection between stages (vertical flow in roadmap)."""
+
+    from_: str = Field(
+        ...,
+        alias="from",
+        description="Source stage ID (e.g., 'S1')"
+    )
+    to: str = Field(
+        ...,
+        description="Target stage ID (e.g., 'S2')"
+    )
+    type: str = Field(
+        default="vertical",
+        description="Connection type (typically 'vertical')"
+    )
+
+    model_config = ConfigDict(populate_by_name=True)
+
+
+class Roadmap(BaseModel):
+    """Complete academic research roadmap."""
+
+    title: str = Field(
+        ...,
+        description="Roadmap title (e.g., '生成式AI+作业设计与评价【技术路线图】')"
+    )
+    roadmap_type: str = Field(
+        default="academic_research",
+        description="Type of roadmap"
+    )
+    stages: List[Stage] = Field(
+        ...,
+        min_length=1,
+        description="Research stages in vertical sequence"
+    )
+    stage_connections: List[StageConnection] = Field(
+        default_factory=list,
+        description="Connections between stages"
     )
