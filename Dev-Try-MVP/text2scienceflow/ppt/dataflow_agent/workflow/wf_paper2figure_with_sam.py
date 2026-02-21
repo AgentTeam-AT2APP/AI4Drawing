@@ -30,6 +30,7 @@ from dataflow_agent.logger import get_logger
 
 from dataflow_agent.toolkits.imtool.req_img import generate_or_edit_and_save_image_async
 from dataflow_agent.toolkits.imtool.bg_tool import local_tool_for_bg_remove, local_tool_for_raster_to_svg, free_bg_rm_model
+from dataflow_agent.toolkits.imtool.drawio_exporter import export_drawio
 from dataflow_agent.toolkits.imtool.sam_tool import segment_layout_boxes, segment_layout_boxes_server, free_sam_model
 from dataflow_agent.toolkits.imtool.mineru_tool import (
     svg_to_emf,
@@ -523,6 +524,7 @@ def create_p2fig_graph() -> GenericGraphBuilder:  # noqa: N802
                             log.error(f"[figure_mask] 子图 CLI MinerU 解析失败 layout_idx={layout_idx}, path={sub_path}: {e2}")
                             continue
 
+                    # 使用实际子图尺寸，避免 layout bbox 与裁剪尺寸不一致导致坐标漂移
                     sub_w, sub_h = sub_img.size
 
                     # 3) 遍历子图内的 MinerU block，映射到整图像素坐标系
@@ -535,19 +537,34 @@ def create_p2fig_graph() -> GenericGraphBuilder:  # noqa: N802
                             continue
 
                         sx1n, sy1n, sx2n, sy2n = bbox_norm
-                        # 规整到 [0,1]，避免越界
-                        sx1n = max(0.0, min(1.0, float(sx1n)))
-                        sy1n = max(0.0, min(1.0, float(sy1n)))
-                        sx2n = max(0.0, min(1.0, float(sx2n)))
-                        sy2n = max(0.0, min(1.0, float(sy2n)))
-                        if sx2n <= sx1n or sy2n <= sy1n:
-                            continue
+                        # 兼容两种 bbox:
+                        # - 归一化坐标 [0,1]
+                        # - 像素坐标（CLI / 子图解析常见）
+                        if max(abs(sx1n), abs(sy1n), abs(sx2n), abs(sy2n)) <= 1.5:
+                            # 规整到 [0,1]，避免越界
+                            sx1n = max(0.0, min(1.0, float(sx1n)))
+                            sy1n = max(0.0, min(1.0, float(sy1n)))
+                            sx2n = max(0.0, min(1.0, float(sx2n)))
+                            sy2n = max(0.0, min(1.0, float(sy2n)))
+                            if sx2n <= sx1n or sy2n <= sy1n:
+                                continue
 
-                        # 子图归一化 -> 子图像素
-                        sx1 = int(round(sx1n * sub_w))
-                        sy1 = int(round(sy1n * sub_h))
-                        sx2 = int(round(sx2n * sub_w))
-                        sy2 = int(round(sy2n * sub_h))
+                            # 子图归一化 -> 子图像素
+                            sx1 = int(round(sx1n * sub_w))
+                            sy1 = int(round(sy1n * sub_h))
+                            sx2 = int(round(sx2n * sub_w))
+                            sy2 = int(round(sy2n * sub_h))
+                        else:
+                            sx1 = int(round(sx1n))
+                            sy1 = int(round(sy1n))
+                            sx2 = int(round(sx2n))
+                            sy2 = int(round(sy2n))
+
+                        # clamp 到子图范围
+                        sx1 = max(0, min(sub_w, sx1))
+                        sy1 = max(0, min(sub_h, sy1))
+                        sx2 = max(0, min(sub_w, sx2))
+                        sy2 = max(0, min(sub_h, sy2))
                         if sx2 <= sx1 or sy2 <= sy1:
                             continue
 
@@ -932,6 +949,15 @@ def create_p2fig_graph() -> GenericGraphBuilder:  # noqa: N802
             # 保存PPT
             prs.save(str(ppt_path))
             state.ppt_path = ppt_path
+            try:
+                drawio_path = export_drawio(state, output_dir)
+                state.drawio_path = drawio_path
+                if isinstance(state.agent_results, dict):
+                    state.agent_results.setdefault("drawio_exporter", {})
+                    state.agent_results["drawio_exporter"]["path"] = drawio_path
+                log.info(f"[drawio_exporter] drawio saved: {drawio_path}")
+            except Exception as e:
+                log.error(f"[drawio_exporter] export failed: {e}")
             print(f"PPT generated successfully: {ppt_path}")
             print(f"Slide size: {slide_width_px}x{slide_height_px} pixels")
             print(f"[MAIN] Total layout items: {len(state.layout_items)}, drawn: {layout_drawn}")

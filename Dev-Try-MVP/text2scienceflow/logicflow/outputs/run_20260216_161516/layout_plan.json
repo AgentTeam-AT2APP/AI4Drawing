@@ -1,0 +1,85 @@
+{
+  "canvas": {
+    "width": 1408,
+    "height": 768
+  },
+  "items": [
+    {
+      "id": "CV00",
+      "label": "ClearAgent Overview",
+      "role": "overview",
+      "bbox": [
+        0,
+        0,
+        1408,
+        640
+      ]
+    },
+    {
+      "id": "CV01",
+      "label": "Configuration",
+      "role": "component",
+      "bbox": [
+        804,
+        641,
+        1044,
+        735
+      ]
+    },
+    {
+      "id": "CV02",
+      "label": "System Prompt",
+      "role": "input",
+      "bbox": [
+        270,
+        645,
+        528,
+        723
+      ]
+    },
+    {
+      "id": "CV03",
+      "label": "Problem Description",
+      "role": "input",
+      "bbox": [
+        524,
+        645,
+        800,
+        689
+      ]
+    },
+    {
+      "id": "CV04",
+      "label": "Box05",
+      "role": "",
+      "bbox": [
+        1095,
+        639,
+        1213,
+        724
+      ]
+    },
+    {
+      "id": "CV05",
+      "label": "Box06",
+      "role": "",
+      "bbox": [
+        137,
+        639,
+        262,
+        681
+      ]
+    },
+    {
+      "id": "CV06",
+      "label": "Box07",
+      "role": "",
+      "bbox": [
+        241,
+        692,
+        395,
+        717
+      ]
+    }
+  ]
+}

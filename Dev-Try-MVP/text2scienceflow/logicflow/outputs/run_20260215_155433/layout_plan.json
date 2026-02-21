@@ -1,0 +1,96 @@
+{
+  "canvas": {
+    "width": 800,
+    "height": 450
+  },
+  "items": [
+    {
+      "id": "N01",
+      "label": "2 Design",
+      "role": "step",
+      "bbox": [
+        40,
+        40,
+        760,
+        90
+      ]
+    },
+    {
+      "id": "N02",
+      "label": "We first present the overview of ClearAgent in Section 2.1 as an agentic framewo",
+      "role": "method",
+      "bbox": [
+        40,
+        100,
+        760,
+        150
+      ]
+    },
+    {
+      "id": "N03",
+      "label": "2.1 Overview",
+      "role": "step",
+      "bbox": [
+        40,
+        160,
+        760,
+        210
+      ]
+    },
+    {
+      "id": "N04",
+      "label": "The overview of ClearAgent is shown in Figure 1. Clear- Agent is configured with",
+      "role": "background",
+      "bbox": [
+        40,
+        220,
+        760,
+        270
+      ]
+    },
+    {
+      "id": "N05",
+      "label": "2.2 Binary Language Server",
+      "role": "step",
+      "bbox": [
+        40,
+        280,
+        760,
+        330
+      ]
+    },
+    {
+      "id": "N06",
+      "label": "The Binary Language Server provides two tools via the binary interface: Query an",
+      "role": "experiment",
+      "bbox": [
+        40,
+        340,
+        760,
+        390
+      ]
+    },
+    {
+      "id": "N07",
+      "label": "2.3 Context Management",
+      "role": "step",
+      "bbox": [
+        40,
+        400,
+        760,
+        450
+      ]
+    },
+    {
+      "id": "N08",
+      "label": "The Context Manager provides two tools via the binary in- terface: Summary and T",
+      "role": "experiment",
+      "bbox": [
+        40,
+        460,
+        760,
+        510
+      ]
+    }
+  ]
+}

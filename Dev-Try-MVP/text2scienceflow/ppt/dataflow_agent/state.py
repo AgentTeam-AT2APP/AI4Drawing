@@ -344,6 +344,7 @@ class Paper2FigureState(MainState):
     layout_items: List[Dict[str, Any]] = field(default_factory=list)
     result_path: str = ''
     ppt_path: str = ''
+    drawio_path: str = ''
     mask_detail_level: int = 2
     paper_idea: str = ''
     input_type: str = 'PDF'

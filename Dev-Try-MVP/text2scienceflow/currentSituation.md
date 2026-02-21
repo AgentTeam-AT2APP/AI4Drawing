@@ -303,3 +303,170 @@ Edit Banana 当前是一个“分而治之”的工程化重建流水线：
 - 目标仓库：`git@github.com:AgentTeam-AT2APP/AI4Drawing.git`
 - 需求：整个项目放到 `Dev-Try-MVP/` 子目录，分支 `main`
 - 当前阻塞：缺少可用 SSH key 或 HTTP PAT 凭据
+
+---
+
+## 2026-02-10 计划：PPT + DrawIO 双输出（方案B，文档先行）
+
+### 目标
+在 `paper2figure` 流程结束后，**同时输出 PPT 与可编辑 DrawIO**。  
+DrawIO 输出将**复用 `paper2figure` 已解析的结构**（`layout_items` + `fig_mask`），保证与 PPT 一致。
+
+### 设计原则
+- **复用现有解析结果**：不再重新跑 `draw.io(editbanana)` 的全套流程。
+- **坐标统一**：基于 `fig_draft_path` 的像素坐标作为唯一基准。
+- **图片嵌入**：DrawIO 中的图片使用 **base64 内嵌**。
+- **失败兜底**：`fig_mask` 为空时，仍能输出只含布局框的 DrawIO。
+
+### 数据来源（来自 paper2figure）
+- `layout_items`: SAM 分割得到的布局框，含 `bbox_px` 与 `emf_path`
+- `fig_mask`: MinerU 解析的内容层元素（text/image/table）
+- `fig_draft_path`: 完整图（用于尺寸与基准坐标）
+
+### 输出规范（DrawIO）
+- 输出文件：`ppt/outputs/paper2figure/<run_id>/diagram_<ts>.drawio`
+- 页面尺寸：与 PPT 同步（像素 -> DrawIO geometry）
+- 元素映射：
+  - `layout_items` -> DrawIO shape（矩形/容器）
+  - `fig_mask` text -> DrawIO text cell
+  - `fig_mask` image/table -> DrawIO image cell（base64）
+
+### 技术细节（细化）
+#### 1) 坐标系与尺寸
+- 基准图：`fig_draft_path`（像素坐标）。
+- DrawIO 使用 `mxGeometry` 的 `x/y/width/height`，直接使用 **像素值**（DrawIO 对像素友好）。
+- 页面尺寸：取 `fig_draft_path` 的 `width_px` / `height_px`，设置为页面大小。
+  - `mxGeometry` 的坐标无需再换算英寸。
+
+#### 2) DrawIO XML 结构
+最小结构：
+```
+<mxfile>
+  <diagram>
+    <mxGraphModel>
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- 下面是元素 -->
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+```
+- `mxCell` 里填 `style` 与 `mxGeometry`。
+- `vertex="1"` 表示节点，`edge="1"` 表示连线（当前先不做 edge）。
+
+#### 3) layout_items 映射
+- 输入：`bbox_px=[x1,y1,x2,y2]`
+- 输出：`rectangle` 或 `swimlane`，样式简化：
+  - `shape=rectangle;rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;`
+- `mxGeometry`：`x=x1, y=y1, width=x2-x1, height=y2-y1`
+
+#### 4) 文本元素（fig_mask type=text）
+- 输入：`bbox=[x1,y1,x2,y2]`, `text`
+- 输出：`mxCell` with style:
+  - `text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;`
+- 字号估算：`fontSize = max(10, int((y2-y1)*0.4))`（可调）。
+- 文字内容：放在 `value` 字段（需 XML 转义）。
+
+#### 5) 图片元素（fig_mask type=image/table）
+- 输入：`img_path`, `bbox`
+- 输出：`mxCell` with style:
+  - `shape=image;image=data:image/png;base64,<B64>;aspect=fixed;`
+- base64：读取图像文件并编码成 PNG（可统一转 PNG 以保证兼容）。
+
+#### 6) 层级与覆盖顺序（z-order）
+建议顺序：
+1. layout_items（背景框架）
+2. image/table（内容图块）
+3. text（最上层）
+写入 XML 时按顺序生成即可。
+
+#### 7) ID 规则
+- `mxCell id` 需要唯一且连续：从 `2` 开始递增。
+- 可格式：`layout_<idx>`, `img_<idx>`, `txt_<idx>`，但仍需保证唯一性。
+
+#### 8) 输出与验证
+- 输出路径：`diagram_<ts>.drawio`
+- 校验：
+  - XML 内 `mxCell` 数量 > 2（至少有元素）
+  - 不出现单一大图片覆盖整页（除非 `fig_mask` 为空的兜底情况）
+
+#### 9) 兜底策略
+- `fig_mask` 为空时：仍输出 layout_items。
+- `layout_items` 为空时：仅输出一张 base64 整图（保证文件可用）。
+
+### 实现流程逻辑（细化）
+#### 0) 接入点
+- 在 `figure_ppt_generator` 之后追加 `drawio_exporter` 调用。
+- 输入：`Paper2FigureState`（必须含 `fig_draft_path`、`layout_items`、`fig_mask`）。
+- 输出：`diagram_<ts>.drawio` 写入同一 `output_dir`。
+
+#### 1) 初始化
+- 读取 `fig_draft_path` 获取 `width_px` / `height_px`。
+- 构建基础 XML（`mxfile/diagram/mxGraphModel/root`）。
+- 初始化 `id_counter = 2`（保留 0/1）。
+
+#### 2) 生成布局层（layout_items）
+- 遍历 `layout_items`：
+  - 取 `bbox_px`（否则回退 `bbox`）。
+  - 生成矩形 `mxCell`，`mxGeometry` 使用像素坐标。
+  - `style`：`shape=rectangle;rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;`
+- 追加到 XML root。
+
+#### 3) 生成内容层（images）
+- 遍历 `fig_mask` 中 `type in ["image","table"]`：
+  - 读取 `img_path`，转 PNG → base64。
+  - `style`：`shape=image;image=data:image/png;base64,<B64>;aspect=fixed;`
+  - `mxGeometry` 使用像素 bbox。
+- 追加到 XML root。
+
+#### 4) 生成内容层（texts）
+- 遍历 `fig_mask` 中 `type == "text"`：
+  - 取 `bbox` 与 `text`。
+  - `style`：`text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;`
+  - `fontSize`：`max(10, int((y2-y1)*0.4))`。
+  - `value`：XML 转义后的文本内容。
+- 追加到 XML root。
+
+#### 5) 兜底路径
+- 若 `layout_items` 和 `fig_mask` 都为空：
+  - 把 `fig_draft_path` 整图作为 base64 图片放到单个 image cell。
+
+#### 6) 输出与校验
+- 输出 `.drawio` 文件到 `output_dir`。
+- 校验：`mxCell` 数量 > 2 且不止单张整图（正常路径）。
+
+### 实现依据与原因（为什么这么做）
+#### A) 复用 `layout_items` / `fig_mask`
+- **依据**：`paper2figure` 已经完成布局与内容解析（SAM + MinerU），结果最接近 PPT 版面。
+- **原因**：避免重复跑 `draw.io` 全流程导致结果不一致、耗时增加。
+
+#### B) 像素坐标直写 DrawIO
+- **依据**：`fig_draft_path` 与 PPT 坐标已统一为像素；DrawIO 的 `mxGeometry` 接受绝对数值。
+- **原因**：减少换算误差，保证 DrawIO 与 PPT 版面一致。
+
+#### C) 三层顺序（layout → image → text）
+- **依据**：PPT 侧也是“背景框架 + 内容图 + 文本覆盖”。
+- **原因**：保持视觉一致，文本置顶避免被遮挡。
+
+#### D) 图片 base64 内嵌
+- **依据**：DrawIO 支持 `shape=image;image=data:image/png;base64,...`。
+- **原因**：自包含，避免路径失效，便于跨机器传输。
+
+#### E) 兜底策略
+- **依据**：当前 MinerU HTTP 不可用时可能出现 `fig_mask=0`。
+- **原因**：保证任何情况下都有可打开的 DrawIO 文件（至少有布局或整图）。
+
+#### F) ID 规则与最小 XML
+- **依据**：DrawIO 规范要求 `mxCell id` 唯一且保留 `0/1` 根节点。
+- **原因**：保证生成文件可被 draw.io 正确解析并编辑。
+
+### 实施步骤（待确认后写代码）
+1. 新增导出模块：`ppt/dataflow_agent/toolkits/imtool/drawio_exporter.py`
+2. 实现 `export_drawio(state: Paper2FigureState, output_dir: Path) -> str`
+3. 在 `figure_ppt_generator` 后接入导出
+4. 验证 `.drawio` 可编辑（多 mxCell、非单一底图）
+
+### 待确认
+- DrawIO 页面尺寸是否严格对齐 PPT（建议对齐）

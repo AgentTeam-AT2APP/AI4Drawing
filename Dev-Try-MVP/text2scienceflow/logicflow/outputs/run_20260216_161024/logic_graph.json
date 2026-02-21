@@ -1,0 +1,34 @@
+{
+  "nodes": [
+    {
+      "id": "N01",
+      "label": "Present Overview",
+      "role": "section",
+      "notes": "Introduce ClearAgent and roadmap: overview then two core designs"
+    },
+    {
+      "id": "N02",
+      "label": "Binary Interface",
+      "role": "component",
+      "notes": "Core interface for binary analysis; contains two designs"
+    },
+    {
+      "id": "N03",
+      "label": "Binary Language Server",
+      "role": "component",
+      "notes": "Language-server-like interface for querying and interacting with binary analyses"
+    }
+  ],
+  "edges": [
+    {
+      "source": "N01",
+      "target": "N02",
+      "label": "introduces"
+    },
+    {
+      "source": "N02",
+      "target": "N03",
+      "label": "contains"
+    }
+  ]
+}

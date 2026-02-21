@@ -1,0 +1,12 @@
+{
+  "run_id": "20260215_155433",
+  "artifacts": {
+    "logic_graph": "/Users/oujiazhan/Desktop/实验室/社团/代码/AI4Drawing/Dev-Try-MVP/text2scienceflow/logicflow/outputs/run_20260215_155433/logic_graph.json",
+    "figure": "/Users/oujiazhan/Desktop/实验室/社团/代码/AI4Drawing/Dev-Try-MVP/text2scienceflow/logicflow/outputs/run_20260215_155433/figure.png",
+    "layout_plan": "/Users/oujiazhan/Desktop/实验室/社团/代码/AI4Drawing/Dev-Try-MVP/text2scienceflow/logicflow/outputs/run_20260215_155433/layout_plan.json",
+    "template_svg": "/Users/oujiazhan/Desktop/实验室/社团/代码/AI4Drawing/Dev-Try-MVP/text2scienceflow/logicflow/outputs/run_20260215_155433/template.svg",
+    "final_svg": "/Users/oujiazhan/Desktop/实验室/社团/代码/AI4Drawing/Dev-Try-MVP/text2scienceflow/logicflow/outputs/run_20260215_155433/final.svg",
+    "drawio": "/Users/oujiazhan/Desktop/实验室/社团/代码/AI4Drawing/Dev-Try-MVP/text2scienceflow/logicflow/outputs/run_20260215_155433/diagram.drawio",
+    "pptx": "/Users/oujiazhan/Desktop/实验室/社团/代码/AI4Drawing/Dev-Try-MVP/text2scienceflow/logicflow/outputs/run_20260215_155433/presentation.pptx"
+  }
+}
