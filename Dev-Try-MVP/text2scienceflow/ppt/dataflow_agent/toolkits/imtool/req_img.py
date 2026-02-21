@@ -354,9 +354,10 @@ def build_gemini_generation_request(
     if gemini_base.endswith("/v1"):
         gemini_base = gemini_base[:-3]
 
-    # 1) apiyi + gemini-2.5-flash-image-preview => generateContent + aspectRatio
-    if provider is Provider.APIYI and is_gemini_25(model):
-        url = f"{gemini_base}/v1beta/models/gemini-2.5-flash-image:generateContent"
+    # 1) apiyi/uniapi + gemini-2.5-flash-image-preview => generateContent + aspectRatio
+    if provider in (Provider.APIYI, Provider.UNIAPI) and is_gemini_25(model):
+        prefix = "/gemini" if provider is Provider.UNIAPI else ""
+        url = f"{gemini_base}{prefix}/v1beta/models/gemini-2.5-flash-image:generateContent"
         payload = {
             "contents": [
                 {
@@ -374,9 +375,10 @@ def build_gemini_generation_request(
         }
         return url, payload
 
-    # 2) apiyi + gemini-3-pro-image-preview => generateContent + aspectRatio + imageSize
-    if provider is Provider.APIYI and is_gemini_3_pro(model):
-        url = f"{gemini_base}/v1beta/models/gemini-3-pro-image-preview:generateContent"
+    # 2) apiyi/uniapi + gemini-3-pro-image-preview => generateContent + aspectRatio + imageSize
+    if provider in (Provider.APIYI, Provider.UNIAPI) and is_gemini_3_pro(model):
+        prefix = "/gemini" if provider is Provider.UNIAPI else ""
+        url = f"{gemini_base}{prefix}/v1beta/models/gemini-3-pro-image-preview:generateContent"
         payload = {
             "contents": [
                 {
@@ -484,8 +486,9 @@ def build_gemini_edit_request(
         gemini_base = gemini_base[:-3]
 
     # 1) apiyi + 2.5 => generateContent + inlineData + aspectRatio
-    if provider is Provider.APIYI and is_gemini_25(model) and aspect_ratio != "1:1":
-        url = f"{gemini_base}/v1beta/models/gemini-2.5-flash-image:generateContent"
+    if provider in (Provider.APIYI, Provider.UNIAPI) and is_gemini_25(model) and aspect_ratio != "1:1":
+        prefix = "/gemini" if provider is Provider.UNIAPI else ""
+        url = f"{gemini_base}{prefix}/v1beta/models/gemini-2.5-flash-image:generateContent"
         payload = {
             "contents": [
                 {
@@ -510,8 +513,9 @@ def build_gemini_edit_request(
         return url, payload
 
     # 2) apiyi + 3 Pro => generateContent + inline_data + aspectRatio + imageSize
-    if provider is Provider.APIYI and is_gemini_3_pro(model):
-        url = f"{gemini_base}/v1beta/models/gemini-3-pro-image-preview:generateContent"
+    if provider in (Provider.APIYI, Provider.UNIAPI) and is_gemini_3_pro(model):
+        prefix = "/gemini" if provider is Provider.UNIAPI else ""
+        url = f"{gemini_base}{prefix}/v1beta/models/gemini-3-pro-image-preview:generateContent"
         payload = {
             "contents": [
                 {

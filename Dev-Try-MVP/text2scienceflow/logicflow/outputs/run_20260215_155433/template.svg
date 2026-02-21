@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="450" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+<rect width="800" height="450" fill="white"/>
+<rect x="40" y="40" width="720" height="50" fill="none" stroke="#4a6f8f" stroke-width="2" rx="6" ry="6"/>
+<text x="52" y="68" font-family="Arial, sans-serif" font-size="16" fill="#1f2d3d">2 Design</text>
+<rect x="40" y="100" width="720" height="50" fill="none" stroke="#4a6f8f" stroke-width="2" rx="6" ry="6"/>
+<text x="52" y="128" font-family="Arial, sans-serif" font-size="16" fill="#1f2d3d">We first present the overview of ClearAgent in Section 2.1 as an agentic framewo</text>
+<rect x="40" y="160" width="720" height="50" fill="none" stroke="#4a6f8f" stroke-width="2" rx="6" ry="6"/>
+<text x="52" y="188" font-family="Arial, sans-serif" font-size="16" fill="#1f2d3d">2.1 Overview</text>
+<rect x="40" y="220" width="720" height="50" fill="none" stroke="#4a6f8f" stroke-width="2" rx="6" ry="6"/>
+<text x="52" y="248" font-family="Arial, sans-serif" font-size="16" fill="#1f2d3d">The overview of ClearAgent is shown in Figure 1. Clear- Agent is configured with</text>
+<rect x="40" y="280" width="720" height="50" fill="none" stroke="#4a6f8f" stroke-width="2" rx="6" ry="6"/>
+<text x="52" y="308" font-family="Arial, sans-serif" font-size="16" fill="#1f2d3d">2.2 Binary Language Server</text>
+<rect x="40" y="340" width="720" height="50" fill="none" stroke="#4a6f8f" stroke-width="2" rx="6" ry="6"/>
+<text x="52" y="368" font-family="Arial, sans-serif" font-size="16" fill="#1f2d3d">The Binary Language Server provides two tools via the binary interface: Query an</text>
+<rect x="40" y="400" width="720" height="50" fill="none" stroke="#4a6f8f" stroke-width="2" rx="6" ry="6"/>
+<text x="52" y="428" font-family="Arial, sans-serif" font-size="16" fill="#1f2d3d">2.3 Context Management</text>
+<rect x="40" y="460" width="720" height="50" fill="none" stroke="#4a6f8f" stroke-width="2" rx="6" ry="6"/>
+<text x="52" y="488" font-family="Arial, sans-serif" font-size="16" fill="#1f2d3d">The Context Manager provides two tools via the binary in- terface: Summary and T</text>
+</svg>

@@ -1,0 +1,29 @@
+{
+  "nodes": [
+    {
+      "id": "N01",
+      "label": "ClearAgent Overview",
+      "role": "overview",
+      "notes": "High-level description of the framework and purpose (general binary analysis, vulnerability detection)."
+    },
+    {
+      "id": "N02",
+      "label": "Configuration",
+      "role": "component",
+      "notes": "ClearAgent is configured with a system prompt and an exploration strategy."
+    },
+    {
+      "id": "N03",
+      "label": "System Prompt",
+      "role": "input",
+      "notes": "Aggregation of problem description and interface specification."
+    },
+    {
+      "id": "N04",
+      "label": "Problem Description",
+      "role": "input",
+      "notes": ""
+    }
+  ],
+  "edges": []
+}

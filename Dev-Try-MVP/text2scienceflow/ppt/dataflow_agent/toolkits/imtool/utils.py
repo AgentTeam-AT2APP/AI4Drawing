@@ -12,6 +12,7 @@ log = get_logger(__name__)
 class Provider(str, Enum):
     APIYI = "apiyi"
     LOCAL_123 = "local_123"
+    UNIAPI = "uniapi"
     OTHER = "other"
 
 _B64_RE = re.compile(r"[A-Za-z0-9+/=]+")
@@ -22,6 +23,8 @@ def detect_provider(api_url: str) -> Provider:
     """
     if "apiyi" in api_url:
         return Provider.APIYI
+    if "uniapi" in api_url:
+        return Provider.UNIAPI
     if "123.129.219.111" in api_url:
         return Provider.LOCAL_123
     return Provider.OTHER
