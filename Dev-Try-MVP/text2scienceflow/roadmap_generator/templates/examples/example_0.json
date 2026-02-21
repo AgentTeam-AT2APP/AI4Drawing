@@ -1,0 +1,259 @@
+{
+  "title": "生成式人工智能+作业设计与评价【技术路线图】",
+  "roadmap_type": "academic_research",
+  "stages": [
+    {
+      "id": "S1",
+      "title": "理论框架奠定基础",
+      "color": "#e3f2fd",
+      "position": 1,
+      "left_column": {
+        "title": "基本思路",
+        "items": [
+          {
+            "label": "理论框架奠定基础"
+          }
+        ]
+      },
+      "center_column": {
+        "title": "研究内容",
+        "groups": [
+          {
+            "id": "G1",
+            "items": [
+              {
+                "label": "逻辑机理框架剖析"
+              },
+              {
+                "label": "跨国内外理论 目标 人才培养 目标 从'功能支持'到'优势'赋能机理",
+                "description": "国际国内理论对比与整合分析"
+              },
+              {
+                "label": "为课题研究奠定理论基础"
+              }
+            ],
+            "internal_flow": [
+              {"from": 0, "to": 1},
+              {"from": 1, "to": 2}
+            ]
+          }
+        ]
+      },
+      "right_column": {
+        "title": "研究方法",
+        "items": [
+          {
+            "label": "文献研究法"
+          },
+          {
+            "label": "调查研究法"
+          }
+        ]
+      },
+      "cross_column_connections": [
+        {"from": "left.0", "to": "center.G1.0"},
+        {"from": "center.G1.2", "to": "right.0"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "模型（体系）构建资源理据",
+      "color": "#f3e5f5",
+      "position": 2,
+      "left_column": {
+        "title": "基本思路",
+        "items": [
+          {
+            "label": "模型（体系）构建资源理据"
+          }
+        ]
+      },
+      "center_column": {
+        "title": "研究内容",
+        "groups": [
+          {
+            "id": "G2_1",
+            "items": [
+              {
+                "label": "作业设计与评价指标模型构建"
+              },
+              {
+                "label": "智能生成人机协同 + 活动驱动群体研讨学习内容与方式 + 作业设计资源模型与作业评价模型学习活动模型"
+              },
+              {
+                "label": "作业评价指标体系构建"
+              }
+            ],
+            "internal_flow": [
+              {"from": 0, "to": 1},
+              {"from": 1, "to": 2}
+            ]
+          },
+          {
+            "id": "G2_2",
+            "items": [
+              {
+                "label": "评价指标体系的设计"
+              },
+              {
+                "label": "评价指标体系的修正"
+              },
+              {
+                "label": "评价指标权重的确定"
+              }
+            ],
+            "internal_flow": [
+              {"from": 0, "to": 1},
+              {"from": 1, "to": 2}
+            ]
+          },
+          {
+            "id": "G2_3",
+            "items": [
+              {
+                "label": "指标体系引领人才培养 提高科学理据和抓手"
+              }
+            ],
+            "internal_flow": []
+          }
+        ]
+      },
+      "right_column": {
+        "title": "研究方法",
+        "items": [
+          {
+            "label": "LDA主题模型"
+          },
+          {
+            "label": "Word2Vec模型"
+          },
+          {
+            "label": "结构方程模型"
+          },
+          {
+            "label": "德尔菲法"
+          },
+          {
+            "label": "层次分析法"
+          }
+        ]
+      },
+      "cross_column_connections": [
+        {"from": "left.0", "to": "center.G2_1.0"},
+        {"from": "center.G2_3.0", "to": "right.0"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "实践迭代案例示范",
+      "color": "#e8f5e9",
+      "position": 3,
+      "left_column": {
+        "title": "基本思路",
+        "items": [
+          {
+            "label": "实践迭代案例示范"
+          }
+        ]
+      },
+      "center_column": {
+        "title": "研究内容",
+        "groups": [
+          {
+            "id": "G3_1",
+            "items": [
+              {
+                "label": "实践策略练习"
+              },
+              {
+                "label": "作业设计实践模型式检验与作业设计与评价应用 + 创新思维创新能力创新知识 + 优化作业设计与提升评价体系形成创新学习主体性"
+              },
+              {
+                "label": "将作业设计与评价体系（体系）应用于实践"
+              }
+            ],
+            "internal_flow": [
+              {"from": 0, "to": 1},
+              {"from": 1, "to": 2}
+            ]
+          }
+        ]
+      },
+      "right_column": {
+        "title": "研究方法",
+        "items": [
+          {
+            "label": "行动研究法"
+          },
+          {
+            "label": "预测练习模型"
+          },
+          {
+            "label": "访谈研究法"
+          }
+        ]
+      },
+      "cross_column_connections": [
+        {"from": "left.0", "to": "center.G3_1.0"},
+        {"from": "center.G3_1.2", "to": "right.0"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "成果推广转化",
+      "color": "#fff3e0",
+      "position": 4,
+      "left_column": {
+        "title": "基本思路",
+        "items": [
+          {
+            "label": "实践迭代案例示范"
+          }
+        ]
+      },
+      "center_column": {
+        "title": "研究内容",
+        "groups": [
+          {
+            "id": "G4_1",
+            "items": [
+              {
+                "label": "成果推广转化"
+              },
+              {
+                "label": "发挥案例的示范作用 + 以点带面推广重塑经验 + 转化为技术创新人才培养实施范式"
+              },
+              {
+                "label": "扩大研究成果普及度和影响面"
+              }
+            ],
+            "internal_flow": [
+              {"from": 0, "to": 1},
+              {"from": 1, "to": 2}
+            ]
+          }
+        ]
+      },
+      "right_column": {
+        "title": "研究方法",
+        "items": [
+          {
+            "label": "案例研究法"
+          },
+          {
+            "label": "访谈研究法"
+          }
+        ]
+      },
+      "cross_column_connections": [
+        {"from": "left.0", "to": "center.G4_1.0"},
+        {"from": "center.G4_1.2", "to": "right.0"}
+      ]
+    }
+  ],
+  "stage_connections": [
+    {"from": "S1", "to": "S2", "type": "vertical"},
+    {"from": "S2", "to": "S3", "type": "vertical"},
+    {"from": "S3", "to": "S4", "type": "vertical"}
+  ]
+}
