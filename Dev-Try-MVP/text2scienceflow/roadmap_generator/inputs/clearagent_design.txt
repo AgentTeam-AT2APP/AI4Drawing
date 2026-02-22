@@ -1,0 +1,129 @@
+2 Design
+We first present the overview of ClearAgent in Section 2.1
+as an agentic framework. Then we discuss the two core de-
+signs in the Binary Interface : the Binary Language Server in
+Section 2.2, and the Context Manager in Section 2.3. While
+we emphasize the ability for vulnerability detection, Clear-
+Agent is designed to be a general binary analysis framework
+for various downstream applications.
+2.1 Overview
+The overview of ClearAgent is shown in Figure 1. Clear-
+Agent is configured with a system prompt and exploration
+strategy. The system prompt is an aggregation of the prob-
+lem description and the interface specification, where the
+problem description specifies the expected Common Weak-
+ness Enumeration (CWE) types and the binary of interest.
+There are two classes of strategies: the principled strategies,
+such as DFS versus BFS, backward versus forward [ 31]; and
+the top-level strategy, which features a phased design, spec-
+ifying the principled strategy of each phase. Strategies are
+prompted using the Chain-of-Thought technique [52].
+The LLMs are responsible for understanding the inter-
+face’s output while supporting function calling. ClearAgent
+selects general-purpose LLMs (GPT-4 [ 37] and Claude [ 4]) as
+they have demonstrated capabilities to understand different
+formats of the output, such as assembly code [ 41], LLVM
+IR [21], and DOT graph [68].
+Binary Database persists all analyzed binaries and serves
+as the backend of the Binary Interface . Once a binary is added,
+it will first be statically translated to assembly code and
+LLVM IR [ 67]. The LLVM IR will be further decompiled to
+pseudo-C code on demand. Multiple binaries can be loaded
+in the database for joint analysis across binaries.
+Besides the tools defined in the Binary Interface ,Clear-
+Agent can also call other tools provided by the operating
+131
+
+ClearAgent: Agentic Binary Analysis for Effective Vulnerability Detection LMPL ’25, October 12–18, 2025, Singapore, Singapore
+Figure 1. Given system prompt and exploring strategies ( ➀),ClearAgent will start an analysis session. The LLMs work
+by iteratively calling two sets of tools ( ➁-➂) defined in the Binary Interface . The Binary Language Server is responsible for
+handling LLMs’ function calling ( ➁) with regard to the three analyzable formats of binary code in the Binary Database . (➃).
+The server records the summary and trace to the Context Manager to guide LLM’s next action ( ➂). After rounds of interactions
+(➁-➂), the LLMs finally generate verified bug reports with PoC using the system tools ( ➄).
+system, such as text editing, file system, networking, and
+terminal. These tools enable ClearAgent to perform aux-
+iliary tasks in binary analysis, including writing Proof-Of-
+Concept (PoC) scripts and searching keywords in configura-
+tion files [9].
+2.2 Binary Language Server
+TheBinary Language Server provides two tools via the binary
+interface: Query andRecover , with their accepted arguments
+described in Table 1.
+Table 1. Agentic tools defined in the Binary Interface
+Tool Argument Description
+QueryFunctionOutput the signature, body,
+summary, and caller/callees
+Basic blockOutput the body, summary
+and predecessors/successors
+Global VarOutput the value, type,
+references, and strings
+Recover Name/TypeRecover the name/type of
+functions, local and global vars
+SummaryFunction/
+Basic blockSummarize in natural language
+with data-flow facts
+TraceFunction/
+Basic blockTrace the query history of
+functions/basic blocks
+The Query tool is primarily used to get information from
+the LLVM IR. The queried IR objects can be functions, basicblocks, and global variables, which resembles reverse engi-
+neers’ querying of binary code [ 16,64]. The IR objects are
+organized together with the def-use relationship [ 24], and
+theQuery tool can return not only its own value and type,
+but also its referenced values. For example, for a function,
+ClearAgent considers its callers and callees as the next
+objects to query, which mimics reverse engineers’ switching
+focus to different scopes of the binary [ 51]. The Query tool is
+also compatible with the other two analyzable formats of bi-
+nary code. For low-level compatibility, each queried IR object
+is associated with its address in the binary, enabling the cor-
+responding assembly code/data to be queried on demand. For
+high-level compatibility, each function is associated with its
+decompiled pseudocode, which helps the LLMs understand
+complex control flow more easily.
+TheRecover tool enables ClearAgent to correct or refine
+the lifted LLVM IR, which mimics the renaming and retyping
+operations of reverse engineers [ 47]. The Recover tool is
+used collaboratively with the Query tool. For name recovery,
+the LLMs first query the IR object and recover it with the
+predicted name. For type recovery, the LLMs will first query
+the reference sites and assembly code of the IR object, then
+recover it with the predicted type defined in C syntax. The
+updated IR objects are further propagated iteratively to all
+of their reference sites. For example, the recovered variable
+type could refine the indirect call targets [60].
+2.3 Context Management
+The Context Manager provides two tools via the binary in-
+terface: Summary andTrace , with their accepted arguments
+described in Table 1.
+132
+
+LMPL ’25, October 12–18, 2025, Singapore, Singapore Xiang Chen, Anshunkang Zhou, Chengfeng Ye, and Charles Zhang
+The Summary tool enhances LLMs’ memory of all the
+analyzed binary code. ClearAgent is suggested to summa-
+rize the functionality using LLMs when either the function
+length exceeds the context limit or the function has been
+analyzed multiple times. The natural language summary is
+directly given by the LLMs, while the data-flow facts are
+collected from the symbolic analysis on LLVM IR. Once a
+function is summarized, the summary will be returned in its
+next query.
+The Trace tool features a scoped design for recording the
+queries. The binary-scope trace records all functions that
+have been queried, together with their query sequence and
+calling relationship. The queried functions form subgraph(s)
+of the binary’s call graph as shown in Figure 1. As LLMs
+cannot accurately identify the control-flow structure [ 21],
+ClearAgent further designs a function-scope context to
+guide intra-procedural exploration. Similarly, the function-
+scope trace records all queried basic blocks as a subgraph of
+the current function’s CFG. ClearAgent can zoom in/out
+between binary- and function-scope traces.
+The Trace tool works collaboratively with the strategy
+during phased exploration. Phases are predefined by the top-
+level strategy, such as the analysis phase and verification
+phase, together with common phases like stuck and finished.
+Once the exploration gets stuck—namely, performing repeti-
+tive queries or exploring existing traces— ClearAgent will
+be suggested to analyze the trace and either query unex-
+plored functions or enter the next analysis phase.
