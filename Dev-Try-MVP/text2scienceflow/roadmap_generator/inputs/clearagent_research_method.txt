@@ -1,0 +1,245 @@
+ClearAgent: Agentic Binary Analysis Framework for Vulnerability Detection
+================================================================================
+
+RESEARCH METHOD AND TECHNICAL APPROACH
+
+https://doi.org/10.1145/3759425.37633971 Introduction
+The security of binary code has been critically important
+as it forms the operational backbone of virtually all digital
+systems, such as smartphones and edge devices. Therefore,
+vulnerabilities in those binaries could lead to devastating
+consequences such as the loss of lives and money. Static
+binary analysis [ 7,45,67] is one of the most effective tech-
+niques for detecting vulnerabilities in binaries. It generally
+works by translating binary code into analyzable intermedi-
+ate representations (IRs) [ 27,33,50], which are then analyzed
+by rigorous static analyzers [ 44] or further decompiled to
+pseudocode for human inspection [1, 3, 5, 17].
+Despite years of academic research and industrial devel-
+opment, mainstream static binary analyzers still suffer from
+three limitations when analyzing real-world binaries. First,
+due to information loss during compilation, accurate binary
+translation is undecidable [ 13,26], which could further affect
+the static analysis results. For example, soundly resolving
+indirect function calls at the binary level is still challeng-
+ing [ 14,25], which results in buggy functions missed in the
+callgraph and further ignored in the analysis phase without
+manual exploration. Second, real-world binaries might in-
+volve complex runtime semantics that require considerable
+manual effort to reason about. For example, data flow via
+inter-process communication (IPC) channels, such as envi-
+ronment variables, is common in IoT firmware [ 9,39]. But
+most existing vanilla binary analyzers cannot identify such
+data flow without additional case-by-case heuristics. Third,
+they may still suffer from inherent limitations of the underly-
+ing static analysis, such as the well-known problem of path
+explosion [39], limited context depth [29], etc.
+Recently, Large Language Models (LLMs) have demon-
+strated strong capabilities in binary analysis. Researchers
+have focused on using prompt engineering with either spe-
+cially trained models or general-purpose models in reverse
+engineering (RE) tasks such as lifting [ 10], type recovery [ 22,
+40,55,56], function summary [ 8,63], taint analysis [ 30], and
+decompilation [ 19,49,53]. However, unlike the above RE
+130
+
+
+LMPL ’25, October 12–18, 2025, Singapore, Singapore Xiang Chen, Anshunkang Zhou, Chengfeng Ye, and Charles Zhang
+tasks that focus on specific code fragments, binary-level vul-
+nerability detection requires a comprehensive understanding
+of the entire binary code. Therefore, directly utilizing LLMs
+could be inaccurate because they usually rely on chain-of-
+thought reasoning, where the model uses its internal repre-
+sentations to generate thoughts and is not grounded in the
+external world. As a result, the reasoning process could lead
+to fact hallucination and error propagation [59].
+The emergence of LLM agents has become another promis-
+ing paradigm for programming tasks. An LLM agent works
+towards a specified goal by repeatedly interacting with the
+environment through tools [ 2,18,58,61,62]. For example,
+EnIGMA [ 2] provides offensive security tools such as decom-
+pilers [ 3] and debuggers for solving Capture The Flag (CTF)
+challenges. Although EnIGMA has achieved top performance
+in a public CTF benchmark [ 42], those contest-level chal-
+lenges are still far from real-world binary analysis tasks.
+IDA-Pro-MCP [ 36] implements an MCP server, which allows
+LLMs to directly interact with IDA Pro [ 17] for various RE
+tasks such as decompilation refinement.
+However, we observed that existing binary analysis agents
+still suffer from two limitations. First , their binary code rep-
+resentations are neither analyzer-friendly nor LLM-friendly.
+EnIGMA [ 2] only provides two representations: disassem-
+bled assembly code and decompiled pseudo-C code. On the
+one hand, general-purpose LLMs struggle to understand the
+assembly code well due to its low information density and di-
+versity [ 23]. On the other hand, decompiled pseudocode may
+have semantic gaps [ 12] between the original binary code,
+which severely hinders sophisticated code analysis tech-
+niques. Second , LLMs have limited ability to self-reflect [ 54]
+without sufficient guidance. When analyzing large binaries,
+the disassembled and decompiled code for a function could
+exceed the context limits of LLMs, resulting in the loss of
+information or conversation history after several rounds of
+interaction. In consequence, LLMs might get stuck during ex-
+ploration or even fail to reason about valid next actions [ 20].
+In this paper, we propose a new agentic binary analysis
+framework ClearAgent , which features a novel binary in-
+terface that provides both LLM-friendly and analyzer-friendly
+tools to facilitate the understanding of binary code semantics
+and effective vulnerability detection. Specifically, the tools
+have the following three properties:
+Analyzer-friendly . We choose LLVM IR [ 27] as the main
+representation as it is closer to the semantics of the binary
+code than pseudocode [ 65] and is more structural than assem-
+bly code. Additionally, we can perform static analysis algo-
+rithms efficiently on the IR and attach rich semantic metadata
+such as points-to relationships [28] and taint flags [30].
+LLM-friendly . We keep the mapping between assembly
+code, IR, and decompiled pseudo-C code. These mappings
+enable ClearAgent to perform not only low-level analysis,
+such as type recovery [ 55], but also high-level analysis suchas function summary [ 48,63], and finally propagate analysis
+results between those representations.
+Context-aware . We record the exploration trace in the
+context, which is represented by functions along the call-
+graph and basic blocks along the control-flow graph (CFG).
+ClearAgent can reflect on the context, with an experienced
+strategy [31, 51], to guide its next action.
+Contributions . To summarize, we introduce ClearA-
+gent , a new agentic binary analysis framework that has the
+following three contributions:
+•Friendly interfaces between LLMs and three analyzable
+formats of binary code: Assembly, IR, and pseudocode;
+•Effective context management to guide the agent in ex-
+ploring the binary for vulnerability locations;
+•Preliminary evaluation on the NYU CTF Benchmark and
+an IoT firmware that demonstrates ClearAgent ’s promis-
+ing potential.
+2 Design
+We first present the overview of ClearAgent in Section 2.1
+as an agentic framework. Then we discuss the two core de-
+signs in the Binary Interface : the Binary Language Server in
+Section 2.2, and the Context Manager in Section 2.3. While
+we emphasize the ability for vulnerability detection, Clear-
+Agent is designed to be a general binary analysis framework
+for various downstream applications.
+2.1 Overview
+The overview of ClearAgent is shown in Figure 1. Clear-
+Agent is configured with a system prompt and exploration
+strategy. The system prompt is an aggregation of the prob-
+lem description and the interface specification, where the
+problem description specifies the expected Common Weak-
+ness Enumeration (CWE) types and the binary of interest.
+There are two classes of strategies: the principled strategies,
+such as DFS versus BFS, backward versus forward [ 31]; and
+the top-level strategy, which features a phased design, spec-
+ifying the principled strategy of each phase. Strategies are
+prompted using the Chain-of-Thought technique [52].
+The LLMs are responsible for understanding the inter-
+face’s output while supporting function calling. ClearAgent
+selects general-purpose LLMs (GPT-4 [ 37] and Claude [ 4]) as
+they have demonstrated capabilities to understand different
+formats of the output, such as assembly code [ 41], LLVM
+IR [21], and DOT graph [68].
+Binary Database persists all analyzed binaries and serves
+as the backend of the Binary Interface . Once a binary is added,
+it will first be statically translated to assembly code and
+LLVM IR [ 67]. The LLVM IR will be further decompiled to
+pseudo-C code on demand. Multiple binaries can be loaded
+in the database for joint analysis across binaries.
+Besides the tools defined in the Binary Interface ,Clear-
+Agent can also call other tools provided by the operating
+131
+
+ClearAgent: Agentic Binary Analysis for Effective Vulnerability Detection LMPL ’25, October 12–18, 2025, Singapore, Singapore
+Figure 1. Given system prompt and exploring strategies ( ➀),ClearAgent will start an analysis session. The LLMs work
+by iteratively calling two sets of tools ( ➁-➂) defined in the Binary Interface . The Binary Language Server is responsible for
+handling LLMs’ function calling ( ➁) with regard to the three analyzable formats of binary code in the Binary Database . (➃).
+The server records the summary and trace to the Context Manager to guide LLM’s next action ( ➂). After rounds of interactions
+(➁-➂), the LLMs finally generate verified bug reports with PoC using the system tools ( ➄).
+system, such as text editing, file system, networking, and
+terminal. These tools enable ClearAgent to perform aux-
+iliary tasks in binary analysis, including writing Proof-Of-
+Concept (PoC) scripts and searching keywords in configura-
+tion files [9].
+2.2 Binary Language Server
+TheBinary Language Server provides two tools via the binary
+interface: Query andRecover , with their accepted arguments
+described in Table 1.
+Table 1. Agentic tools defined in the Binary Interface
+Tool Argument Description
+QueryFunctionOutput the signature, body,
+summary, and caller/callees
+Basic blockOutput the body, summary
+and predecessors/successors
+Global VarOutput the value, type,
+references, and strings
+Recover Name/TypeRecover the name/type of
+functions, local and global vars
+SummaryFunction/
+Basic blockSummarize in natural language
+with data-flow facts
+TraceFunction/
+Basic blockTrace the query history of
+functions/basic blocks
+The Query tool is primarily used to get information from
+the LLVM IR. The queried IR objects can be functions, basicblocks, and global variables, which resembles reverse engi-
+neers’ querying of binary code [ 16,64]. The IR objects are
+organized together with the def-use relationship [ 24], and
+theQuery tool can return not only its own value and type,
+but also its referenced values. For example, for a function,
+ClearAgent considers its callers and callees as the next
+objects to query, which mimics reverse engineers’ switching
+focus to different scopes of the binary [ 51]. The Query tool is
+also compatible with the other two analyzable formats of bi-
+nary code. For low-level compatibility, each queried IR object
+is associated with its address in the binary, enabling the cor-
+responding assembly code/data to be queried on demand. For
+high-level compatibility, each function is associated with its
+decompiled pseudocode, which helps the LLMs understand
+complex control flow more easily.
+TheRecover tool enables ClearAgent to correct or refine
+the lifted LLVM IR, which mimics the renaming and retyping
+operations of reverse engineers [ 47]. The Recover tool is
+used collaboratively with the Query tool. For name recovery,
+the LLMs first query the IR object and recover it with the
+predicted name. For type recovery, the LLMs will first query
+the reference sites and assembly code of the IR object, then
+recover it with the predicted type defined in C syntax. The
+updated IR objects are further propagated iteratively to all
+of their reference sites. For example, the recovered variable
+type could refine the indirect call targets [60].
+2.3 Context Management
+The Context Manager provides two tools via the binary in-
+terface: Summary andTrace , with their accepted arguments
+described in Table 1.
+132
+
+LMPL ’25, October 12–18, 2025, Singapore, Singapore Xiang Chen, Anshunkang Zhou, Chengfeng Ye, and Charles Zhang
+The Summary tool enhances LLMs’ memory of all the
+analyzed binary code. ClearAgent is suggested to summa-
+rize the functionality using LLMs when either the function
+length exceeds the context limit or the function has been
+analyzed multiple times. The natural language summary is
+directly given by the LLMs, while the data-flow facts are
+collected from the symbolic analysis on LLVM IR. Once a
+function is summarized, the summary will be returned in its
+next query.
+The Trace tool features a scoped design for recording the
+queries. The binary-scope trace records all functions that
+have been queried, together with their query sequence and
+calling relationship. The queried functions form subgraph(s)
+of the binary’s call graph as shown in Figure 1. As LLMs
+cannot accurately identify the control-flow structure [ 21],
+ClearAgent further designs a function-scope context to
+guide intra-procedural exploration. Similarly, the function-
+scope trace records all queried basic blocks as a subgraph of
+the current function’s CFG. ClearAgent can zoom in/out
+between binary- and function-scope traces.
+The Trace tool works collaboratively with the strategy
+during phased exploration. Phases are predefined by the top-
+level strategy, such as the analysis phase and verification
+phase, together with common phases like stuck and finished.
+Once the exploration gets stuck—namely, performing repeti-
+tive queries or exploring existing traces— ClearAgent will
+be suggested to analyze the trace and either query unex-
+plored functions or enter the next analysis phase.

@@ -71,15 +71,29 @@ class StructuredExtractor:
             raise
 
         print(f"  ✓ LLM 返回成功")
+        print(f"  Debug: response.choices length = {len(response.choices)}")
+        print(f"  Debug: finish_reason = {response.choices[0].finish_reason if response.choices else 'N/A'}")
 
         # Step 3: Parse JSON
         print("[3/5] 解析 JSON...")
         try:
-            content = response.choices[0].message.content
+            message = response.choices[0].message
+            content = message.content
+            print(f"  Debug: message.role = {message.role}")
+            print(f"  Debug: content type = {type(content)}")
+            print(f"  Debug: content length = {len(content) if content else 0}")
+            if content:
+                print(f"  Debug: content preview = {content[:200]}")
+            else:
+                print(f"  Debug: content is None or empty!")
+                print(f"  Debug: message attributes = {dir(message)}")
+                # Check if there's a refusal
+                if hasattr(message, 'refusal') and message.refusal:
+                    print(f"  Debug: REFUSAL = {message.refusal}")
             roadmap_dict = json.loads(content)
         except json.JSONDecodeError as e:
             print(f"  ❌ JSON 解析失败: {e}")
-            print(f"  Raw content: {content[:500]}...")
+            print(f"  Raw content: {content[:500] if content else 'NONE'}...")
             raise
 
         print(f"  ✓ JSON 解析成功")
