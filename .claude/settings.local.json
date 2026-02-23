@@ -18,7 +18,11 @@
       "Bash(git add .gitignore)",
       "Bash(pip install -r requirements.txt)",
       "Bash(git add -A)",
-      "Bash(python -m pytest tests/test_schema.py -v)"
+      "Bash(python -m pytest tests/test_schema.py -v)",
+      "Bash(python -m tests.test_exporters)",
+      "Bash(python -c \"\nimport os\nimport json\n\n# 检查API密钥是否配置\napi_key = os.getenv\\(''UNIAPI_API_KEY''\\)\napi_url = os.getenv\\(''UNIAPI_API_URL''\\)\n\nprint\\(''=== API配置检查 ===''\\)\nprint\\(f''API Key: {''已配置 ✓'' if api_key else ''未配置 ✗''}''\\)\nprint\\(f''API URL: {''已配置 ✓'' if api_url else ''未配置 ✗''}''\\)\nprint\\(\\)\n\n# 检查提取的JSON内容特征\nwith open\\(''outputs/test_extraction.json''\\) as f:\n    data = json.load\\(f\\)\n\nprint\\(''=== 内容分析 ===''\\)\nprint\\(f''数据大小: {len\\(json.dumps\\(data\\)\\):,} 字符''\\)\nprint\\(f''阶段数: {len\\(data[\"\"stages\"\"]\\)}''\\)\n\n# 检查内容复杂度（LLM生成的特征）\ntotal_desc = 0\nfor stage in data[''stages'']:\n    for group in stage[''center_column''][''groups'']:\n        for item in group[''items'']:\n            if item.get\\(''description''\\):\n                total_desc += len\\(item[''description'']\\)\n\nprint\\(f''描述文字总量: {total_desc:,} 字符''\\)\nprint\\(f''平均每项描述: {total_desc // 35} 字符''\\)\nprint\\(\\)\nprint\\(''结论: '', end=''''\\)\nif total_desc > 1000 and len\\(data[''stages'']\\) == 4:\n    print\\(''✅ 这是LLM生成的内容（描述丰富、结构完整）''\\)\nelse:\n    print\\(''⚠️ 可能是示例数据''\\)\n\")",
+      "Bash(python -m cli visualize --roadmap outputs/test_extraction.json --output outputs/llm_fresh --formats svg png pdf --name llm_generated)",
+      "Bash(python -m cli generate --text inputs/clearagent_method.txt --output outputs/clearagent --formats svg png pdf json --name clearagent_roadmap --verbose)"
     ]
   }
 }
