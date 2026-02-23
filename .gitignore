@@ -19,3 +19,4 @@ Dev-Try-MVP/text2scienceflow/ppt/outputs/
 
 # macOS
 .DS_Store
+.worktrees/
