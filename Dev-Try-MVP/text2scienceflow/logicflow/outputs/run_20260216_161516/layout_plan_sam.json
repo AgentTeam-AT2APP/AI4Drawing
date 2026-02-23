@@ -1,0 +1,228 @@
+{
+  "canvas": {
+    "width": 1408,
+    "height": 768
+  },
+  "items": [
+    {
+      "id": "SAM00",
+      "label": "ClearAgent Overview",
+      "role": "overview",
+      "bbox": [
+        19,
+        21,
+        209,
+        473
+      ]
+    },
+    {
+      "id": "SAM01",
+      "label": "Configuration",
+      "role": "component",
+      "bbox": [
+        1217,
+        22,
+        1389,
+        271
+      ]
+    },
+    {
+      "id": "SAM02",
+      "label": "System Prompt",
+      "role": "input",
+      "bbox": [
+        1019,
+        311,
+        1184,
+        612
+      ]
+    },
+    {
+      "id": "SAM03",
+      "label": "Problem Description",
+      "role": "input",
+      "bbox": [
+        452,
+        312,
+        708,
+        418
+      ]
+    },
+    {
+      "id": "SAM04",
+      "label": "Box05",
+      "role": "",
+      "bbox": [
+        624,
+        72,
+        771,
+        182
+      ]
+    },
+    {
+      "id": "SAM05",
+      "label": "Box06",
+      "role": "",
+      "bbox": [
+        263,
+        22,
+        450,
+        73
+      ]
+    },
+    {
+      "id": "SAM06",
+      "label": "Box07",
+      "role": "",
+      "bbox": [
+        314,
+        292,
+        447,
+        407
+      ]
+    },
+    {
+      "id": "SAM07",
+      "label": "Box08",
+      "role": "",
+      "bbox": [
+        1038,
+        314,
+        1155,
+        417
+      ]
+    },
+    {
+      "id": "SAM08",
+      "label": "Box09",
+      "role": "",
+      "bbox": [
+        21,
+        21,
+        209,
+        63
+      ]
+    },
+    {
+      "id": "SAM09",
+      "label": "Box10",
+      "role": "",
+      "bbox": [
+        67,
+        89,
+        162,
+        191
+      ]
+    },
+    {
+      "id": "SAM10",
+      "label": "Box11",
+      "role": "",
+      "bbox": [
+        1217,
+        21,
+        1387,
+        63
+      ]
+    },
+    {
+      "id": "SAM11",
+      "label": "Box12",
+      "role": "",
+      "bbox": [
+        72,
+        297,
+        158,
+        397
+      ]
+    },
+    {
+      "id": "SAM12",
+      "label": "Box13",
+      "role": "",
+      "bbox": [
+        756,
+        34,
+        854,
+        103
+      ]
+    },
+    {
+      "id": "SAM13",
+      "label": "Box14",
+      "role": "",
+      "bbox": [
+        566,
+        520,
+        701,
+        549
+      ]
+    },
+    {
+      "id": "SAM14",
+      "label": "Box15",
+      "role": "",
+      "bbox": [
+        786,
+        155,
+        1081,
+        304
+      ]
+    },
+    {
+      "id": "SAM15",
+      "label": "Box16",
+      "role": "",
+      "bbox": [
+        566,
+        485,
+        701,
+        514
+      ]
+    },
+    {
+      "id": "SAM16",
+      "label": "Box17",
+      "role": "",
+      "bbox": [
+        884,
+        340,
+        949,
+        411
+      ]
+    },
+    {
+      "id": "SAM17",
+      "label": "Box18",
+      "role": "",
+      "bbox": [
+        807,
+        659,
+        910,
+        686
+      ]
+    },
+    {
+      "id": "SAM18",
+      "label": "Box19",
+      "role": "",
+      "bbox": [
+        528,
+        177,
+        624,
+        304
+      ]
+    },
+    {
+      "id": "SAM19",
+      "label": "Box20",
+      "role": "",
+      "bbox": [
+        786,
+        175,
+        869,
+        309
+      ]
+    }
+  ]
+}

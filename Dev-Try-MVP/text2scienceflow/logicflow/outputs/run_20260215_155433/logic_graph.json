@@ -1,0 +1,89 @@
+{
+  "nodes": [
+    {
+      "id": "N01",
+      "label": "2 Design",
+      "role": "step",
+      "notes": ""
+    },
+    {
+      "id": "N02",
+      "label": "We first present the overview of ClearAgent in Section 2.1 as an agentic framewo",
+      "role": "method",
+      "notes": ""
+    },
+    {
+      "id": "N03",
+      "label": "2.1 Overview",
+      "role": "step",
+      "notes": ""
+    },
+    {
+      "id": "N04",
+      "label": "The overview of ClearAgent is shown in Figure 1. Clear- Agent is configured with",
+      "role": "background",
+      "notes": ""
+    },
+    {
+      "id": "N05",
+      "label": "2.2 Binary Language Server",
+      "role": "step",
+      "notes": ""
+    },
+    {
+      "id": "N06",
+      "label": "The Binary Language Server provides two tools via the binary interface: Query an",
+      "role": "experiment",
+      "notes": ""
+    },
+    {
+      "id": "N07",
+      "label": "2.3 Context Management",
+      "role": "step",
+      "notes": ""
+    },
+    {
+      "id": "N08",
+      "label": "The Context Manager provides two tools via the binary in- terface: Summary and T",
+      "role": "experiment",
+      "notes": ""
+    }
+  ],
+  "edges": [
+    {
+      "from": "N01",
+      "to": "N02",
+      "type": "sequence"
+    },
+    {
+      "from": "N02",
+      "to": "N03",
+      "type": "sequence"
+    },
+    {
+      "from": "N03",
+      "to": "N04",
+      "type": "sequence"
+    },
+    {
+      "from": "N04",
+      "to": "N05",
+      "type": "sequence"
+    },
+    {
+      "from": "N05",
+      "to": "N06",
+      "type": "sequence"
+    },
+    {
+      "from": "N06",
+      "to": "N07",
+      "type": "sequence"
+    },
+    {
+      "from": "N07",
+      "to": "N08",
+      "type": "sequence"
+    }
+  ]
+}

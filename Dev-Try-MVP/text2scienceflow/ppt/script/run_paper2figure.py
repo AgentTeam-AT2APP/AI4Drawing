@@ -30,7 +30,7 @@ PAPER_FILE: str = os.path.abspath(
 
 # 图像生成模型名称（用于生成实验图 / 示意图）
 # 建议使用 SiliconFlow 支持的图像模型
-GEN_FIG_MODEL: str = "gemini-nano-banana-2"
+GEN_FIG_MODEL: str = "gemini-3-pro-image-preview"
 
 # 工作流名称（需与 workflow 注册名称一致）
 WORKFLOW_NAME: str = "paper2fig_with_sam"
