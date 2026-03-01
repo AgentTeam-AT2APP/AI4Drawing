@@ -15,7 +15,7 @@ def test_prompt_generation():
     method_text = text_path.read_text(encoding="utf-8")
 
     # Read example JSON
-    example_path = Path(__file__).parent.parent / "templates" / "examples" / "example_0.json"
+    example_path = Path(__file__).parent.parent / "examples" / "example_0.json"
     example_data = json.loads(example_path.read_text(encoding="utf-8"))
 
     # Generate prompt

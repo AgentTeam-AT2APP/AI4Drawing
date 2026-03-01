@@ -170,6 +170,188 @@ def _build_critical_rules() -> str:
    - 重要的细节放在 description 字段（可选）"""
 
 
+def build_flexible_prompt(
+    method_text: str,
+    examples: List[Dict[Any, Any]] | None = None
+) -> str:
+    """
+    Build a flexible extraction prompt (v2.0).
+
+    Core: faithfully reflect original text structure, no forced layout.
+    """
+    system_prompt = _build_flexible_system_prompt()
+
+    if examples is None:
+        examples = _get_flexible_examples()
+    example_str = _format_flexible_examples(examples)
+
+    prompt = f"""{system_prompt}
+
+{'='*60}
+REFERENCE EXAMPLES (diverse structure types):
+{'='*60}
+
+{example_str}
+
+{'='*60}
+INPUT TEXT (first 10000 chars):
+{'='*60}
+
+\"\"\"
+{method_text[:10000]}
+\"\"\"
+
+{'='*60}
+OUTPUT REQUIREMENTS:
+{'='*60}
+
+1. Output JSON only, no explanations
+2. structure_type must match the source organization
+3. data must faithfully represent the source structure
+4. all id fields must be unique
+5. connections must reflect relationships from the text
+
+Output JSON only (no explanations):
+"""
+    return prompt
+
+
+def _build_flexible_system_prompt() -> str:
+    return """你是一个文本结构分析专家。
+
+【核心任务】
+理解输入文本的逻辑结构，并转化为结构化的JSON格式。
+
+【核心原则】
+1. 忠实性：完全忠于原文的组织方式
+   ✅ 不添加原文没有的内容
+   ✅ 不改变原文的逻辑关系
+   ✅ 不遗漏重要信息
+
+2. 结构识别：识别文本的组织类型
+   - linear_flow: 线性流程（step1 → step2 → step3）
+   - layered: 分层架构（上层 → 中层 → 底层）
+   - parallel: 并行模块（模块A | 模块B | 模块C）
+   - matrix: 矩阵结构（行列交叉）
+   - radial: 中心辐射（中心节点 + 周边节点）
+   - three_column: 三栏布局（左栏 | 中栏 | 右栏）
+   - custom: 其他原文体现的组织方式
+
+3. 层级保留：保持原文的层级关系
+   - 主标题 vs 子标题
+   - 一级要素 vs 二级要素
+   - 父子关系 vs 兄弟关系
+
+4. 关系提取：识别元素间的关系
+   - sequential: 顺序关系（先后、因果）
+   - dependency: 依赖关系（前置条件）
+   - hierarchy: 层级关系（上下级）
+   - parallel: 并列关系（同级要素）
+
+【输出Schema】
+{
+  "title": "路线图标题",
+  "structure_type": "组织类型（必选其一）",
+  "description": "整体描述（可选）",
+  "data": {
+    // 灵活的数据结构，根据原文组织
+  },
+  "connections": [
+    {
+      "from_node": "节点ID",
+      "to_node": "节点ID",
+      "relation_type": "关系类型",
+      "label": "连接标签（可选）"
+    }
+  ]
+}
+
+【质量标准】
+- 完整性：不遗漏重要信息
+- 准确性：忠于原文，不臆测
+- 忠实性：不改变原文组织方式
+- 清晰性：JSON结构清晰易懂
+"""
+
+
+def _get_flexible_examples() -> List[Dict[Any, Any]]:
+    return [
+        {
+            "type": "linear_flow",
+            "input_text": "研究分三步：第一步数据采集，第二步数据清洗，第三步数据分析。",
+            "output_json": {
+                "title": "数据处理流程",
+                "structure_type": "linear_flow",
+                "description": "三步数据处理流程",
+                "data": {
+                    "steps": [
+                        {"id": "step1", "name": "数据采集", "order": 1},
+                        {"id": "step2", "name": "数据清洗", "order": 2},
+                        {"id": "step3", "name": "数据分析", "order": 3}
+                    ]
+                },
+                "connections": [
+                    {"from_node": "step1", "to_node": "step2", "relation_type": "sequential"},
+                    {"from_node": "step2", "to_node": "step3", "relation_type": "sequential"}
+                ]
+            }
+        },
+        {
+            "type": "layered",
+            "input_text": "系统分三层：展示层负责UI，业务层负责逻辑，数据层负责存储。",
+            "output_json": {
+                "title": "系统架构",
+                "structure_type": "layered",
+                "description": "三层架构",
+                "data": {
+                    "layers": [
+                        {"id": "L1", "name": "展示层", "responsibility": "UI", "level": 1},
+                        {"id": "L2", "name": "业务层", "responsibility": "逻辑", "level": 2},
+                        {"id": "L3", "name": "数据层", "responsibility": "存储", "level": 3}
+                    ]
+                },
+                "connections": [
+                    {"from_node": "L1", "to_node": "L2", "relation_type": "dependency"},
+                    {"from_node": "L2", "to_node": "L3", "relation_type": "dependency"}
+                ]
+            }
+        },
+        {
+            "type": "parallel",
+            "input_text": "项目包含三个独立模块：用户管理、权限控制、日志记录。",
+            "output_json": {
+                "title": "项目模块",
+                "structure_type": "parallel",
+                "description": "三个独立模块",
+                "data": {
+                    "modules": [
+                        {"id": "M1", "name": "用户管理"},
+                        {"id": "M2", "name": "权限控制"},
+                        {"id": "M3", "name": "日志记录"}
+                    ]
+                },
+                "connections": []
+            }
+        }
+    ]
+
+
+def _format_flexible_examples(examples: List[Dict[Any, Any]]) -> str:
+    formatted = []
+    for i, example in enumerate(examples, 1):
+        input_text = example.get("input_text", "")
+        output_json = example.get("output_json", {})
+        struct_type = example.get("type", "unknown")
+        example_json = json.dumps(output_json, indent=2, ensure_ascii=False)
+        formatted.append(
+            f"Example {i} - {struct_type}:\n\n"
+            f"Input Text:\n\"\"\"{input_text}\"\"\"\n\n"
+            f"Output JSON:\n{example_json}"
+        )
+
+    return "\n\n".join(formatted)
+
+
 if __name__ == "__main__":
     # Test prompt generation
     test_text = "这是一个测试方法文本。"

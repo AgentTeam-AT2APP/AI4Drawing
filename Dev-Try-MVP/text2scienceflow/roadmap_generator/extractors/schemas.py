@@ -5,8 +5,8 @@ These schemas define the hierarchical structure of academic research roadmaps:
 Roadmap → Stages → Columns → Groups → Items
 """
 
-from typing import List, Optional
-from pydantic import BaseModel, Field, ConfigDict
+from typing import List, Optional, Dict, Any
+from pydantic import BaseModel, Field, ConfigDict, field_validator
 
 
 class RoadmapItem(BaseModel):
@@ -186,3 +186,98 @@ class Roadmap(BaseModel):
         default_factory=list,
         description="Connections between stages"
     )
+
+
+class Connection(BaseModel):
+    """Generic connection between nodes (flexible schema)."""
+
+    from_node: str = Field(..., description="Source node ID")
+    to_node: str = Field(..., description="Target node ID")
+    relation_type: Optional[str] = Field(
+        None,
+        description="Relation type: sequential/dependency/hierarchy/parallel"
+    )
+    label: Optional[str] = Field(None, description="Connection label")
+
+    @field_validator("from_node", "to_node")
+    def validate_node_id(cls, v: str) -> str:
+        if not v or not v.strip():
+            raise ValueError("Node ID cannot be empty")
+        return v
+
+
+class FlexibleRoadmap(BaseModel):
+    """Flexible roadmap structure (v2.0)."""
+
+    title: str = Field(..., description="Roadmap title")
+    structure_type: str = Field(
+        ...,
+        description="Structure type: linear_flow/layered/parallel/three_column/"
+                    "radial/matrix/custom"
+    )
+    description: Optional[str] = Field(None, description="Overall description")
+
+    # Flexible payload
+    data: Dict[str, Any] = Field(
+        ...,
+        description="Structured data organized per structure_type"
+    )
+
+    connections: List[Connection] = Field(
+        default_factory=list,
+        description="Connections between nodes"
+    )
+
+    @field_validator("data")
+    def validate_data_not_empty(cls, v: Dict[str, Any]) -> Dict[str, Any]:
+        if not v or len(v) == 0:
+            raise ValueError("data字段不能为空")
+        return v
+
+    @field_validator("connections")
+    def validate_connection_references(cls, v: List[Connection], info):
+        if not v:
+            return v
+
+        data = info.data.get("data", {})
+        all_ids = cls._collect_all_ids(data)
+        id_set = set(all_ids)
+
+        for conn in v:
+            if conn.from_node not in id_set:
+                raise ValueError(f"连接引用了不存在的节点：{conn.from_node}")
+            if conn.to_node not in id_set:
+                raise ValueError(f"连接引用了不存在的节点：{conn.to_node}")
+
+        return v
+
+    @staticmethod
+    def _collect_all_ids(data: Dict[str, Any]) -> List[str]:
+        """Recursively collect all 'id' values (keeps duplicates)."""
+        ids: List[str] = []
+
+        def traverse(obj):
+            if isinstance(obj, dict):
+                if "id" in obj:
+                    ids.append(obj["id"])
+                for value in obj.values():
+                    traverse(value)
+            elif isinstance(obj, list):
+                for item in obj:
+                    traverse(item)
+
+        traverse(data)
+        return ids
+
+    def validate_id_uniqueness(self) -> None:
+        """Validate ID uniqueness across all nodes."""
+        all_ids = self._collect_all_ids(self.data)
+        seen = set()
+        duplicates = set()
+        for node_id in all_ids:
+            if node_id in seen:
+                duplicates.add(node_id)
+            else:
+                seen.add(node_id)
+        if duplicates:
+            raise ValueError(f"发现重复ID: {sorted(duplicates)}")

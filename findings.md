@@ -1,20 +1,32 @@
 # Findings
 
-## Repository Context
-- Target directory for new pipeline: `Dev-Try-MVP/text2scienceflow/logicflow`
-- PRD defines strong-logic pipeline with SVG-first output and order: logic_graph → draft image → layout_plan
+## Current Code State (v1)
+- `extractors/schemas.py` enforces three-column structure with fixed fields.
+- `extractors/prompts.py` forces three-column layout in prompt rules.
 
-## Existing Pipelines
-- AutoFigure-Edit: text → figure.png → SAM boxes → template.svg → optimized_template.svg → final.svg
-- ppt: layout/content extraction → PPT/draw.io
+## v2 Phase 1 Implemented
+- `extractors/schemas_v2.py` added with flexible `data` and connection validation.
+- `extractors/prompts_v2.py` added with multi-structure few-shot examples.
+- Tests added: `tests/test_schemas_v2.py`, `tests/test_prompts_v2.py`.
+- `tests/conftest.py` ensures local import path for pytest.
 
-## Key Constraints from PRD
-- Logic-first, template optional, style must not distort logic
-- Layout derived from image after draft generation
-- SVG is single source of truth for downstream formats
-- Allow manual intervention at logic_graph/layout_plan/template.svg
+## v2 Phase 2 Implemented
+- `style/style_dimensions.py` defines 9 style dimensions.
+- `style/style_processor.py` supports user style parsing + presets.
+- Tests added: `tests/test_style_processor.py`.
 
-## Integration Notes
-- logicflow supports optional AutoFigure-Edit call via CLI flags
-- When boxlib.json is available, layout_plan is derived from those boxes (preferred)
+## v2 Phase 3 Implemented
+- `prompt_builder_v2.py` builds 4-layer prompts for multiple structure types.
+- Tests added: `tests/test_prompt_builder_v2.py`.
 
+## v2 Phase 4 Implemented
+- `extractors/structured_extractor_v2.py` added (LLM extraction using v2 prompt/schema).
+- `tests/test_extractor_v2.py` added (API-gated).
+- `pipeline_v2.py` added (5-step pipeline).
+- `cli_v2.py` added (v2 CLI entry).
+
+## Style Reference (style.md)
+- 9 dimensions: visual medium/texture, color scheme, typography, shape language, lines/connection, icon/illustration, information structure, whitespace/grid, tone/scene tag.
+
+## Validation Sample
+- PDF for validation: `Dev-Try-MVP/text2scienceflow/input/ClearAgent：AgenticBinaryAnalysisforEffective.pdf`.

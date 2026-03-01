@@ -5,9 +5,10 @@ Nanobanana Image Generator - UNIAPI Integration
 
 import os
 import base64
-import requests
 from pathlib import Path
 from typing import Optional
+
+from uniapi_curl_client import UniAPICurlClient, use_curl_fallback
 
 
 class NanobananaGenerator:
@@ -30,18 +31,18 @@ class NanobananaGenerator:
         self.api_key = api_key or os.getenv("UNIAPI_API_KEY")
         self.base_url = base_url or os.getenv("UNIAPI_API_URL")
         self.model = model
+        self.use_curl = use_curl_fallback()
 
         if not self.api_key:
             raise ValueError("UNIAPI_API_KEY not found. Set env variable or pass api_key parameter.")
         if not self.base_url:
             raise ValueError("UNIAPI_API_URL not found. Set env variable or pass base_url parameter.")
 
-        # 确保base_url格式正确
-        if not self.base_url.endswith('/'):
-            self.base_url += '/'
-
-        # API endpoint
+        # API endpoint (requests/curl are both supported; curl client normalizes /v1)
+        if not self.base_url.endswith("/"):
+            self.base_url += "/"
         self.endpoint = f"{self.base_url}v1/images/generations"
+        self.curl_client = UniAPICurlClient(api_key=self.api_key, base_url=self.base_url)
 
         print(f"✅ NanobananaGenerator initialized")
         print(f"   Model: {self.model}")
@@ -75,49 +76,58 @@ class NanobananaGenerator:
         print(f"   Size: {size}")
         print(f"   Quality: {quality}")
 
-        # 构造请求
-        payload = {
-            "model": self.model,
-            "prompt": prompt,
-            "n": n,
-            "size": size,
-            "quality": quality,
-            "response_format": response_format
-        }
-
-        headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "Content-Type": "application/json"
-        }
-
         # 调用API
         try:
-            print(f"\n📡 Calling API: {self.endpoint}")
-            response = requests.post(
-                self.endpoint,
-                json=payload,
-                headers=headers,
-                timeout=120  # 2分钟超时（文生图可能较慢）
-            )
+            if self.use_curl:
+                print(f"\n📡 Calling API via curl: {self.endpoint}")
+                result = self.curl_client.images_generations(
+                    model=self.model,
+                    prompt=prompt,
+                    n=n,
+                    size=size,
+                    quality=quality,
+                    response_format=response_format,
+                )
+            else:
+                import requests
 
-            if response.status_code != 200:
-                error_msg = f"API error: {response.status_code}"
-                try:
-                    error_detail = response.json()
-                    error_msg += f"\n{error_detail}"
-                except:
-                    error_msg += f"\n{response.text}"
-                raise Exception(error_msg)
+                # 构造请求
+                payload = {
+                    "model": self.model,
+                    "prompt": prompt,
+                    "n": n,
+                    "size": size,
+                    "quality": quality,
+                    "response_format": response_format,
+                }
+                headers = {
+                    "Authorization": f"Bearer {self.api_key}",
+                    "Content-Type": "application/json",
+                }
 
-            print(f"✅ API call successful!")
+                print(f"\n📡 Calling API: {self.endpoint}")
+                response = requests.post(
+                    self.endpoint,
+                    json=payload,
+                    headers=headers,
+                    timeout=120,  # 2分钟超时（文生图可能较慢）
+                )
 
-        except requests.exceptions.Timeout:
-            raise Exception("API timeout (120s). The model might be busy, please retry.")
-        except requests.exceptions.RequestException as e:
+                if response.status_code != 200:
+                    error_msg = f"API error: {response.status_code}"
+                    try:
+                        error_detail = response.json()
+                        error_msg += f"\n{error_detail}"
+                    except Exception:
+                        error_msg += f"\n{response.text}"
+                    raise Exception(error_msg)
+
+                result = response.json()
+
+            print("✅ API call successful!")
+        except Exception as e:
             raise Exception(f"API request failed: {e}")
 
-        # 解析响应
-        result = response.json()
         print(f"   Response keys: {list(result.keys())}")
 
         # 获取图像数据
@@ -144,14 +154,22 @@ class NanobananaGenerator:
             output_path.write_bytes(image_bytes)
 
         elif response_format == "url":
-            # URL格式
+            # URL格式（不推荐；会额外下载）
             if "url" not in image_data:
                 raise Exception(f"Expected 'url' in response, got: {list(image_data.keys())}")
 
             image_url = image_data["url"]
             print(f"   Downloading from: {image_url}")
-            image_response = requests.get(image_url, timeout=60)
-            output_path.write_bytes(image_response.content)
+            if self.use_curl:
+                import subprocess
+                proc = subprocess.run(["curl", "-sS", "-L", image_url], capture_output=True, check=False)
+                if proc.returncode != 0:
+                    raise Exception(proc.stderr.decode("utf-8", errors="replace"))
+                output_path.write_bytes(proc.stdout)
+            else:
+                import requests
+                image_response = requests.get(image_url, timeout=60)
+                output_path.write_bytes(image_response.content)
 
         else:
             raise ValueError(f"Unsupported response_format: {response_format}")

@@ -1,5 +1,7 @@
 # RoadmapGenerator 文档中心
 
+> 更新（2026-02-26）：代码生成SVG的 Pipeline 2 已从代码库移除。本文档仅面向 Pipeline 1，技术细节中与 Pipeline 2 相关的内容将标注为 Legacy 参考。
+
 欢迎使用 RoadmapGenerator！这里是完整的文档索引。
 
 ## 📚 文档导航
@@ -31,20 +33,18 @@
 #### 系统架构
 - 整体架构图
 - 模块化设计理念
-- 双Pipeline架构
+- 单Pipeline架构（AI图像生成）
 
-#### 双Pipeline详解
+#### Pipeline架构
 - Pipeline 1: AI图像生成（JSON约束文生图）
-- Pipeline 2: 代码生成SVG
-- 性能对比与选择建议
+- Pipeline 2: 代码生成SVG（Legacy，已移除）
+- 性能对比与选择建议（Legacy参考）
 
 #### 核心组件API
 - `StructuredExtractor` - 结构化提取器
 - `PromptBuilder` - Prompt构建器
 - `NanobananaGenerator` - 图像生成器
 - `ConstrainedImageGenerator` - 完整AI Pipeline
-- `RoadmapGenerator` - 代码生成Pipeline
-- `ThreeColumnVerticalTemplate` - 布局模板
 
 #### 数据模型
 - Pydantic Schema完整定义
@@ -52,13 +52,11 @@
 
 #### 配置选项
 - 环境变量配置
-- 模板配置参数（20+项）
-- 导出配置
+- 图像生成参数（尺寸、质量、风格）
 
 #### 扩展开发
 - 添加新视觉风格
-- 添加新布局模板
-- 添加新导出格式
+- 提取/Prompt优化
 
 #### 性能优化
 - 提取优化（缓存、批量）
@@ -146,7 +144,7 @@
   - standard vs hd详细对比
   - DPI影响分析
 
-#### 代码生成Pipeline原理
+#### 代码生成Pipeline原理（Legacy，已移除）
 - **模板布局计算算法**
   - Canvas尺寸计算公式
   - Stage高度计算（三栏取最大值）
@@ -245,10 +243,10 @@ PROCESS_PRINCIPLES.md → "Phase 2: Prompt构建原理" → "约束强度设计"
 
 | 文档 | 大小 | 行数 | 目标读者 | 阅读时间 |
 |------|------|------|---------|---------|
-| README.md | 12KB | 282行 | 所有用户 | 10分钟 |
-| TECHNICAL_GUIDE.md | 30KB | 1,233行 | 开发者 | 30分钟 |
-| PROCESS_PRINCIPLES.md | 56KB | 1,908行 | 研究者 | 60分钟 |
-| **总计** | **98KB** | **3,423行** | - | **100分钟** |
+| README.md | 8KB | 158行 | 所有用户 | 10分钟 |
+| TECHNICAL_GUIDE.md | 32KB | 1,237行 | 开发者 | 30分钟 |
+| PROCESS_PRINCIPLES.md | 60KB | 1,912行 | 研究者 | 60分钟 |
+| **总计** | **100KB** | **3,307行** | - | **100分钟** |
 
 ---
 
@@ -260,15 +258,19 @@ PROCESS_PRINCIPLES.md → "Phase 2: Prompt构建原理" → "约束强度设计"
 
 ### 测试数据
 - **示例文本**: `examples/ai_education_research_method.txt`
-- **示例JSON**: `templates/examples/example_0.json`
+- **示例JSON**: `examples/example_0.json`
 
 ### 测试套件
-- **单元测试**: `tests/` (7个测试文件)
+- **单元测试**: `tests/` (3个测试文件)
 - **运行测试**: `pytest tests/ -v`
 
 ---
 
 ## 📝 文档更新日志
+
+### v1.1.0 (2026-02-26)
+- ✅ 标记 Pipeline 2 为 Legacy（已移除）
+- ✅ 更新示例JSON路径与测试统计
 
 ### v1.0.0 (2026-02-25)
 - ✅ 创建 TECHNICAL_GUIDE.md (技术文档)

@@ -3,10 +3,8 @@
 # Core dependencies
 pydantic>=2.0.0           # Data validation and schemas
 openai>=1.0.0             # LLM API client
-
-# Export dependencies
-cairosvg>=2.7.0           # SVG to PNG/PDF conversion
-cairocffi>=1.6.0          # Cairo bindings (cairosvg dependency)
+PyPDF2>=3.0.0             # PDF text extraction
+python-docx>=0.8.11       # DOCX text extraction
 
 # Testing dependencies (optional)
 pytest>=7.0.0             # Testing framework

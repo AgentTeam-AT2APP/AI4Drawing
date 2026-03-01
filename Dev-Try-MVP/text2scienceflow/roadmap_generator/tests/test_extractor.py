@@ -30,7 +30,7 @@ def test_extract_example():
     method_text = text_path.read_text(encoding="utf-8")
 
     # Read example JSON for few-shot
-    example_path = Path(__file__).parent.parent / "templates" / "examples" / "example_0.json"
+    example_path = Path(__file__).parent.parent / "examples" / "example_0.json"
     example_data = json.loads(example_path.read_text(encoding="utf-8"))
 
     # Extract roadmap
@@ -74,4 +74,3 @@ def test_extract_example():
 
 if __name__ == "__main__":
     test_extract_example()
-

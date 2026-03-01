@@ -5,6 +5,7 @@ JSON to Image Prompt Generator for nanobanana
 
 from typing import Dict, List, Any
 import json
+from extractors.schemas import FlexibleRoadmap
 
 
 class PromptBuilder:
@@ -236,6 +237,237 @@ OUTPUT FORMAT:
 - Suitable for academic publication
 """
 
+
+class FlexiblePromptBuilder:
+    """
+    Flexible prompt builder (v2.0) that adapts to structure_type
+    and merges style description.
+    """
+
+    def build_prompt(
+        self,
+        roadmap: FlexibleRoadmap,
+        style_description: str
+    ) -> str:
+        # Layer 1: style
+        layer1 = style_description
+
+        # Layer 2: layout constraints
+        layer2 = self._build_layout_constraints(roadmap)
+
+        # Layer 3: structure constraints
+        layer3 = self._build_structure_constraints(roadmap)
+
+        # Layer 4: visual requirements
+        layer4 = self._build_visual_requirements()
+
+        return f"""
+{layer1}
+
+{'='*60}
+
+{layer2}
+
+{'='*60}
+
+{layer3}
+
+{'='*60}
+
+{layer4}
+""".strip()
+
+    def _build_layout_constraints(self, roadmap: FlexibleRoadmap) -> str:
+        layout_prompts = {
+            "linear_flow": """
+# 布局类型：线性流程图
+- 从左到右或从上到下线性流程
+- 每个步骤用圆角矩形表示
+- 箭头连接各步骤
+""",
+            "layered": """
+# 布局类型：分层架构图
+- 从上到下分层结构
+- 每层用大矩形框表示
+- 层间清晰分隔
+""",
+            "three_column": """
+# 布局类型：三栏垂直布局
+- 每个阶段包含3列：左栏 | 中栏 | 右栏
+- 阶段垂直堆叠
+- 中栏可有虚线分组框
+""",
+        }
+        return layout_prompts.get(
+            roadmap.structure_type,
+            f"# 布局类型：{roadmap.structure_type}\n根据数据结构灵活布局"
+        )
+
+    def _build_structure_constraints(self, roadmap: FlexibleRoadmap) -> str:
+        # If the declared structure_type doesn't match the actual `data` shape,
+        # fall back to a generic, ID-based constraints block.
+        if roadmap.structure_type == "linear_flow":
+            steps = roadmap.data.get("steps", [])
+            if isinstance(steps, list) and steps:
+                return self._generate_linear_constraints(roadmap)
+            return self._generate_generic_constraints(roadmap)
+        if roadmap.structure_type == "layered":
+            layers = roadmap.data.get("layers", [])
+            if isinstance(layers, list) and layers:
+                return self._generate_layered_constraints(roadmap)
+            return self._generate_generic_constraints(roadmap)
+        if roadmap.structure_type == "three_column":
+            stages = roadmap.data.get("stages", [])
+            if isinstance(stages, list) and stages:
+                return self._generate_three_column_constraints(roadmap)
+            return self._generate_generic_constraints(roadmap)
+        return self._generate_generic_constraints(roadmap)
+
+    def _generate_linear_constraints(self, roadmap: FlexibleRoadmap) -> str:
+        steps = roadmap.data.get("steps", [])
+        lines = [
+            "CRITICAL STRUCTURE REQUIREMENTS",
+            f"Total Steps: {len(steps)}",
+            f"EXACTLY {len(steps)} steps!\n"
+        ]
+        for i, step in enumerate(steps, 1):
+            lines.append(f"Step {i}: {step.get('name', step.get('id'))}")
+        return "\n".join(lines)
+
+    def _generate_layered_constraints(self, roadmap: FlexibleRoadmap) -> str:
+        layers = roadmap.data.get("layers", [])
+        lines = [
+            "CRITICAL STRUCTURE REQUIREMENTS",
+            f"Total Layers: {len(layers)}",
+            f"EXACTLY {len(layers)} layers!\n"
+        ]
+        for i, layer in enumerate(layers, 1):
+            lines.append(f"Layer {i}: {layer.get('name', layer.get('id'))}")
+        return "\n".join(lines)
+
+    def _generate_three_column_constraints(self, roadmap: FlexibleRoadmap) -> str:
+        stages = roadmap.data.get("stages", [])
+        lines = [
+            "CRITICAL STRUCTURE REQUIREMENTS",
+            f"Total Stages: {len(stages)}",
+            f"EXACTLY {len(stages)} stages!\n"
+        ]
+        for i, stage in enumerate(stages, 1):
+            lines.append(f"\nStage {i}: {stage.get('name', stage.get('id'))}")
+            lines.append(f"  Left: {len(stage.get('left', []))} items")
+            lines.append(f"  Center: {len(stage.get('center', []))} items")
+            lines.append(f"  Right: {len(stage.get('right', []))} items")
+        return "\n".join(lines)
+
+    def _generate_generic_constraints(self, roadmap: FlexibleRoadmap) -> str:
+        nodes: List[Dict[str, Any]] = []
+        maybe_nodes = getattr(roadmap, "nodes", None)
+        if isinstance(maybe_nodes, list):
+            nodes = list(maybe_nodes)
+        if not nodes and isinstance(roadmap.data, dict) and roadmap.data:
+            nodes = self._extract_nodes_from_data(roadmap.data)
+
+        lines: List[str] = []
+        lines.append("CRITICAL STRUCTURE REQUIREMENTS (MUST FOLLOW EXACTLY):")
+        lines.append("=" * 60)
+        lines.append("STRUCTURE SUMMARY")
+        lines.append("=" * 60)
+        lines.append(f"Structure Type: {roadmap.structure_type}")
+        lines.append(f"Total Nodes: {len(nodes)}")
+        lines.append(f"Total Connections: {len(roadmap.connections)}\n")
+
+        if nodes:
+            lines.append("DETAILED NODES:")
+            for i, node in enumerate(nodes, 1):
+                node_id = node.get("id", "")
+                label = node.get("label") or node.get("text") or node.get("name") or node.get("type") or ""
+                path = node.get("path", "")
+                if path:
+                    lines.append(f"  {i}. {node_id} - {label} (path: {path})")
+                else:
+                    lines.append(f"  {i}. {node_id} - {label}")
+            lines.append("")
+
+        lines.append("CONNECTIONS:")
+        if roadmap.connections:
+            for i, conn in enumerate(roadmap.connections, 1):
+                a = conn.from_node
+                b = conn.to_node
+                rel = conn.relation_type
+                lbl = f" ({conn.label})" if conn.label else ""
+                lines.append(f"  {i}. {a} → {b} [{rel}]{lbl}")
+        else:
+            lines.append("  (none)")
+
+        lines.append("\nREMINDER:")
+        lines.append("- Do NOT add extra nodes")
+        lines.append("- Do NOT remove nodes")
+        lines.append("- Keep all node ids exactly as listed")
+
+        return "\n".join(lines).strip()
+
+    def _extract_nodes_from_data(self, data: Any) -> List[Dict[str, Any]]:
+        """Extract node-like dicts (with `id`) from arbitrary nested `data`."""
+        nodes: List[Dict[str, Any]] = []
+        seen: set[str] = set()
+
+        def walk(obj: Any, path: str) -> None:
+            if isinstance(obj, dict):
+                node_id = obj.get("id")
+                if isinstance(node_id, str) and node_id and node_id not in seen:
+                    seen.add(node_id)
+                    nodes.append(
+                        {
+                            "id": node_id,
+                            "label": obj.get("label") or obj.get("text") or obj.get("name") or obj.get("type") or "",
+                            "path": path,
+                        }
+                    )
+                for k, v in obj.items():
+                    child_path = f"{path}.{k}" if path else str(k)
+                    walk(v, child_path)
+            elif isinstance(obj, list):
+                for idx, item in enumerate(obj):
+                    child_path = f"{path}.{idx}" if path else str(idx)
+                    walk(item, child_path)
+
+        walk(data, "")
+        return nodes
+
+    def _build_visual_requirements(self) -> str:
+        return """
+VISUAL REQUIREMENTS:
+- Clear visual hierarchy
+- Consistent spacing and alignment
+- Readable text
+- Clear connections/arrows
+""".strip()
+
+
+class TextOnlyPromptBuilder:
+    """Prompt builder for text-only structured outlines (no JSON constraints)."""
+
+    def build_prompt(self, structured_text: str, style_description: str) -> str:
+        return f"""
+{style_description}
+
+{'='*60}
+STRUCTURED OUTLINE (AUTHORITATIVE):
+{'='*60}
+{structured_text}
+
+{'='*60}
+VISUAL REQUIREMENTS:
+{'='*60}
+1. Use clear typography and legible text.
+2. Maintain consistent spacing and alignment.
+3. Use arrows or lines to show relationships if listed.
+4. Preserve the hierarchy in the outline.
+5. Do not add new content beyond the outline.
+6. If content is dense, reduce font size slightly but keep readability. Avoid overflow.
+
+Title: (use outline title)
+""".strip()
 
 def test_prompt_builder():
     """测试示例"""

@@ -13,7 +13,7 @@ def test_load_example_0():
     """Test loading and validating example_0.json."""
 
     # Read example JSON
-    example_path = Path(__file__).parent.parent / "templates" / "examples" / "example_0.json"
+    example_path = Path(__file__).parent.parent / "examples" / "example_0.json"
     data = json.loads(example_path.read_text(encoding="utf-8"))
 
     # Parse with Pydantic

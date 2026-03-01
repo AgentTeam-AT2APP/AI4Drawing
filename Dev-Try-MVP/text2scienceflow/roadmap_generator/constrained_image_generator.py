@@ -8,13 +8,16 @@ from pathlib import Path
 from typing import Optional, List, Dict, Any
 
 from extractors.structured_extractor import StructuredExtractor
-from extractors.schemas import Roadmap
-from prompt_builder import PromptBuilder
+from extractors.text_extractor import TextExtractor
+from extractors.schemas import FlexibleRoadmap
+from prompt_builder import FlexiblePromptBuilder
+from style.style_processor import StyleProcessor
+from style.style_image_analyzer import StyleImageAnalyzer
 from generators.nanobanana_generator import NanobananaGenerator
 
 
 class ConstrainedImageGenerator:
-    """JSON约束文生图生成器"""
+    """JSON约束文生图生成器（默认灵活结构管线）"""
 
     def __init__(
         self,
@@ -43,9 +46,9 @@ class ConstrainedImageGenerator:
         self.extractor = StructuredExtractor(api_key, base_url, extraction_model)
         print(f"   ✓ Model: {extraction_model}")
 
-        # Phase 2: Prompt构造
-        print("\n[Component 2] PromptBuilder")
-        self.prompt_builder = PromptBuilder(style=style)
+        # Phase 2: Prompt构造（灵活结构）
+        print("\n[Component 2] FlexiblePromptBuilder")
+        self.prompt_builder = FlexiblePromptBuilder()
         print(f"   ✓ Style: {style}")
 
         # Phase 3: 图像生成
@@ -56,6 +59,9 @@ class ConstrainedImageGenerator:
             model=image_model
         )
 
+        self.style = style
+        self.extraction_model = extraction_model
+
         print("\n" + "="*70)
         print("✅ INITIALIZATION COMPLETE")
         print("="*70)
@@ -65,6 +71,8 @@ class ConstrainedImageGenerator:
         method_text: str,
         output_dir: Path,
         example_data: Optional[List[Dict[Any, Any]]] = None,
+        style_desc: Optional[str] = None,
+        style_image: Optional[Path] = None,
         image_size: str = "1024x1024",
         image_quality: str = "standard",
         save_intermediate: bool = True
@@ -76,6 +84,8 @@ class ConstrainedImageGenerator:
             method_text: 研究方法文本
             output_dir: 输出目录
             example_data: Few-shot示例（可选）
+            style_desc: 用户自定义风格描述（可选）
+            style_image: 风格参考图（可选，优先于style_desc）
             image_size: 图像尺寸（1024x1024, 1792x1024, 1024x1792）
             image_quality: 图像质量（standard, hd）
             save_intermediate: 是否保存中间结果（JSON, Prompt）
@@ -100,24 +110,15 @@ class ConstrainedImageGenerator:
         print("="*70)
 
         try:
-            roadmap: Roadmap = self.extractor.extract(
+            roadmap: FlexibleRoadmap = self.extractor.extract_flexible(
                 method_text,
                 example_data or []
             )
             print(f"\n✅ Extraction successful!")
             print(f"   Title: {roadmap.title}")
-            print(f"   Stages: {len(roadmap.stages)}")
-            print(f"   Connections: {len(roadmap.stage_connections)}")
-
-            # 统计节点数量
-            total_items = 0
-            for stage in roadmap.stages:
-                total_items += len(stage.left_column.items)
-                for group in stage.center_column.groups:
-                    total_items += len(group.items)
-                total_items += len(stage.right_column.items)
-
-            print(f"   Total items: {total_items}")
+            print(f"   Structure: {roadmap.structure_type}")
+            print(f"   Nodes: {len(roadmap.nodes)}")
+            print(f"   Connections: {len(roadmap.connections)}")
 
         except Exception as e:
             print(f"\n❌ Extraction failed: {e}")
@@ -127,28 +128,46 @@ class ConstrainedImageGenerator:
         if save_intermediate:
             json_path = output_dir / "roadmap_structure.json"
             json_path.write_text(
-                roadmap.model_dump_json(indent=2, by_alias=True),
+                roadmap.model_dump_json(indent=2),
                 encoding="utf-8"
             )
             outputs["json"] = json_path
             print(f"\n💾 Saved structure: {json_path}")
 
         # ======================================================================
-        # Phase 2: Prompt构造
+        # Phase 2: 风格处理 + Prompt构造
         # ======================================================================
         print("\n" + "="*70)
-        print("[PHASE 2/3] PROMPT CONSTRUCTION")
+        print("[PHASE 2/3] STYLE + PROMPT CONSTRUCTION")
         print("="*70)
 
         try:
-            roadmap_dict = roadmap.model_dump(by_alias=True)
-            prompt = self.prompt_builder.build_prompt(roadmap_dict)
+            style_reference_block = None
+            if style_image:
+                if style_desc:
+                    print("⚠️  Detected style_image, ignoring style_desc.")
+                analyzer = StyleImageAnalyzer(
+                    api_key=self.extractor.api_key,
+                    base_url=self.extractor.base_url,
+                    model=self.extraction_model,
+                )
+                analysis = analyzer.analyze(style_image)
+                style_reference_block = StyleProcessor.format_style_from_dimensions(
+                    analysis.get("dimensions", {}),
+                    source_name=Path(style_image).name,
+                    summary=analysis.get("summary", ""),
+                )
+                preset_block = StyleProcessor.get_predefined_style(self.style)
+                style_desc = StyleProcessor.merge_style_blocks(preset_block, style_reference_block)
+            else:
+                style_desc = StyleProcessor.process_style(style_desc, self.style)
+
+            prompt = self.prompt_builder.build_prompt(roadmap, style_desc)
 
             print(f"\n✅ Prompt generated!")
             print(f"   Length: {len(prompt)} characters")
             print(f"   Lines: {len(prompt.split(chr(10)))}")
 
-            # 显示Prompt预览
             preview_lines = prompt.split('\n')[:20]
             print(f"\n📝 Prompt preview (first 20 lines):")
             print("-" * 70)
@@ -160,8 +179,18 @@ class ConstrainedImageGenerator:
             print(f"\n❌ Prompt construction failed: {e}")
             raise
 
-        # 保存Prompt
         if save_intermediate:
+            if style_reference_block:
+                style_reference_path = output_dir / "style_reference.txt"
+                style_reference_path.write_text(style_reference_block, encoding="utf-8")
+                outputs["style_reference"] = style_reference_path
+                print(f"\n💾 Saved style reference: {style_reference_path}")
+
+            style_path = output_dir / "style_description.txt"
+            style_path.write_text(style_desc or "", encoding="utf-8")
+            outputs["style"] = style_path
+            print(f"\n💾 Saved style description: {style_path}")
+
             prompt_path = output_dir / "generation_prompt.txt"
             prompt_path.write_text(prompt, encoding="utf-8")
             outputs["prompt"] = prompt_path
@@ -205,8 +234,32 @@ class ConstrainedImageGenerator:
 
     def set_style(self, style: str):
         """设置图表风格"""
-        self.prompt_builder.style = style
+        self.style = style
         print(f"✅ Style changed to: {style}")
+
+    def generate_from_file(
+        self,
+        input_path: Path,
+        output_dir: Path,
+        example_data: Optional[List[Dict[Any, Any]]] = None,
+        style_desc: Optional[str] = None,
+        style_image: Optional[Path] = None,
+        image_size: str = "1024x1024",
+        image_quality: str = "standard",
+        save_intermediate: bool = True
+    ) -> Dict[str, Path]:
+        """从文件生成路线图（支持txt/pdf/docx）"""
+        method_text = TextExtractor.extract(Path(input_path))
+        return self.generate(
+            method_text=method_text,
+            output_dir=output_dir,
+            example_data=example_data,
+            style_desc=style_desc,
+            style_image=style_image,
+            image_size=image_size,
+            image_quality=image_quality,
+            save_intermediate=save_intermediate
+        )
 
 
 def test_constrained_generator():
