@@ -23,10 +23,6 @@ Dev-Try-MVP/text2scienceflow/roadmap_generator/outputs_v2_density/
 # Sensitive inputs
 Dev-Try-MVP/text2scienceflow/input/
 Dev-Try-MVP/text2scienceflow/input/**
-Dev-Try-MVP/text2scienceflow/input/AutoFigure-Edit/
-Dev-Try-MVP/text2scienceflow/AutoFigure-Edit/
-/Dev-Try-MVP/text2scienceflow/input/AutoFigure-Edit/
-/Dev-Try-MVP/text2scienceflow/AutoFigure-Edit/
 /Dev-Try-MVP/text2scienceflow/input/*.pdf
 
 # macOS
