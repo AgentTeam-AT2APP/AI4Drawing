@@ -1,0 +1,178 @@
+# Engineering Report Style (Reference)
+
+1. Visual Medium & Texture
+   - Flat vector style
+   - Minimal shadows, clean edges
+
+2. Color System
+   - Light background + thin colored borders
+   - Low saturation with restrained accents (blue/green/orange/red zones)
+
+3. Typography & Layout
+   - Sans-serif font
+   - Bold titles, clear hierarchy
+
+4. Shape Language
+   - Consistent rounded-rectangle cards
+   - Clear section blocks
+
+5. Lines & Connections
+   - Thin strokes
+   - Straight arrows with clear direction
+
+6. Icons & Illustration
+   - Linear icons
+   - Consistent line weight, light decoration
+
+7. Information Structure & Narrative
+   - Logical and well organized
+   - Clear structure and hierarchy
+   - Concise yet insightful
+
+8. Whitespace & Grid
+   - Strict grid alignment
+   - Balanced whitespace
+
+9. Tone & Scene Tag
+   - Engineering architecture infographic
+   - Enterprise technical report style
+
+# 风格参考图（image copy.png）
+摘要: 扁平化技术流程图，低饱和配色，细线框与箭头连接，模块卡片分区清晰，信息密度中等偏高。
+
+# 风格维度解析
+1. 视觉媒介与质感
+   - 扁平化设计
+   - 阴影：无阴影
+2. 配色体系
+   - 色相：莫兰迪
+   - 饱和度：低饱和
+3. 字体与排版
+   - 字体：无衬线
+   - 排版密度：适中
+4. 形状语言
+   - 形状：圆角
+   - 容器：卡片
+5. 线条、边框与连接
+   - 线条粗细：细线
+   - 边框风格：实线
+   - 连接方式：箭头
+6. 图标与插画风格
+   - 线性图标
+7. 信息结构与叙事
+   - 结构类型：流程
+   - 信息密度：适中
+8. 留白与网格
+   - 留白：平衡
+   - 对齐：严格网格对齐
+9. 语气与场景标签
+   - 工程架构信息图
+
+============================================================
+STRUCTURED OUTLINE (AUTHORITATIVE):
+============================================================
+## ClearAgent: Structured Summary
+
+### Motivation: Why binary vulnerability detection is hard
+Static vulnerability detection for COTS binaries is essential when source code is unavailable. Most existing pipelines lift binaries into an intermediate representation (IR) and then apply static analysis or decompilation. In practice, they often fail on real-world software because:
+
+- **Binary translation introduces ambiguity**, such as unresolved indirect calls that yield incomplete or incorrect call graphs.
+- **Runtime semantics are difficult to model**, especially for firmware where data may flow through IPC mechanisms or environment variables.
+- **Static analysis does not scale well** due to issues like path explosion and limited context sensitivity.
+
+LLM-based methods are promising, but they struggle with **hallucinations**, weak grounding in actual code properties, and limited ability to maintain **long-horizon guidance** while navigating large binaries.
+
+---
+
+### Core idea: ClearAgent
+ClearAgent is an agentic framework for binary vulnerability detection built around a **binary interface** designed to support both precise analysis and LLM reasoning. The interface is:
+
+- **Analyzer-friendly:** It uses **LLVM IR** as the primary representation to preserve semantics and enable precise analyses and metadata (e.g., points-to and taint information).
+- **LLM-friendly:** It maintains explicit alignment between **assembly**, **LLVM IR**, and **decompiled pseudo-C**, allowing cross-checking and reasoning at different abstraction levels.
+- **Context-aware:** It tracks where the agent has explored within the call graph and CFG so the agent stays oriented and can choose productive next steps.
+
+ClearAgent works iteratively: it explores suspicious areas and, when it produces a candidate vulnerability report, it attempts **validation** by constructing concrete inputs that would trigger the suspected behavior.
+
+---
+
+### Workflow: How an analysis session runs
+A session is guided by:
+
+- A **system prompt** describing the target binary, the expected CWE categories, and how to use the interface.
+- An **exploration strategy**, including standard traversals (DFS/BFS, forward/backward) and phased workflows (e.g., analysis → verification).
+
+The agent uses general-purpose LLMs to interpret tool outputs and decide which tool calls to make. A **Binary Database** stores translated binaries (assembly + LLVM IR); pseudo-C is produced on demand. The system can also use standard OS tools (terminal/filesystem/networking) to support tasks like exploit/PoC development.
+
+---
+
+### Binary interface: Main components
+
+#### 1) Binary Language Server
+Provides two core tools:
+
+- **Query:** Retrieves LLVM IR details for functions/basic blocks/globals, including def-use links. It also returns aligned **assembly** (via addresses) and per-function **pseudo-C**, and supports navigation via callers and callees.
+- **Recover:** Improves lifted IR via **name and type recovery** (expressed in C syntax). The recovered information propagates through references and can improve downstream reasoning, such as resolving indirect calls.
+
+#### 2) Context Manager
+Supports long, multi-step investigations with two tools:
+
+- **Summary:** Stores compact per-function summaries combining (a) LLM natural-language descriptions and (b) IR-derived symbolic/data-flow facts. These are returned later to preserve context.
+- **Trace:** Records exploration history at two levels:
+  - **Binary-scope:** function-level traversal subgraphs in the call graph
+  - **Function-scope:** basic-block traversal subgraphs in the CFG  
+  Trace also supports phase transitions and “stuck” recovery by prompting exploration of unvisited regions or progression to the next phase.
+
+---
+
+### Contributions and initial evidence
+ClearAgent’s key contributions are:
+
+1. A unified interface spanning **assembly, LLVM IR, and pseudo-C** with explicit alignment.
+2. **Context management** (summaries + traces) to guide long-horizon exploration.
+3. Early evaluation on the **NYU CTF Benchmark** and an **IoT firmware** CGI binary, suggesting the approach is practical and promising.
+
+---
+
+## Evaluation Summary (RQ1–RQ2)
+
+### RQ1: Solving NYU CTF binary challenges
+**Setup.** Using Qwen-3, ClearAgent is tasked with generating scripts that directly retrieve flags, with exploration strategies tailored to Pwn and RE challenge types.
+
+**Results.** ClearAgent solves **15 out of 19** challenges by recovering semantics and producing working PoC scripts.
+
+- **Pwn challenges:** The agent identifies the vulnerable call and the impacted stack variable from lifted LLVM IR, computes exact overflow lengths, and cross-validates with assembly when IR typing is wrong (e.g., inferring correct payload sizes despite mis-lifted stack buffers).
+- **RE challenges:** The agent reconstructs encoding logic and queries relevant globals used in computations.
+
+**Failures / limitations (4 cases).**
+1. **Lifted IR inaccuracies:** Overlapped/obfuscated instructions lead to IR errors (e.g., incorrect loop logic and trip counts).
+2. **Exploration guidance limits:** The agent cannot resolve dynamically computed indirect-call targets, gets trapped in runtime/library code, and hits interaction limits.
+
+---
+
+### RQ2: Exploration in a complex program structure (IoT firmware CGI)
+**Motivation.** RQ1 binaries are relatively small and structurally simple; this test evaluates exploration in a more complex real firmware binary with richer calling contexts and control flow.
+
+**Three-phase strategy.**
+1. **Recovery:** Forward BFS locates a dispatch-table initializer. By inspecting memory layout, the agent corrects mistyped globals (e.g., retyping a `char*` into something like an `action[]` struct array), recovers action→handler mappings, and resolves indirect calls.
+2. **Analysis:** The agent examines handlers and identifies a vulnerable path `getenv → asprintf → system`, flagging command injection via API-aware reasoning.
+3. **Verification:** Backward DFS finds where attacker-controlled inputs are set and constructs an end-to-end exploit payload that satisfies both dispatcher selection and environment-variable control.
+
+**Comparison to traditional tools.** Standard analyzers may flag suspicious intra-procedural flows, but they often require manual effort to confirm exploitability and reconstruct a complete trigger path.
+
+**Practical considerations and next steps.**
+- Large libraries can hinder exploration, forcing tradeoffs between analyzing details versus inferring behavior.
+- Large binaries may require slicing to reduce overhead.
+- Trajectory review improves interpretability and debugging.
+- Potential improvements include constraint solving, emulation, specialized semantic/type inference, and on-demand symbolic analysis (e.g., pointer/type-based) to better resolve indirect calls and guide exploration.
+
+============================================================
+VISUAL REQUIREMENTS:
+============================================================
+1. Use clear typography and legible text.
+2. Maintain consistent spacing and alignment.
+3. Use arrows or lines to show relationships if listed.
+4. Preserve the hierarchy in the outline.
+5. Do not add new content beyond the outline.
+6. If content is dense, reduce font size slightly but keep readability. Avoid overflow.
+
+Title: (use outline title)

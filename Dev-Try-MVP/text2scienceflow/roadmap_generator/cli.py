@@ -40,6 +40,9 @@ def generate_image_command(args):
         print("   Or use --api-key and --base-url options")
         sys.exit(1)
 
+    # Default to curl fallback for stability unless explicitly disabled
+    os.environ.setdefault("UNIAPI_USE_CURL", "1")
+
     # Load example data if provided
     example_data = []
     if args.example:
@@ -231,10 +234,12 @@ Environment Variables:
         help="Style reference image path (png/jpg/jpeg)"
     )
     image_parser.add_argument(
-        "--text-only",
-        action="store_true",
-        help="Use text-only structured rewrite (skip JSON extraction)"
+        "--no-text-only",
+        action="store_false",
+        dest="text_only",
+        help="Disable text-only rewrite (use JSON extraction)"
     )
+    image_parser.set_defaults(text_only=True)
     image_parser.add_argument(
         "--rewrite-levels",
         type=int,
