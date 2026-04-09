@@ -44,8 +44,8 @@ pip install -r requirements.txt
 ### 2. 设置环境变量
 
 ```bash
-export UNIAPI_API_KEY="your-api-key"
-export UNIAPI_API_URL="your-api-url"
+export DOUBAO_API_KEY="your-api-key"
+export DOUBAO_API_URL="your-api-url"
 ```
 
 ## 使用方法

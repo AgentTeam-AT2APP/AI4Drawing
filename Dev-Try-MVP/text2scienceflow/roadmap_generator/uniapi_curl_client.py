@@ -14,12 +14,22 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
 
 
-def _normalize_base_url(base_url: str) -> str:
+def normalize_api_base_url(base_url: str) -> str:
     base_url = base_url.strip()
     if not base_url:
         raise ValueError("base_url is empty")
     if base_url.endswith("/"):
         base_url = base_url[:-1]
+
+    # OpenAI/UNIAPI compatibility path
+    if base_url.endswith("/v1"):
+        return base_url
+
+    # Doubao Ark OpenAI-compatible path
+    if base_url.endswith("/api/v3"):
+        return base_url
+
+    # Default behavior for plain host/path
     if not base_url.endswith("/v1"):
         base_url = f"{base_url}/v1"
     return base_url
@@ -33,7 +43,7 @@ class UniAPICurlClient:
     def __post_init__(self) -> None:
         if not self.api_key:
             raise ValueError("api_key is empty")
-        self.base_url = _normalize_base_url(self.base_url)
+        self.base_url = normalize_api_base_url(self.base_url)
 
     def _post_json(self, path: str, payload: Dict[str, Any], timeout_s: int = 180) -> Dict[str, Any]:
         url = f"{self.base_url}{path}"
@@ -108,7 +118,7 @@ class UniAPICurlClient:
         n: int,
         size: str,
         quality: str,
-        response_format: str,
+        response_format: Optional[str] = None,
     ) -> Dict[str, Any]:
         payload: Dict[str, Any] = {
             "model": model,
@@ -116,11 +126,11 @@ class UniAPICurlClient:
             "n": n,
             "size": size,
             "quality": quality,
-            "response_format": response_format,
         }
+        if response_format:
+            payload["response_format"] = response_format
         return self._post_json("/images/generations", payload, timeout_s=240)
 
 
 def use_curl_fallback() -> bool:
     return os.getenv("UNIAPI_USE_CURL", "").strip() in {"1", "true", "yes", "on"}
-

@@ -1,0 +1,154 @@
+# Academic Paper Figure Style
+
+1. Visual Medium & Texture
+   - Flat design
+   - Soft or no shadows
+   - Suitable for black-and-white printing
+
+2. Color System
+   - Primary: black/white/gray
+   - Accents: deep blue, deep red (for emphasis only)
+   - Low saturation for print clarity
+
+3. Typography & Layout
+   - Serif font (formal academic tone)
+   - Clear 3-level sizing hierarchy
+   - Comfortable line spacing, high readability
+
+4. Shape Language
+   - Right angles or slight rounding (professional)
+   - Large section frames
+   - Consistent border style
+
+5. Lines & Connections
+   - Medium-weight solid lines
+   - Arrow connections with clear direction
+   - High contrast
+
+6. Icon Style
+   - Simple linear icons
+   - Minimal or no decoration
+
+7. Information Structure
+   - Process or architecture layout
+   - Clear hierarchy
+   - Moderate information density
+
+8. Whitespace & Grid
+   - Strict alignment
+   - Balanced whitespace
+   - Standard margins
+
+9. Tone
+   - Academic paper figure
+   - Professional, rigorous, clear
+
+============================================================
+DIAGRAM TITLE: ClearAgent: Agentic Binary Analysis for Effective Vulnerability Detection
+LOGIC TYPE: system_architecture
+
+LAYOUT GUIDANCE:
+Layout: Central-bus architecture diagram
+- Place the central message bus / coordinator in the CENTER
+- Distribute functional modules around it (top-left, top-right, bottom-left, bottom-right)
+- Each module box shows: name (bold) + type tag + key mechanism (smaller text)
+- Use bidirectional arrows where feedback loops exist
+- Dashed arrows for verification/formal-proof edges
+============================================================
+CRITICAL STRUCTURE REQUIREMENTS (MUST FOLLOW EXACTLY):
+Total Components (nodes): 11
+Total Relations (edges): 17
+
+NODES:
+  [M1] System Prompt 与 Exploration Strategy
+       type=data  color=green (#27AE60)
+       mechanism: 利用 Chain-of-Thought 提示将问题描述和分阶段搜索策略编码为对代理的高层行为规划。
+       in: 问题描述（目标 CWE 类型与目标二进制）, 搜索策略配置（DFS/BFS、前向/后向、多阶段策略）  |  out: 对 LLM 的全局任务指令, 各阶段的探索与分析策略
+  [M2] LLM 代理（GPT-4 / Claude）
+       type=module  color=steel blue (#4A90D9)
+       mechanism: 通过多轮工具调用和链式推理，在函数和基本块级别迭代探索二进制并作出漏洞判定。
+       in: 系统提示与探索策略, Binary Interface 返回的代码与分析结果, 上下文管理器提供的历史轨迹与摘要  |  out: 对 Binary Interface 工具的函数调用, 对系统工具的 PoC/脚本生成请求, 漏洞分析结论与报告草稿
+  [M3] Binary Database
+       type=data  color=green (#27AE60)
+       mechanism: 对导入的二进制进行静态翻译并持久化三种可分析格式，为 Binary Language Server 提供后端数据。
+       in: 待分析二进制文件, 跨二进制联合分析需求  |  out: 目标二进制的汇编代码, 目标二进制的 LLVM IR 表示, 按需生成的伪 C 代码
+  [M4] Binary Language Server
+       type=module  color=steel blue (#4A90D9)
+       mechanism: 实现 Binary Interface 的 Query 和 Recover 工具，将三种代码表示及静态分析结果组织成适合 LLM 消化的结构化响应。
+       in: 来自 LLM 的 Query/Recover 工具调用, Binary Database 中的汇编、LLVM IR 和伪代码, 静态分析元数据（指针分析、污点信息等）  |  out: 函数级信息（签名、函数体、摘要、调用者/被调者）, 基本块信息（代码、摘要、前驱/后继）, 全局变量信息（值、类型、引用和字符串）, 名称/类型恢复结果
+  [M5] Binary Interface: Query 工具
+       type=tool  color=gray (#7F8C8D)
+       mechanism: 围绕函数、基本块和全局变量提供上下文化查询，暴露结构化控制流和数据流信息。
+       in: 查询目标类型（函数 / 基本块 / 全局变量）, 位置或标识符（函数名、基本块 ID、变量名等）  |  out: 函数签名与函数体, 函数/基本块的高级摘要与调用/控制流关系, 全局变量的值、类型、引用及相关字符串
+  [M6] Binary Interface: Recover 工具
+       type=tool  color=gray (#7F8C8D)
+       mechanism: 结合 LLVM IR、汇编和伪代码及已有分析结果，推断符号名称与类型以提升语义可读性。
+       in: 需要恢复名称或类型的函数、局部变量或全局变量标识, 底层代码及分析上下文  |  out: 恢复的标识符名称, 推断的类型信息
+  [M7] 静态分析与语义元数据生成
+       type=algorithm  color=purple (#9B59B6)
+       mechanism: 在 LLVM IR 上运行静态分析算法，为指针、数据流与潜在危险路径打标签以辅助 LLM 推理。
+       in: LLVM IR 表示, 控制流图和调用图  |  out: 指针/points-to 关系, 污点标记与数据流信息, 可附加到 IR 与查询结果的语义元数据
+  [M8] Context Manager
+       type=module  color=steel blue (#4A90D9)
+       mechanism: 记录并组织调用图和 CFG 上的探索轨迹，利用经验策略生成上下文摘要以缓解上下文长度限制并指导下一步探索。
+       in: Binary Language Server 返回的摘要和结构化信息, 代理在分析过程中访问的函数与基本块序列, LLM 的中间分析与决策信息  |  out: 按调用图的函数级探索轨迹, 按控制流图的基本块级探索轨迹, 面向 LLM 的上下文摘要与下一步行动建议
+  [M9] 系统工具（PoC 与辅助分析）
+       type=tool  color=gray (#7F8C8D)
+       mechanism: 通过文本编辑、文件系统、网络和终端工具，支持 PoC 编写、配置搜索及在目标环境中执行触发漏洞。
+       in: LLM 生成的 PoC 逻辑或脚本草稿, 配置文件与环境信息, 网络与终端交互需求  |  out: Proof-of-Concept 攻击脚本, 对配置文件和环境的查询结果, 运行 PoC 的执行日志与输出
+  [M10] 漏洞验证与报告生成流程
+       type=algorithm  color=purple (#9B59B6)
+       mechanism: 对候选漏洞构造具体输入并执行验证，只有在能实际触发可疑位置时才输出最终漏洞报告。
+       in: LLM 关于潜在漏洞位置和类型的推理结果, 系统工具执行 PoC 的运行结果, 上下文管理器保持的分析轨迹与证据  |  out: 带有具体触发输入（PoC）的漏洞报告, 已验证的脆弱位置与相应 CWE 标签
+  [M11] 评估基准与目标二进制集合
+       type=data  color=green (#27AE60)
+       mechanism: 提供覆盖 CTF 挑战和真实固件的多样二进制样本，用于评估 ClearAgent 的漏洞检测能力。
+       in: NYU CTF Benchmark 题目二进制, 真实 IoT 固件镜像或二进制  |  out: 用于实验的标准化测试二进制集, 包含已知漏洞和场景的评测目标
+
+EDGES (directed, labeled):
+  System Prompt 与 Exploration Strategy --[control: "任务描述与探索策略指令"]--> LLM 代理（GPT-4 / Claude）   (solid arrow with label, distinct color)
+  Binary Database --[dependency: "汇编/LLVM IR/伪代码数据"]--> Binary Language Server   (solid arrow)
+  静态分析与语义元数据生成 --[dependency: "指针关系与污点元数据"]--> Binary Language Server   (solid arrow)
+  Binary Language Server --[control: "实现 Query 查询逻辑"]--> Binary Interface: Query 工具   (solid arrow with label, distinct color)
+  Binary Language Server --[control: "实现 Recover 恢复逻辑"]--> Binary Interface: Recover 工具   (solid arrow with label, distinct color)
+  LLM 代理（GPT-4 / Claude） --[control: "发出函数/基本块/全局变量查询"]--> Binary Interface: Query 工具   (solid arrow with label, distinct color)
+  LLM 代理（GPT-4 / Claude） --[control: "发出名称/类型恢复请求"]--> Binary Interface: Recover 工具   (solid arrow with label, distinct color)
+  Binary Interface: Query 工具 --[feedback: "返回结构化代码与摘要"]--> LLM 代理（GPT-4 / Claude）   (curved dashed arrow)
+  Binary Interface: Recover 工具 --[feedback: "返回名称与类型推断结果"]--> LLM 代理（GPT-4 / Claude）   (curved dashed arrow)
+  Binary Language Server --[feedback: "记录函数与基本块摘要及访问信息"]--> Context Manager   (curved dashed arrow)
+  Context Manager --[feedback: "提供上下文摘要与下一步建议"]--> LLM 代理（GPT-4 / Claude）   (curved dashed arrow)
+  LLM 代理（GPT-4 / Claude） --[control: "生成并执行 PoC、进行环境查询"]--> 系统工具（PoC 与辅助分析）   (solid arrow with label, distinct color)
+  系统工具（PoC 与辅助分析） --[feedback: "PoC 执行结果与运行时证据"]--> 漏洞验证与报告生成流程   (curved dashed arrow)
+  LLM 代理（GPT-4 / Claude） --[dependency: "候选漏洞位置与类型判断"]--> 漏洞验证与报告生成流程   (solid arrow)
+  评估基准与目标二进制集合 --[dependency: "评估用二进制载入数据库"]--> Binary Database   (solid arrow)
+  评估基准与目标二进制集合 --[dependency: "提供带标注或预期漏洞的测试目标"]--> LLM 代理（GPT-4 / Claude）   (solid arrow)
+  LLM 代理（GPT-4 / Claude） --[verification: "在基准与 IoT 固件上运行并评估检测性能"]--> 评估基准与目标二进制集合   (dashed arrow, distinct color (e.g. red or orange))
+
+CAPTION / SUBTITLE:
+  设计一个结合 LLM 代理和分析器友好二进制接口的框架，以更有效地理解二进制语义并发现和验证漏洞。
+============================================================
+VISUAL REQUIREMENTS:
+1. Each node box MUST show three layers of text:
+   - Line 1 (bold): component name
+   - Line 2 (smaller): component type
+   - Line 3 (italic): key mechanism summary
+2. Every directed arrow MUST carry its semantic label
+3. Verification edges: dashed arrow style
+4. Feedback edges: curved arrow style
+5. Control edges: solid, with label clearly visible
+6. Component type color coding:
+  - module: steel blue (#4A90D9)
+  - algorithm: purple (#9B59B6)
+  - data: green (#27AE60)
+  - protocol: orange (#E67E22)
+  - tool: gray (#7F8C8D)
+  - metric: teal (#16A085)
+7. Relation arrow style guide:
+  - causal: solid arrow, bold
+  - dependency: solid arrow
+  - control: solid arrow with label, distinct color
+  - feedback: curved dashed arrow
+  - verification: dashed arrow, distinct color (e.g. red or orange)
+8. Layout must clearly show causal/logic chain from left/top to right/bottom
+9. Output: clean, publication-quality, suitable for academic paper figures
+10. High resolution, white or light-gray background

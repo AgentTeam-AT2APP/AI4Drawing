@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "title": "ClearAgent: Agentic Binary Analysis for Effective Vulnerability Detection",
+    "domain": "security",
+    "logic_type": "system_architecture"
+  },
+  "problem": {
+    "context": "静态二进制分析是检测二进制文件漏洞的有效技术，但传统方法存在局限性，且直接利用大语言模型进行二进制漏洞检测也不准确，现有二进制分析代理也有不足。",
+    "gap": "传统方法受二进制翻译和静态分析的固有局限，难以扩展到复杂的真实世界二进制文件；直接用大语言模型存在幻觉、代码属性检索不准确和缺乏指导的问题；现有二进制分析代理的二进制代码表示不友好，且大语言模型自我反思能力有限。",
+    "objective": "设计一个新的代理式二进制分析框架ClearAgent，提供LLM友好和分析器友好的工具，以促进对二进制代码语义的理解和有效漏洞检测。"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "ClearAgent能有效检测二进制文件中的漏洞",
+      "supported_by": [
+        "R1"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "M1",
+      "name": "ClearAgent框架",
+      "type": "module",
+      "inputs": [
+        "系统提示",
+        "探索策略"
+      ],
+      "outputs": [
+        "验证后的漏洞报告及PoC"
+      ],
+      "mechanism": "配置系统提示和探索策略，LLM通过迭代调用二进制接口工具进行分析，最终生成报告。",
+      "sub_steps": [
+        {
+          "label": "配置提示",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "工具调用",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "报告生成",
+          "relation_to_next": null
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "LLM",
+      "type": "tool",
+      "inputs": [
+        "二进制接口输出"
+      ],
+      "outputs": [
+        "分析结果"
+      ],
+      "mechanism": "理解接口输出，支持函数调用，通过迭代交互进行分析。",
+      "sub_steps": [
+        {
+          "label": "输出理解",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "函数调用",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "结果输出",
+          "relation_to_next": null
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "Binary Database",
+      "type": "data",
+      "inputs": [
+        "二进制文件"
+      ],
+      "outputs": [
+        "汇编代码",
+        "LLVM IR",
+        "伪C代码"
+      ],
+      "mechanism": "存储分析过的二进制文件，将二进制文件静态转换为汇编代码和LLVM IR，按需将LLVM IR反编译为伪C代码。",
+      "sub_steps": [
+        {
+          "label": "文件存储",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "代码转换",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "反编译",
+          "relation_to_next": null
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "Binary Language Server",
+      "type": "module",
+      "inputs": [
+        "LLM的函数调用请求"
+      ],
+      "outputs": [
+        "查询结果",
+        "恢复结果"
+      ],
+      "mechanism": "提供Query和Recover工具，处理LLM的函数调用。",
+      "sub_steps": [
+        {
+          "label": "请求接收",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "工具调用",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "结果返回",
+          "relation_to_next": null
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "name": "Context Manager",
+      "type": "module",
+      "inputs": [
+        "分析摘要",
+        "探索轨迹"
+      ],
+      "outputs": [
+        "指导信息"
+      ],
+      "mechanism": "记录分析摘要和探索轨迹，为LLM的下一步行动提供指导。",
+      "sub_steps": [
+        {
+          "label": "信息记录",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "信息分析",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "指导输出",
+          "relation_to_next": null
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "source_id": "M1",
+      "target_id": "M2",
+      "relation_type": "control",
+      "label": "配置与调用"
+    },
+    {
+      "source_id": "M2",
+      "target_id": "M4",
+      "relation_type": "dependency",
+      "label": "函数调用请求"
+    },
+    {
+      "source_id": "M4",
+      "target_id": "M2",
+      "relation_type": "feedback",
+      "label": "查询与恢复结果"
+    },
+    {
+      "source_id": "M4",
+      "target_id": "M3",
+      "relation_type": "dependency",
+      "label": "数据查询"
+    },
+    {
+      "source_id": "M4",
+      "target_id": "M5",
+      "relation_type": "dependency",
+      "label": "记录摘要与轨迹"
+    },
+    {
+      "source_id": "M5",
+      "target_id": "M2",
+      "relation_type": "control",
+      "label": "行动指导"
+    },
+    {
+      "source_id": "M2",
+      "target_id": "M1",
+      "relation_type": "feedback",
+      "label": "分析结果"
+    }
+  ],
+  "evaluation": {
+    "setup": "在NYU CTF基准和一个物联网固件上进行初步评估。",
+    "metrics": [
+      "漏洞检测准确率"
+    ],
+    "baselines": [],
+    "results": [
+      {
+        "id": "R1",
+        "metric": "漏洞检测准确率",
+        "value": "待补充",
+        "baseline": null
+      }
+    ]
+  },
+  "limitations": [
+    "论文未提及评估的具体细节和更多实际场景的测试情况"
+  ],
+  "consistency_checks": {
+    "unresolved_terms": [],
+    "dangling_nodes": [],
+    "missing_evidence_claims": []
+  }
+}

@@ -13,7 +13,11 @@ from typing import Any, Dict, Optional
 from openai import OpenAI
 
 from .style_dimensions import StyleDimensions
-from uniapi_curl_client import UniAPICurlClient, use_curl_fallback
+from uniapi_curl_client import (
+    UniAPICurlClient,
+    normalize_api_base_url,
+    use_curl_fallback,
+)
 
 
 class StyleImageAnalyzer:
@@ -25,19 +29,16 @@ class StyleImageAnalyzer:
         base_url: Optional[str] = None,
         model: str = "gpt-5.1",
     ) -> None:
-        self.api_key = api_key or os.getenv("UNIAPI_API_KEY")
-        self.base_url = base_url or os.getenv("UNIAPI_API_URL")
+        # self.api_key = api_key or os.getenv("UNIAPI_API_KEY")
+        # self.base_url = base_url or os.getenv("UNIAPI_API_URL")
+        self.api_key = api_key or os.getenv("DOUBAO_API_KEY")
+        self.base_url = base_url or os.getenv("DOUBAO_API_URL")
         if not self.api_key:
-            raise ValueError("UNIAPI_API_KEY not found. Set env variable or pass api_key parameter.")
+            raise ValueError("DOUBAO_API_KEY not found. Set env variable or pass api_key parameter.")
         if not self.base_url:
-            raise ValueError("UNIAPI_API_URL not found. Set env variable or pass base_url parameter.")
+            raise ValueError("DOUBAO_API_URL not found. Set env variable or pass base_url parameter.")
 
-        # Ensure base_url ends with /v1
-        if not self.base_url.endswith("/v1"):
-            if not self.base_url.endswith("/"):
-                self.base_url += "/v1"
-            else:
-                self.base_url += "v1"
+        self.base_url = normalize_api_base_url(self.base_url)
 
         self.client = OpenAI(api_key=self.api_key, base_url=self.base_url)
         self.curl_client = UniAPICurlClient(api_key=self.api_key, base_url=self.base_url)

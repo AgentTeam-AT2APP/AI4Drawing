@@ -1,0 +1,174 @@
+# Academic Paper Figure Style
+
+1. Visual Medium & Texture
+   - Flat design
+   - Soft or no shadows
+   - Suitable for black-and-white printing
+
+2. Color System
+   - Primary: black/white/gray
+   - Accents: deep blue, deep red (for emphasis only)
+   - Low saturation for print clarity
+
+3. Typography & Layout
+   - Serif font (formal academic tone)
+   - Clear 3-level sizing hierarchy
+   - Comfortable line spacing, high readability
+
+4. Shape Language
+   - Right angles or slight rounding (professional)
+   - Large section frames
+   - Consistent border style
+
+5. Lines & Connections
+   - Medium-weight solid lines
+   - Arrow connections with clear direction
+   - High contrast
+
+6. Icon Style
+   - Simple linear icons
+   - Minimal or no decoration
+
+7. Information Structure
+   - Process or architecture layout
+   - Clear hierarchy
+   - Moderate information density
+
+8. Whitespace & Grid
+   - Strict alignment
+   - Balanced whitespace
+   - Standard margins
+
+9. Tone
+   - Academic paper figure
+   - Professional, rigorous, clear
+
+============================================================
+DIAGRAM TITLE: ClearAgent: Agentic Binary Analysis for Effective Vulnerability Detection
+LOGIC TYPE: system_architecture
+
+LAYOUT GUIDANCE:
+Layout: Central-bus architecture diagram
+- Place the central message bus / coordinator in the CENTER
+- Distribute functional modules around it (top-left, top-right, bottom-left, bottom-right)
+- Each module box shows: name (bold) + type tag + key mechanism (smaller text)
+- Use bidirectional arrows where feedback loops exist
+- Dashed arrows for verification/formal-proof edges
+
+CRITICAL NODE RENDERING RULE:
+Each component is a CONTAINER BOX with a title bar at top.
+Inside each container, draw 2-4 SMALL SUB-BOXES (keyword chips).
+Sub-boxes contain short keywords (2-6 chars each), NOT sentences.
+If sub-boxes have a logical order, connect them with INTERNAL ARROWS inside the container.
+If sub-boxes are parallel concepts, place them side-by-side without arrows.
+Below the sub-boxes, show a one-line summary text (mechanism description).
+NO paragraph text anywhere. Every piece of information uses a sub-box or short label.
+============================================================
+CRITICAL STRUCTURE REQUIREMENTS (MUST FOLLOW EXACTLY):
+Total Components (nodes): 11
+Total Relations (edges): 20
+
+COMPONENT NODES (each is a CONTAINER with internal sub-boxes):
+  CONTAINER [M1]: System Prompt 与 Exploration   (data, green (#27AE60))
+    SUB-BOXES inside this container:
+      [将问题描述与接口] --> [LLM] --> [的系统指令] --> [并用]
+    SUMMARY: 将问题描述与接口规范和探索策略组合成 L
+  CONTAINER [M2]: 通用 LLM 引擎  (module, steel blue (#4A90D9))
+    SUB-BOXES inside this container:
+      [使用] --> [GPT] --> [4、Claude] --> [等通用大模型理解]
+    SUMMARY: 使用 GPT-4、Claude 等通用大
+  CONTAINER [M3]: Binary Database  (data, green (#27AE60))
+    SUB-BOXES inside this container:
+      [对加载的多个二进] --> [LLVM] --> [IR] --> [按需触发反编译生]
+    SUMMARY: 对加载的多个二进制执行静态翻译并存储汇编
+  CONTAINER [M4]: 静态翻译与反编译流水线  (algorithm, purple (#9B59B6))
+    SUB-BOXES inside this container:
+      [将二进制反汇编为] --> [再转换为] --> [LLVM] --> [IR]
+    SUMMARY: 将二进制反汇编为汇编，再转换为 LLVM
+  CONTAINER [M5]: Binary Language Server  (tool, gray (#7F8C8D))
+    SUB-BOXES inside this container:
+      [实现二进制接口的] --> [围绕] --> [LLVM] --> [IR]
+    SUMMARY: 实现二进制接口的服务端逻辑，围绕 LLV
+  CONTAINER [M6]: Query 工具集  (tool, gray (#7F8C8D))
+    SUB-BOXES inside this container:
+      [基于] --> [LLVM] --> [IR] --> [和辅助静态分析返]
+    SUMMARY: 基于 LLVM IR 和辅助静态分析返回
+  CONTAINER [M7]: Recover 工具集  (tool, gray (#7F8C8D))
+    SUB-BOXES inside this container:
+      [利用静态分析元数] --> [LLM] --> [提示] --> [对无名符号进行命]
+    SUMMARY: 利用静态分析元数据和 LLM 提示，对无
+  CONTAINER [M8]: 静态分析与语义注释模块  (algorithm, purple (#9B59B6))
+    SUB-BOXES inside this container:
+      [LLVM] --> [IR] --> [上执行高效的静态] --> [生成]
+    SUMMARY: 在 LLVM IR 上执行高效的静态分析
+  CONTAINER [M9]: Context Manager  (module, steel blue (#4A90D9))
+    SUB-BOXES inside this container:
+      [以调用图和控制流] --> [对已访问函数和基] --> [利用“经验驱动”] --> [LLM]
+    SUMMARY: 以调用图和控制流图为骨架记录探索轨迹，对
+  CONTAINER [M10]: 系统工具层（文件/终端/网络等）  (tool, gray (#7F8C8D))
+    SUB-BOXES inside this container:
+      [通过操作系统提供] --> [LLM] --> [PoC] --> [编写、配置搜索及]
+    SUMMARY: 通过操作系统提供的编辑、文件系统、网络与
+  CONTAINER [M11]: 漏洞报告与 PoC 生成模块  (module, steel blue (#4A90D9))
+    SUB-BOXES inside this container:
+      [根据] --> [LLM] --> [推理与外部工具执] --> [组织形成最终的漏]
+    SUMMARY: 根据 LLM 推理与外部工具执行结果，组
+
+EDGES (directed, labeled):
+  静态翻译与反编译流水线 --[dependency: "依赖/汇编与 LLVM I"]--> Binary Database   (solid arrow)
+  Binary Database --[dependency: "依赖/提供多表示二进制数据"]--> Binary Language Server   (solid arrow)
+  静态分析与语义注释模块 --[dependency: "依赖/points-to "]--> Binary Language Server   (solid arrow)
+  System Prompt 与 Exploration  --[control: "控制/系统提示与探索策略约"]--> 通用 LLM 引擎   (solid arrow with label, distinct color)
+  通用 LLM 引擎 --[control: "控制/通过函数调用驱动 Q"]--> Binary Language Server   (solid arrow with label, distinct color)
+  Binary Language Server --[control: "控制/转发函数/基本块/全"]--> Query 工具集   (solid arrow with label, distinct color)
+  Binary Language Server --[control: "控制/转发名称与类型恢复请"]--> Recover 工具集   (solid arrow with label, distinct color)
+  Query 工具集 --[feedback: "反馈/返回结构化代码与图信"]--> 通用 LLM 引擎   (curved dashed arrow)
+  Recover 工具集 --[feedback: "反馈/返回恢复的名称和类型"]--> 通用 LLM 引擎   (curved dashed arrow)
+  Binary Language Server --[feedback: "反馈/记录查询结果与探索轨"]--> Context Manager   (curved dashed arrow)
+  Context Manager --[feedback: "反馈/提供上下文摘要与下一"]--> 通用 LLM 引擎   (curved dashed arrow)
+  通用 LLM 引擎 --[control: "控制/发起 PoC 编写与"]--> 系统工具层（文件/终端/网络等）   (solid arrow with label, distinct color)
+  系统工具层（文件/终端/网络等） --[feedback: "反馈/返回 PoC 执行反"]--> 通用 LLM 引擎   (curved dashed arrow)
+  通用 LLM 引擎 --[control: "控制/触发漏洞报告与 Po"]--> 漏洞报告与 PoC 生成模块   (solid arrow with label, distinct color)
+  系统工具层（文件/终端/网络等） --[dependency: "依赖/提供 PoC 实验结"]--> 漏洞报告与 PoC 生成模块   (solid arrow)
+  漏洞报告与 PoC 生成模块 --[feedback: "反馈/反馈已验证漏洞信息以"]--> 通用 LLM 引擎   (curved dashed arrow)
+  Query 工具集 --[dependency: "依赖/函数/基本块信息支撑"]--> 漏洞报告与 PoC 生成模块   (solid arrow)
+  Context Manager --[dependency: "依赖/调用路径和 CFG "]--> 漏洞报告与 PoC 生成模块   (solid arrow)
+  通用 LLM 引擎 --[verification: "验证/基于数据库内容进行逻"]--> Binary Database   (dashed arrow, distinct color (e.g. red or orange))
+  漏洞报告与 PoC 生成模块 --[verification: "验证/通过 PoC 运行结"]--> Binary Database   (dashed arrow, distinct color (e.g. red or orange))
+
+CAPTION / SUBTITLE:
+  提出 ClearAgent，一个带有新型二进制接口的 agentic 二进制分析框架，使 LLM 能在汇编、LLVM IR 和伪 C 代码之间协同分析，并通过上下文感知的探索策略高效发现并验证二进制漏洞。
+============================================================
+VISUAL REQUIREMENTS:
+1. CONTAINER NODE RENDERING (CRITICAL):
+   a. Each component is a CONTAINER BOX with a colored title bar at the top
+   b. Title bar shows: component name (bold) + type tag (small)
+   c. Inside the container: draw 2-4 SMALL ROUNDED SUB-BOXES (keyword chips)
+   d. Each sub-box contains a SHORT keyword (2-6 characters), NOT a sentence
+   e. If sub-boxes are sequential, connect them with SMALL INTERNAL ARROWS (-->) inside the container
+   f. If sub-boxes are parallel, place them SIDE-BY-SIDE without arrows
+   g. Below the sub-boxes: ONE short summary line (max 15 chars)
+   h. ABSOLUTELY NO paragraph text or long sentences inside any container
+   i. Think of each container as a mini-diagram with its own internal structure
+2. EXTERNAL ARROWS between containers MUST carry semantic labels
+3. Verification edges: dashed arrow style
+4. Feedback edges: curved arrow style
+5. Control edges: solid, with label clearly visible
+6. Component type color coding (title bar color):
+  - module: steel blue (#4A90D9)
+  - algorithm: purple (#9B59B6)
+  - data: green (#27AE60)
+  - protocol: orange (#E67E22)
+  - tool: gray (#7F8C8D)
+  - metric: teal (#16A085)
+7. Relation arrow style guide:
+  - causal: solid arrow, bold
+  - dependency: solid arrow
+  - control: solid arrow with label, distinct color
+  - feedback: curved dashed arrow
+  - verification: dashed arrow, distinct color (e.g. red or orange)
+8. Layout must clearly show causal/logic chain from left/top to right/bottom
+9. Output: clean, publication-quality, suitable for academic paper figures
+10. High resolution, white or light-gray background
+11. Sub-boxes inside containers should be visibly SMALLER than the container
+12. Internal arrows inside containers should be THINNER than external arrows

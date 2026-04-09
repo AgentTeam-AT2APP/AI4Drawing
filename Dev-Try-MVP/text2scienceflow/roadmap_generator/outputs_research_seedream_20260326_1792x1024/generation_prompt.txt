@@ -1,0 +1,128 @@
+# Engineering Report Style (Reference)
+
+1. Visual Medium & Texture
+   - Flat vector style
+   - Minimal shadows, clean edges
+
+2. Color System
+   - Light background + thin colored borders
+   - Low saturation with restrained accents (blue/green/orange/red zones)
+
+3. Typography & Layout
+   - Sans-serif font
+   - Bold titles, clear hierarchy
+
+4. Shape Language
+   - Consistent rounded-rectangle cards
+   - Clear section blocks
+
+5. Lines & Connections
+   - Thin strokes
+   - Straight arrows with clear direction
+
+6. Icons & Illustration
+   - Linear icons
+   - Consistent line weight, light decoration
+
+7. Information Structure & Narrative
+   - Logical and well organized
+   - Clear structure and hierarchy
+   - Concise yet insightful
+
+8. Whitespace & Grid
+   - Strict grid alignment
+   - Balanced whitespace
+
+9. Tone & Scene Tag
+   - Engineering architecture infographic
+   - Enterprise technical report style
+
+============================================================
+DIAGRAM TITLE: ClearAgent: Agentic Binary Analysis for Effective Vulnerability Detection
+LOGIC TYPE: system_architecture
+
+LAYOUT GUIDANCE:
+Layout: Central-bus architecture diagram
+- Place the central message bus / coordinator in the CENTER
+- Distribute functional modules around it (top-left, top-right, bottom-left, bottom-right)
+- Each module box shows: name (bold) + type tag + key mechanism (smaller text)
+- Use bidirectional arrows where feedback loops exist
+- Dashed arrows for verification/formal-proof edges
+
+CRITICAL NODE RENDERING RULE:
+Each component is a CONTAINER BOX with a title bar at top.
+Inside each container, draw 2-4 SMALL SUB-BOXES (keyword chips).
+Sub-boxes contain short keywords (2-6 chars each), NOT sentences.
+If sub-boxes have a logical order, connect them with INTERNAL ARROWS inside the container.
+If sub-boxes are parallel concepts, place them side-by-side without arrows.
+Below the sub-boxes, show a one-line summary text (mechanism description).
+NO paragraph text anywhere. Every piece of information uses a sub-box or short label.
+============================================================
+CRITICAL STRUCTURE REQUIREMENTS (MUST FOLLOW EXACTLY):
+Total Components (nodes): 4
+Total Relations (edges): 6
+
+COMPONENT NODES (each is a CONTAINER with internal sub-boxes):
+  CONTAINER [M1]: ClearAgent框架  (module, steel blue (#4A90D9))
+    SUB-BOXES inside this container:
+      [策略配置] --> [工具调用] --> [报告生成]
+    SUMMARY: 配置系统提示和探索策略，LLMs通过调用
+  CONTAINER [M2]: 二进制数据库  (data, green (#27AE60))
+    SUB-BOXES inside this container:
+      [静态翻译] --> [IR反编译]
+    SUMMARY: 将二进制文件静态翻译为汇编代码和LLVM
+  CONTAINER [M3]: 二进制语言服务器  (module, steel blue (#4A90D9))
+    SUB-BOXES inside this container:
+      [请求接收] --> [工具执行] --> [结果返回]
+    SUMMARY: 通过二进制接口提供查询和恢复工具，处理L
+  CONTAINER [M4]: 上下文管理器  (module, steel blue (#4A90D9))
+    SUB-BOXES inside this container:
+      [信息记录] --> [策略分析] --> [指导输出]
+    SUMMARY: 记录探索跟踪信息，根据经验策略为LLMs
+
+EDGES (directed, labeled):
+  ClearAgent框架 --[dependency: "依赖/二进制数据"]--> 二进制数据库   (solid arrow)
+  ClearAgent框架 --[control: "控制/函数调用请求"]--> 二进制语言服务器   (solid arrow with label, distinct color)
+  二进制语言服务器 --[feedback: "反馈/查询或恢复结果"]--> ClearAgent框架   (curved dashed arrow)
+  二进制语言服务器 --[dependency: "依赖/摘要和跟踪信息"]--> 上下文管理器   (solid arrow)
+  上下文管理器 --[control: "控制/上下文指导"]--> ClearAgent框架   (solid arrow with label, distinct color)
+  ClearAgent框架 --[verification: "验证/漏洞验证"]--> ClearAgent框架   (dashed arrow, distinct color (e.g. red or orange))
+
+CAPTION / SUBTITLE:
+  设计一个新的代理式二进制分析框架ClearAgent，提供LLM友好和分析器友好的工具，实现有效漏洞检测。
+============================================================
+VISUAL REQUIREMENTS:
+1. CONTAINER NODE RENDERING (CRITICAL):
+   a. Each component is a CONTAINER BOX with a colored title bar at the top
+   b. Title bar shows: component name (bold) + type tag (small)
+   c. Inside the container: draw 2-4 SMALL ROUNDED SUB-BOXES (keyword chips)
+   d. Each sub-box contains a SHORT keyword (2-6 characters), NOT a sentence
+   e. If sub-boxes are sequential (-->), connect them with SMALL INTERNAL ARROWS inside the container
+   f. If sub-boxes are parallel (side-by-side), place them next to each other without arrows
+   f2. If sub-boxes branch (-?>), draw a FORK from one box to two alternatives
+   f3. If sub-boxes merge (<--), draw two boxes converging into one
+   g. Below the sub-boxes: ONE short summary line (max 15 chars)
+   h. ABSOLUTELY NO paragraph text or long sentences inside any container
+   i. Think of each container as a mini-diagram with its own internal structure
+2. EXTERNAL ARROWS between containers MUST carry semantic labels
+3. Verification edges: dashed arrow style
+4. Feedback edges: curved arrow style
+5. Control edges: solid, with label clearly visible
+6. Component type color coding (title bar color):
+  - module: steel blue (#4A90D9)
+  - algorithm: purple (#9B59B6)
+  - data: green (#27AE60)
+  - protocol: orange (#E67E22)
+  - tool: gray (#7F8C8D)
+  - metric: teal (#16A085)
+7. Relation arrow style guide:
+  - causal: solid arrow, bold
+  - dependency: solid arrow
+  - control: solid arrow with label, distinct color
+  - feedback: curved dashed arrow
+  - verification: dashed arrow, distinct color (e.g. red or orange)
+8. Layout must clearly show causal/logic chain from left/top to right/bottom
+9. Output: clean, publication-quality, suitable for academic paper figures
+10. High resolution, white or light-gray background
+11. Sub-boxes inside containers should be visibly SMALLER than the container
+12. Internal arrows inside containers should be THINNER than external arrows

@@ -3,10 +3,13 @@ Pydantic schemas for structured roadmap data extraction.
 
 These schemas define the hierarchical structure of academic research roadmaps:
 Roadmap → Stages → Columns → Groups → Items
+
+v3 addition: ResearchLogic schema for the research-mode extraction path.
 """
 
 from typing import List, Optional, Dict, Any
-from pydantic import BaseModel, Field, ConfigDict, field_validator
+from enum import Enum
+from pydantic import BaseModel, Field, ConfigDict, field_validator, model_validator
 
 
 class RoadmapItem(BaseModel):
@@ -281,3 +284,175 @@ class FlexibleRoadmap(BaseModel):
                 seen.add(node_id)
         if duplicates:
             raise ValueError(f"发现重复ID: {sorted(duplicates)}")
+
+
+# ---------------------------------------------------------------------------
+# v3: ResearchLogic schema — research mode extraction
+# ---------------------------------------------------------------------------
+
+class ResearchLogicType(str, Enum):
+    system_architecture = "system_architecture"
+    method_verification = "method_verification"
+    protocol_upgrade = "protocol_upgrade"
+    experimental_pipeline = "experimental_pipeline"
+    survey_taxonomy = "survey_taxonomy"
+    custom = "custom"
+
+
+class ComponentType(str, Enum):
+    module = "module"
+    algorithm = "algorithm"
+    data = "data"
+    protocol = "protocol"
+    metric = "metric"
+    tool = "tool"
+
+
+class RelationType(str, Enum):
+    causal = "causal"
+    dependency = "dependency"
+    control = "control"
+    feedback = "feedback"
+    verification = "verification"
+
+
+class ResearchMeta(BaseModel):
+    title: str = Field(..., description="Paper/document title")
+    domain: Optional[str] = Field(None, description="Research domain (e.g. systems, NLP, CV)")
+    logic_type: ResearchLogicType = Field(
+        default=ResearchLogicType.custom,
+        description="Overall logical structure type of the research"
+    )
+
+
+class ResearchProblem(BaseModel):
+    context: str = Field(..., description="Background and motivation")
+    gap: str = Field(..., description="Research gap or unsolved challenge")
+    objective: str = Field(..., description="Specific research objective")
+
+
+class ResearchClaim(BaseModel):
+    id: str = Field(..., description="Unique claim identifier (e.g. C1, C2)")
+    statement: str = Field(..., description="Claim or hypothesis statement")
+    supported_by: List[str] = Field(
+        default_factory=list,
+        description="IDs of evaluation results that support this claim"
+    )
+
+
+class SubStepRelation(str, Enum):
+    sequential = "sequential"
+    parallel = "parallel"
+    branch = "branch"
+    merge = "merge"
+
+
+class SubStep(BaseModel):
+    label: str = Field(..., max_length=8, description="Short keyword label (2-6 chars)")
+    relation_to_next: Optional[SubStepRelation] = Field(
+        None,
+        description="Relation to the next sub_step (None for the last one)"
+    )
+
+    @field_validator("relation_to_next", mode="before")
+    @classmethod
+    def coerce_null_string(cls, v):
+        if isinstance(v, str) and v.lower() in ("null", "none", ""):
+            return None
+        return v
+
+
+class ResearchComponent(BaseModel):
+    id: str = Field(..., description="Unique component identifier (e.g. M1, A2)")
+    name: str = Field(..., description="Component name")
+    type: ComponentType = Field(..., description="Component type")
+    inputs: List[str] = Field(default_factory=list, description="Input data/signals")
+    outputs: List[str] = Field(default_factory=list, description="Output data/signals")
+    mechanism: Optional[str] = Field(None, description="Key mechanism or algorithm description")
+    sub_steps: List[SubStep] = Field(
+        default_factory=list,
+        description="2-4 core logic steps extracted from mechanism by LLM"
+    )
+
+
+class ResearchRelation(BaseModel):
+    source_id: str = Field(..., description="Source component ID")
+    target_id: str = Field(..., description="Target component ID")
+    relation_type: RelationType = Field(..., description="Semantic relation type")
+    label: Optional[str] = Field(None, description="Human-readable edge label")
+
+
+class EvaluationResult(BaseModel):
+    id: str = Field(..., description="Unique result identifier (e.g. R1)")
+    metric: str = Field(..., description="Metric name")
+    value: str = Field(..., description="Result value or description")
+    baseline: Optional[str] = Field(None, description="Baseline compared against")
+
+
+class ResearchEvaluation(BaseModel):
+    setup: str = Field(..., description="Experimental setup description")
+    metrics: List[str] = Field(default_factory=list, description="Evaluation metric names")
+    baselines: List[str] = Field(default_factory=list, description="Compared baselines")
+    results: List[EvaluationResult] = Field(default_factory=list, description="Key results")
+
+
+class ConsistencyChecks(BaseModel):
+    unresolved_terms: List[str] = Field(
+        default_factory=list,
+        description="Terms used inconsistently or without definition"
+    )
+    dangling_nodes: List[str] = Field(
+        default_factory=list,
+        description="Component IDs not referenced by any relation"
+    )
+    missing_evidence_claims: List[str] = Field(
+        default_factory=list,
+        description="Claim IDs whose supported_by references missing result IDs"
+    )
+
+
+class ResearchLogic(BaseModel):
+    """v3 Research logic schema for structured extraction from academic papers."""
+
+    meta: ResearchMeta
+    problem: ResearchProblem
+    claims: List[ResearchClaim] = Field(default_factory=list)
+    components: List[ResearchComponent] = Field(
+        ...,
+        min_length=1,
+        description="Key system/method components"
+    )
+    relations: List[ResearchRelation] = Field(default_factory=list)
+    evaluation: ResearchEvaluation
+    limitations: List[str] = Field(default_factory=list)
+    consistency_checks: ConsistencyChecks = Field(default_factory=ConsistencyChecks)
+
+    @model_validator(mode="after")
+    def validate_relation_references(self) -> "ResearchLogic":
+        component_ids = {c.id for c in self.components}
+        for rel in self.relations:
+            if rel.source_id not in component_ids:
+                raise ValueError(
+                    f"Relation references unknown source component: {rel.source_id}"
+                )
+            if rel.target_id not in component_ids:
+                raise ValueError(
+                    f"Relation references unknown target component: {rel.target_id}"
+                )
+        return self
+
+    @model_validator(mode="after")
+    def validate_component_id_uniqueness(self) -> "ResearchLogic":
+        seen: set = set()
+        for comp in self.components:
+            if comp.id in seen:
+                raise ValueError(f"Duplicate component ID: {comp.id}")
+            seen.add(comp.id)
+        return self
+
+    def get_component_ids(self) -> set:
+        return {c.id for c in self.components}
+
+    def get_result_ids(self) -> set:
+        return {r.id for r in self.evaluation.results}
+

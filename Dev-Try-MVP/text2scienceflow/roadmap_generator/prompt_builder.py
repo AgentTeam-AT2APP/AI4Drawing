@@ -5,7 +5,8 @@ JSON to Image Prompt Generator for nanobanana
 
 from typing import Dict, List, Any
 import json
-from extractors.schemas import FlexibleRoadmap
+import re
+from extractors.schemas import FlexibleRoadmap, ResearchLogic
 
 
 class PromptBuilder:
@@ -469,8 +470,371 @@ VISUAL REQUIREMENTS:
 Title: (use outline title)
 """.strip()
 
+class ResearchPromptBuilder:
+    """
+    v3 prompt builder for research-mode extraction (ResearchLogic → image prompt).
+
+    Generates a 4-layer prompt:
+      Layer 1: style description (from StyleProcessor)
+      Layer 2: layout guidance (driven by logic_type)
+      Layer 3: node + edge constraints (from components + relations)
+      Layer 4: visual requirements specific to scientific diagrams
+    """
+
+    # Layout guidance per logic_type
+    _LAYOUT_GUIDANCE: Dict[str, str] = {
+        "system_architecture": (
+            "Layout: Central-bus architecture diagram\n"
+            "- Place the central message bus / coordinator in the CENTER\n"
+            "- Distribute functional modules around it (top-left, top-right, bottom-left, bottom-right)\n"
+            "- Each module box shows: name (bold) + type tag + key mechanism (smaller text)\n"
+            "- Use bidirectional arrows where feedback loops exist\n"
+            "- Dashed arrows for verification/formal-proof edges"
+        ),
+        "method_verification": (
+            "Layout: Left-to-right method pipeline\n"
+            "- Arrange components as a horizontal pipeline from Problem → Method → Evaluation\n"
+            "- Verification components branch downward from their target\n"
+            "- Feedback arrows curve back above the pipeline\n"
+            "- Each node: name + mechanism on two lines"
+        ),
+        "protocol_upgrade": (
+            "Layout: State-machine with verification side-path\n"
+            "- Main protocol states as a vertical or horizontal sequence\n"
+            "- Formal verification tool shown as a separate panel on the right\n"
+            "- Verification arrow from tool to protocol with dashed style\n"
+            "- Control/feedback edges clearly labeled"
+        ),
+        "experimental_pipeline": (
+            "Layout: Top-to-bottom experimental pipeline\n"
+            "- Data sources at the top, evaluation metrics at the bottom\n"
+            "- Algorithm/model components in the middle\n"
+            "- Baseline comparisons shown as parallel branches\n"
+            "- Result nodes at the bottom connecting to claims"
+        ),
+        "survey_taxonomy": (
+            "Layout: Tree or radial taxonomy\n"
+            "- Root concept in the center or at the top\n"
+            "- Category branches radiating outward or downward\n"
+            "- Leaf nodes labeled with representative works or subtopics\n"
+            "- Use consistent color per category branch"
+        ),
+        "custom": (
+            "Layout: Custom scientific diagram\n"
+            "- Use the structure implied by the component types and relations\n"
+            "- Group components of the same type visually\n"
+            "- Ensure all relation labels are visible on the arrows"
+        ),
+    }
+
+    # Color per component type
+    _TYPE_COLORS: Dict[str, str] = {
+        "module": "steel blue (#4A90D9)",
+        "algorithm": "purple (#9B59B6)",
+        "data": "green (#27AE60)",
+        "protocol": "orange (#E67E22)",
+        "tool": "gray (#7F8C8D)",
+        "metric": "teal (#16A085)",
+    }
+
+    # Arrow style per relation type
+    _RELATION_STYLES: Dict[str, str] = {
+        "causal": "solid arrow, bold",
+        "dependency": "solid arrow",
+        "control": "solid arrow with label, distinct color",
+        "feedback": "curved dashed arrow",
+        "verification": "dashed arrow, distinct color (e.g. red or orange)",
+    }
+
+    # Short relation labels for compact diagrams
+    _RELATION_LABELS: Dict[str, str] = {
+        "causal": "因果",
+        "dependency": "依赖",
+        "control": "控制",
+        "feedback": "反馈",
+        "verification": "验证",
+    }
+
+    def build_prompt(
+        self,
+        logic: ResearchLogic,
+        style_description: str,
+        node_text_mode: str = "keyword",
+        max_keywords: int = 4,
+        max_node_chars: int = 28,
+    ) -> str:
+        """
+        Build the full image generation prompt for research mode.
+
+        Args:
+            logic: Validated ResearchLogic object
+            style_description: Style block from StyleProcessor
+
+        Returns:
+            Complete prompt string for NanobananaGenerator
+        """
+        layer1 = style_description
+        layer2 = self._build_layout_guidance(logic, node_text_mode)
+        layer3 = self._build_node_edge_constraints(
+            logic=logic,
+            node_text_mode=node_text_mode,
+            max_keywords=max_keywords,
+            max_node_chars=max_node_chars,
+        )
+        layer4 = self._build_visual_requirements(node_text_mode)
+
+        sep = "\n" + "=" * 60 + "\n"
+        return f"{layer1}{sep}{layer2}{sep}{layer3}{sep}{layer4}".strip()
+
+    def _build_layout_guidance(self, logic: ResearchLogic, node_text_mode: str) -> str:
+        base = self._LAYOUT_GUIDANCE.get(
+            logic.meta.logic_type.value,
+            self._LAYOUT_GUIDANCE["custom"],
+        )
+        if node_text_mode == "keyword":
+            text_mode_note = (
+                "CRITICAL NODE RENDERING RULE:\n"
+                "Each component is a CONTAINER BOX with a title bar at top.\n"
+                "Inside each container, draw 2-4 SMALL SUB-BOXES (keyword chips).\n"
+                "Sub-boxes contain short keywords (2-6 chars each), NOT sentences.\n"
+                "If sub-boxes have a logical order, connect them with INTERNAL ARROWS inside the container.\n"
+                "If sub-boxes are parallel concepts, place them side-by-side without arrows.\n"
+                "Below the sub-boxes, show a one-line summary text (mechanism description).\n"
+                "NO paragraph text anywhere. Every piece of information uses a sub-box or short label."
+            )
+        else:
+            text_mode_note = "Node text mode: full text (legacy)."
+        return (
+            f"DIAGRAM TITLE: {logic.meta.title}\n"
+            f"LOGIC TYPE: {logic.meta.logic_type.value}\n\n"
+            f"LAYOUT GUIDANCE:\n{base}\n\n"
+            f"{text_mode_note}"
+        )
+
+    def _build_node_edge_constraints(
+        self,
+        logic: ResearchLogic,
+        node_text_mode: str,
+        max_keywords: int,
+        max_node_chars: int,
+    ) -> str:
+        lines: List[str] = [
+            "CRITICAL STRUCTURE REQUIREMENTS (MUST FOLLOW EXACTLY):",
+            f"Total Components (nodes): {len(logic.components)}",
+            f"Total Relations (edges): {len(logic.relations)}",
+            "",
+        ]
+
+        # Nodes
+        lines.append("COMPONENT NODES (each is a CONTAINER with internal sub-boxes):")
+        for comp in logic.components:
+            color = self._TYPE_COLORS.get(comp.type.value, "default")
+
+            if node_text_mode == "keyword":
+                name_short = self._truncate_phrase(comp.name, max_node_chars)
+                summary = self._truncate_phrase(
+                    comp.mechanism or comp.name, 20
+                )
+
+                lines.append(f"  CONTAINER [{comp.id}]: {name_short}  ({comp.type.value}, {color})")
+
+                lines.append("    SUB-BOXES inside this container:")
+                if comp.sub_steps:
+                    sb_parts: List[str] = []
+                    for i, ss in enumerate(comp.sub_steps):
+                        sb_parts.append(f"[{ss.label}]")
+                        if i < len(comp.sub_steps) - 1:
+                            connector = self._sub_step_connector(
+                                ss.relation_to_next.value if ss.relation_to_next else "parallel"
+                            )
+                            sb_parts.append(connector)
+                    lines.append("      " + " ".join(sb_parts))
+                else:
+                    keywords = self._to_keywords(comp, max_keywords=max_keywords, max_chars=max(max_node_chars // 4, 8))
+                    lines.append("      " + " ".join(f"[{kw}]" for kw in keywords))
+                lines.append(f"    SUMMARY: {summary}")
+            else:
+                mech = self._truncate_phrase(comp.mechanism or "(see diagram)", max_node_chars * 2)
+                inputs_str = self._truncate_phrase(", ".join(comp.inputs) if comp.inputs else "—", max_node_chars)
+                outputs_str = self._truncate_phrase(", ".join(comp.outputs) if comp.outputs else "—", max_node_chars)
+                lines.append(f"  [{comp.id}]")
+                lines.append(f"       type={comp.type.value}  color={color}")
+                lines.append(f"       name: {self._truncate_phrase(comp.name, max_node_chars)}")
+                lines.append(f"       mechanism: {mech}")
+                lines.append(f"       in: {inputs_str} | out: {outputs_str}")
+
+        lines.append("")
+
+        # Edges
+        lines.append("EDGES (directed, labeled):")
+        if logic.relations:
+            for rel in logic.relations:
+                src = next(
+                    (c.name for c in logic.components if c.id == rel.source_id),
+                    rel.source_id,
+                )
+                tgt = next(
+                    (c.name for c in logic.components if c.id == rel.target_id),
+                    rel.target_id,
+                )
+                style = self._RELATION_STYLES.get(rel.relation_type.value, "solid arrow")
+                label = self._relation_label(rel.relation_type.value, rel.label)
+                lines.append(
+                    f"  {self._truncate_phrase(src, max_node_chars)} --[{rel.relation_type.value}: \"{label}\"]"
+                    f"--> {self._truncate_phrase(tgt, max_node_chars)}   ({style})"
+                )
+        else:
+            lines.append("  (none)")
+
+        lines.append("")
+
+        # Research objective as caption
+        lines.append(
+            f"CAPTION / SUBTITLE:\n  {logic.problem.objective}"
+        )
+
+        return "\n".join(lines)
+
+    def _build_visual_requirements(self, node_text_mode: str) -> str:
+        color_legend = "\n".join(
+            f"  - {t}: {c}" for t, c in self._TYPE_COLORS.items()
+        )
+        relation_legend = "\n".join(
+            f"  - {r}: {s}" for r, s in self._RELATION_STYLES.items()
+        )
+        if node_text_mode == "keyword":
+            node_text_rule = (
+                "1. CONTAINER NODE RENDERING (CRITICAL):\n"
+                "   a. Each component is a CONTAINER BOX with a colored title bar at the top\n"
+                "   b. Title bar shows: component name (bold) + type tag (small)\n"
+                "   c. Inside the container: draw 2-4 SMALL ROUNDED SUB-BOXES (keyword chips)\n"
+                "   d. Each sub-box contains a SHORT keyword (2-6 characters), NOT a sentence\n"
+                "   e. If sub-boxes are sequential (-->), connect them with SMALL INTERNAL ARROWS inside the container\n"
+                "   f. If sub-boxes are parallel (side-by-side), place them next to each other without arrows\n"
+                "   f2. If sub-boxes branch (-?>), draw a FORK from one box to two alternatives\n"
+                "   f3. If sub-boxes merge (<--), draw two boxes converging into one\n"
+                "   g. Below the sub-boxes: ONE short summary line (max 15 chars)\n"
+                "   h. ABSOLUTELY NO paragraph text or long sentences inside any container\n"
+                "   i. Think of each container as a mini-diagram with its own internal structure"
+            )
+        else:
+            node_text_rule = "1. Each node box shows concise 2-3 lines of text."
+        return (
+            "VISUAL REQUIREMENTS:\n"
+            f"{node_text_rule}\n"
+            "2. EXTERNAL ARROWS between containers MUST carry semantic labels\n"
+            "3. Verification edges: dashed arrow style\n"
+            "4. Feedback edges: curved arrow style\n"
+            "5. Control edges: solid, with label clearly visible\n"
+            "6. Component type color coding (title bar color):\n"
+            f"{color_legend}\n"
+            "7. Relation arrow style guide:\n"
+            f"{relation_legend}\n"
+            "8. Layout must clearly show causal/logic chain from left/top to right/bottom\n"
+            "9. Output: clean, publication-quality, suitable for academic paper figures\n"
+            "10. High resolution, white or light-gray background\n"
+            "11. Sub-boxes inside containers should be visibly SMALLER than the container\n"
+            "12. Internal arrows inside containers should be THINNER than external arrows"
+        )
+
+    def _relation_label(self, relation_type: str, original_label: str | None) -> str:
+        base = self._RELATION_LABELS.get(relation_type, relation_type)
+        if not original_label:
+            return base
+        short = self._to_short_label(original_label, max_chars=10)
+        if short and short != base:
+            return f"{base}/{short}"
+        return base
+
+    def _to_short_label(self, text: str, max_chars: int = 10) -> str:
+        cleaned = self._normalize_text(text)
+        if not cleaned:
+            return ""
+        return self._truncate_phrase(cleaned, max_chars)
+
+    _SUB_STEP_CONNECTORS: Dict[str, str] = {
+        "sequential": "-->",
+        "parallel": "  ",
+        "branch": "-?>",
+        "merge": "<--",
+    }
+
+    def _sub_step_connector(self, relation: str) -> str:
+        return self._SUB_STEP_CONNECTORS.get(relation, "  ")
+
+    def _to_keywords(self, comp: Any, max_keywords: int = 4, max_chars: int = 8) -> List[str]:
+        stop_words = {
+            "通过", "进行", "实现", "用于", "以及", "并且", "相关", "模块",
+            "系统", "方法", "工具", "数据", "分析", "支持", "提供", "负责",
+            "的", "在", "和", "与", "等", "对", "为", "以", "了", "是",
+            "with", "for", "and", "the", "from", "into", "using", "based",
+            "of", "in", "on", "to", "a", "an", "by", "is", "are", "that",
+        }
+
+        pool: List[str] = []
+
+        if comp.mechanism:
+            pool.append(comp.mechanism)
+        pool.extend(comp.inputs or [])
+        pool.extend(comp.outputs or [])
+        pool.append(comp.name)
+
+        keywords: List[str] = []
+        seen: set = set()
+        for text in pool:
+            for token in self._split_text_to_tokens(text):
+                lower = token.lower()
+                if lower in stop_words or lower in seen:
+                    continue
+                if len(token) <= 1:
+                    continue
+                seen.add(lower)
+                if len(token) <= max_chars:
+                    keywords.append(token)
+                else:
+                    short = self._abbreviate(token, max_chars)
+                    if short and short.lower() not in seen:
+                        seen.add(short.lower())
+                        keywords.append(short)
+                if len(keywords) >= max_keywords:
+                    return keywords
+        return keywords
+
+    def _abbreviate(self, token: str, max_chars: int) -> str:
+        """Shorten a token to fit within max_chars while staying meaningful."""
+        if len(token) <= max_chars:
+            return token
+        if all(ord(c) < 128 for c in token):
+            upper = "".join(c for c in token if c.isupper())
+            if 2 <= len(upper) <= max_chars:
+                return upper
+        return token[:max_chars]
+
+    def _split_text_to_tokens(self, text: str) -> List[str]:
+        cleaned = self._normalize_text(text)
+        if not cleaned:
+            return []
+        parts = re.split(r"[,，;；:：/|()\[\]{}·\s\-→]+", cleaned)
+        return [p for p in parts if p]
+
+    def _compact_io(self, items: List[str], max_chars: int) -> str:
+        if not items:
+            return "—"
+        short = [self._truncate_phrase(self._normalize_text(x), max_chars) for x in items[:2]]
+        short = [s for s in short if s]
+        return "+".join(short) if short else "—"
+
+    def _truncate_phrase(self, text: str, max_chars: int) -> str:
+        text = self._normalize_text(text)
+        if len(text) <= max_chars:
+            return text
+        return text[:max_chars]
+
+    def _normalize_text(self, text: str) -> str:
+        return re.sub(r"\s+", " ", (text or "").strip())
+
+
 def test_prompt_builder():
-    """测试示例"""
     # 示例Roadmap JSON
     roadmap = {
         "title": "研究技术路线图",

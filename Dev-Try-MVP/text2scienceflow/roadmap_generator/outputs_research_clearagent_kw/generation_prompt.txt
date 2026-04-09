@@ -1,0 +1,152 @@
+# Academic Paper Figure Style
+
+1. Visual Medium & Texture
+   - Flat design
+   - Soft or no shadows
+   - Suitable for black-and-white printing
+
+2. Color System
+   - Primary: black/white/gray
+   - Accents: deep blue, deep red (for emphasis only)
+   - Low saturation for print clarity
+
+3. Typography & Layout
+   - Serif font (formal academic tone)
+   - Clear 3-level sizing hierarchy
+   - Comfortable line spacing, high readability
+
+4. Shape Language
+   - Right angles or slight rounding (professional)
+   - Large section frames
+   - Consistent border style
+
+5. Lines & Connections
+   - Medium-weight solid lines
+   - Arrow connections with clear direction
+   - High contrast
+
+6. Icon Style
+   - Simple linear icons
+   - Minimal or no decoration
+
+7. Information Structure
+   - Process or architecture layout
+   - Clear hierarchy
+   - Moderate information density
+
+8. Whitespace & Grid
+   - Strict alignment
+   - Balanced whitespace
+   - Standard margins
+
+9. Tone
+   - Academic paper figure
+   - Professional, rigorous, clear
+
+============================================================
+DIAGRAM TITLE: ClearAgent: Agentic Binary Analysis for Effective Vulnerability Detection
+LOGIC TYPE: system_architecture
+
+LAYOUT GUIDANCE:
+Layout: Central-bus architecture diagram
+- Place the central message bus / coordinator in the CENTER
+- Distribute functional modules around it (top-left, top-right, bottom-left, bottom-right)
+- Each module box shows: name (bold) + type tag + key mechanism (smaller text)
+- Use bidirectional arrows where feedback loops exist
+- Dashed arrows for verification/formal-proof edges
+
+Node text mode: KEYWORD blocks only (no paragraph sentences).
+============================================================
+CRITICAL STRUCTURE REQUIREMENTS (MUST FOLLOW EXACTLY):
+Total Components (nodes): 9
+Total Relations (edges): 11
+
+NODES:
+  [M1]
+       type=module  color=steel blue (#4A90D9)
+       BOX_LINE_1 (name): ClearAgent Agent Controller
+       BOX_LINE_2 (keywords): [ClearAgent] [Agent] [Controller] [基于链式思维提示和策略配置]
+       BOX_LINE_3 (io): IN:系统提示（问题描述与接口规格+探索策略配置 | OUT:对 Binary Inter+对系统工具（编辑器、终端等）
+  [M2]
+       type=algorithm  color=purple (#9B59B6)
+       BOX_LINE_1 (name): Exploration Strategy Engine
+       BOX_LINE_2 (keywords): [Exploration] [Strategy] [Engine] [采用分阶段的]
+       BOX_LINE_3 (io): IN:系统提示中的问题描述和期望 +当前分析上下文与探索轨迹 | OUT:下一步工具调用计划+阶段化探索策略（分阶段指定原
+  [M3]
+       type=data  color=green (#27AE60)
+       BOX_LINE_1 (name): Binary Database
+       BOX_LINE_2 (keywords): [Binary] [Database] [持久化多个二进制的多种可分析表示] [并维护它们之间的一一映射]
+       BOX_LINE_3 (io): IN:原始二进制文件+静态翻译生成的汇编代码 | OUT:函数及基本块级别的汇编、LL+跨表示的映射关系
+  [M4]
+       type=module  color=steel blue (#4A90D9)
+       BOX_LINE_1 (name): Binary Language Server
+       BOX_LINE_2 (keywords): [Binary] [Language] [Server] [Interface]
+       BOX_LINE_3 (io): IN:来自 LLM 的 Query+Binary Databas | OUT:函数签名、函数体、调用者/被+基本块体、前驱/后继信息
+  [M5]
+       type=tool  color=gray (#7F8C8D)
+       BOX_LINE_1 (name): Binary Interface Tool Set
+       BOX_LINE_2 (keywords): [Binary] [Interface] [Tool] [Set]
+       BOX_LINE_3 (io): IN:LLM 的函数调用参数（要查+名称或类型恢复请求 | OUT:Query 工具返回的结构化+Recover 工具返回的名
+  [M6]
+       type=module  color=steel blue (#4A90D9)
+       BOX_LINE_1 (name): Context Manager
+       BOX_LINE_2 (keywords): [Context] [Manager] [沿调用图和] [CFG]
+       BOX_LINE_3 (io): IN:Binary Languag+ClearAgent 在分析 | OUT:当前探索轨迹（函数级与基本块+上下文压缩与摘要后的历史信息
+  [M7]
+       type=algorithm  color=purple (#9B59B6)
+       BOX_LINE_1 (name): Static Analysis Augmentation
+       BOX_LINE_2 (keywords): [Static] [Analysis] [Augmentations] [LLVM]
+       BOX_LINE_3 (io): IN:LLVM IR 表示+Binary Databas | OUT:指针关系（points-to+污点标记和数据流信息
+  [M8]
+       type=tool  color=gray (#7F8C8D)
+       BOX_LINE_1 (name): External System Tools
+       BOX_LINE_2 (keywords): [External] [System] [Tools] [提供文本编辑、终端、文件系统和网络访问等通用工具]
+       BOX_LINE_3 (io): IN:Agent 生成的命令或脚本+配置文件路径与关键字 | OUT:PoC 脚本文件与执行结果+对配置和环境的搜索结果
+  [M9]
+       type=module  color=steel blue (#4A90D9)
+       BOX_LINE_1 (name): LLM Reasoning Core
+       BOX_LINE_2 (keywords): [LLM] [Reasoning] [Core] [使用通用大模型（如]
+       BOX_LINE_3 (io): IN:系统提示与问题描述+Binary Interfa | OUT:对 Binary Inter+对代码片段和语义的自然语言分
+
+EDGES (directed, labeled):
+  Binary Database --[dependency: "依赖/多格式二进制表示与元"]--> Binary Language Server   (solid arrow)
+  Binary Language Server --[dependency: "依赖/工具实现支撑接口能力"]--> Binary Interface Tool Set   (solid arrow)
+  Static Analysis Augmentation --[dependency: "依赖/静态分析语义元数据"]--> Binary Language Server   (solid arrow)
+  ClearAgent Agent Controller --[control: "控制/系统提示与目标任务"]--> LLM Reasoning Core   (solid arrow with label, distinct color)
+  Exploration Strategy Engine --[control: "控制/探索策略与阶段规划"]--> LLM Reasoning Core   (solid arrow with label, distinct color)
+  LLM Reasoning Core --[control: "控制/Query/Reco"]--> Binary Interface Tool Set   (solid arrow with label, distinct color)
+  Binary Interface Tool Set --[feedback: "反馈/代码信息与摘要记录到"]--> Context Manager   (curved dashed arrow)
+  Context Manager --[dependency: "依赖/上下文与探索轨迹供推"]--> LLM Reasoning Core   (solid arrow)
+  LLM Reasoning Core --[control: "控制/PoC 构造与执行命"]--> External System Tools   (solid arrow with label, distinct color)
+  External System Tools --[feedback: "反馈/PoC 执行结果与运"]--> LLM Reasoning Core   (curved dashed arrow)
+  External System Tools --[verification: "验证/漏洞触发与 PoC "]--> ClearAgent Agent Controller   (dashed arrow, distinct color (e.g. red or orange))
+
+CAPTION / SUBTITLE:
+  提出一个新的 agentic 二进制分析框架 ClearAgent，通过为 LLM 提供友好的二进制接口和上下文感知的探索策略，实现对二进制漏洞的有效发现和基于具体输入的验证。
+============================================================
+VISUAL REQUIREMENTS:
+1. Each node MUST use compact keyword box format:
+   - Line 1: short module name
+   - Line 2: 2-4 keyword chips in brackets
+   - Line 3: IN/OUT short phrases
+   - NO long sentence paragraphs inside node boxes
+2. Every directed arrow MUST carry its semantic label
+3. Verification edges: dashed arrow style
+4. Feedback edges: curved arrow style
+5. Control edges: solid, with label clearly visible
+6. Component type color coding:
+  - module: steel blue (#4A90D9)
+  - algorithm: purple (#9B59B6)
+  - data: green (#27AE60)
+  - protocol: orange (#E67E22)
+  - tool: gray (#7F8C8D)
+  - metric: teal (#16A085)
+7. Relation arrow style guide:
+  - causal: solid arrow, bold
+  - dependency: solid arrow
+  - control: solid arrow with label, distinct color
+  - feedback: curved dashed arrow
+  - verification: dashed arrow, distinct color (e.g. red or orange)
+8. Layout must clearly show causal/logic chain from left/top to right/bottom
+9. Output: clean, publication-quality, suitable for academic paper figures
+10. High resolution, white or light-gray background

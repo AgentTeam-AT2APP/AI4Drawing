@@ -7,9 +7,13 @@ import os
 from typing import List, Dict, Any, Optional
 
 from openai import OpenAI
-from .schemas import Roadmap, CenterGroup, RoadmapItem, FlexibleRoadmap
-from .prompts import build_extraction_prompt, build_flexible_prompt
-from uniapi_curl_client import UniAPICurlClient, use_curl_fallback
+from .schemas import Roadmap, CenterGroup, RoadmapItem, FlexibleRoadmap, ResearchLogic
+from .prompts import build_extraction_prompt, build_flexible_prompt, build_research_logic_prompt
+from uniapi_curl_client import (
+    UniAPICurlClient,
+    normalize_api_base_url,
+    use_curl_fallback,
+)
 
 
 class StructuredExtractor:
@@ -26,27 +30,24 @@ class StructuredExtractor:
         Initialize the extractor.
 
         Args:
-            api_key: API key (defaults to UNIAPI_API_KEY)
-            base_url: API base URL (defaults to UNIAPI_API_URL)
+            api_key: API key (defaults to DOUBAO_API_KEY)
+            base_url: API base URL (defaults to DOUBAO_API_URL)
             model: Model name (default: gpt-4o)
             use_curl: Use `curl` fallback client (default: env UNIAPI_USE_CURL)
         """
-        self.api_key = api_key or os.getenv("UNIAPI_API_KEY")
-        self.base_url = base_url or os.getenv("UNIAPI_API_URL")
+        # self.api_key = api_key or os.getenv("UNIAPI_API_KEY")
+        # self.base_url = base_url or os.getenv("UNIAPI_API_URL")
+        self.api_key = api_key or os.getenv("DOUBAO_API_KEY")
+        self.base_url = base_url or os.getenv("DOUBAO_API_URL")
 
         if not self.api_key:
-            raise ValueError("UNIAPI_API_KEY not found. Set env variable or pass api_key parameter.")
+            raise ValueError("DOUBAO_API_KEY not found. Set env variable or pass api_key parameter.")
         if not self.base_url:
-            raise ValueError("UNIAPI_API_URL not found. Set env variable or pass base_url parameter.")
+            raise ValueError("DOUBAO_API_URL not found. Set env variable or pass base_url parameter.")
 
         self.use_curl = use_curl_fallback() if use_curl is None else bool(use_curl)
 
-        # Ensure base_url ends with /v1 if not already present
-        if not self.base_url.endswith('/v1'):
-            if not self.base_url.endswith('/'):
-                self.base_url += '/v1'
-            else:
-                self.base_url += 'v1'
+        self.base_url = normalize_api_base_url(self.base_url)
 
         self.client = OpenAI(api_key=self.api_key, base_url=self.base_url)
         self.curl_client = UniAPICurlClient(api_key=self.api_key, base_url=self.base_url)
@@ -224,6 +225,118 @@ class StructuredExtractor:
 
         print("✅ 灵活抽取完成!")
         return roadmap
+
+    def extract_research_logic(
+        self,
+        method_text: str,
+        examples: Optional[List[Dict[Any, Any]]] = None,
+    ) -> ResearchLogic:
+        """
+        Extract research logic structure from a paper/technical report (v3).
+
+        Args:
+            method_text: Raw paper/document text
+            examples: Optional few-shot examples (ResearchLogic JSON dicts)
+
+        Returns:
+            Validated ResearchLogic object with consistency_checks populated
+        """
+        # Step 1: Build research logic prompt
+        print("[1/5] 构建科研逻辑 Prompt...")
+        prompt = build_research_logic_prompt(method_text, examples)
+        print(f"  Prompt length: {len(prompt)} chars")
+
+        # Step 2: Call LLM
+        print("[2/5] 调用 LLM（研究逻辑提取）...")
+        try:
+            if self.use_curl:
+                content = self.curl_client.chat_completions(
+                    model=self.model,
+                    messages=[{"role": "user", "content": prompt}],
+                    max_tokens=8000,
+                    temperature=0.0,
+                    response_format={"type": "json_object"},
+                )
+            else:
+                response = self.client.chat.completions.create(
+                    model=self.model,
+                    messages=[{"role": "user", "content": prompt}],
+                    max_tokens=8000,
+                    temperature=0.0,
+                    response_format={"type": "json_object"},
+                )
+                content = response.choices[0].message.content
+        except Exception as e:
+            print(f"  LLM 调用失败: {e}")
+            raise
+
+        print("  LLM 返回成功")
+
+        # Step 3: Parse JSON
+        print("[3/5] 解析 JSON...")
+        try:
+            logic_dict = json.loads(content)
+        except json.JSONDecodeError as e:
+            print(f"  JSON 解析失败: {e}")
+            print(f"  Raw content preview: {content[:300] if content else 'NONE'}")
+            raise
+
+        # Step 4: Pydantic validation
+        print("[4/5] Pydantic 校验 ResearchLogic...")
+        try:
+            logic = ResearchLogic(**logic_dict)
+        except Exception as e:
+            print(f"  Schema 校验失败: {e}")
+            raise
+
+        # Step 5: Auto-populate consistency_checks + run validators
+        print("[5/5] 填充一致性检查并运行校验...")
+        logic = self._populate_consistency_checks(logic)
+
+        from extractors.validators import validate_research_logic
+        report = validate_research_logic(logic)
+        if not report.all_ok:
+            print("  Validation warnings:")
+            print(report.summary())
+        else:
+            print("  All validation checks passed.")
+
+        print("科研逻辑抽取完成!")
+        return logic
+
+    def _populate_consistency_checks(self, logic: ResearchLogic) -> ResearchLogic:
+        """Auto-populate consistency_checks based on extracted data."""
+        component_ids = logic.get_component_ids()
+        result_ids = logic.get_result_ids()
+
+        # Dangling nodes: components not referenced by any relation
+        referenced = set()
+        for rel in logic.relations:
+            referenced.add(rel.source_id)
+            referenced.add(rel.target_id)
+        dangling = sorted(component_ids - referenced)
+
+        # Missing evidence claims: supported_by refs non-existent result ids
+        missing_evidence = []
+        for claim in logic.claims:
+            for ref_id in claim.supported_by:
+                if ref_id not in result_ids:
+                    missing_evidence.append(claim.id)
+                    break
+
+        # Preserve any unresolved_terms already set by LLM
+        existing_unresolved = logic.consistency_checks.unresolved_terms
+
+        logic.consistency_checks.dangling_nodes = dangling
+        logic.consistency_checks.missing_evidence_claims = missing_evidence
+        logic.consistency_checks.unresolved_terms = existing_unresolved
+
+        if dangling:
+            print(f"  Dangling nodes: {dangling}")
+        if missing_evidence:
+            print(f"  Missing evidence claims: {missing_evidence}")
+
+        return logic
 
     def _validate_and_fix(self, roadmap: Roadmap, text: str) -> Roadmap:
         """

@@ -1,0 +1,44 @@
+# Academic Paper Figure Style
+
+1. Visual Medium & Texture
+   - Flat design
+   - Soft or no shadows
+   - Suitable for black-and-white printing
+
+2. Color System
+   - Primary: black/white/gray
+   - Accents: deep blue, deep red (for emphasis only)
+   - Low saturation for print clarity
+
+3. Typography & Layout
+   - Serif font (formal academic tone)
+   - Clear 3-level sizing hierarchy
+   - Comfortable line spacing, high readability
+
+4. Shape Language
+   - Right angles or slight rounding (professional)
+   - Large section frames
+   - Consistent border style
+
+5. Lines & Connections
+   - Medium-weight solid lines
+   - Arrow connections with clear direction
+   - High contrast
+
+6. Icon Style
+   - Simple linear icons
+   - Minimal or no decoration
+
+7. Information Structure
+   - Process or architecture layout
+   - Clear hierarchy
+   - Moderate information density
+
+8. Whitespace & Grid
+   - Strict alignment
+   - Balanced whitespace
+   - Standard margins
+
+9. Tone
+   - Academic paper figure
+   - Professional, rigorous, clear

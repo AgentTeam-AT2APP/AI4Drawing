@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "title": "ClearAgent: Agentic Binary Analysis for Effective Vulnerability Detection",
+    "domain": "security",
+    "logic_type": "system_architecture"
+  },
+  "problem": {
+    "context": "静态二进制分析是检测二进制漏洞的有效技术，但传统方法存在翻译和分析的局限性，近期利用大语言模型（LLMs）的方法也有不足，现有二进制分析代理也存在问题。",
+    "gap": "传统方法受二进制翻译和静态分析固有局限影响，LLMs用于漏洞检测有幻觉、检索不准确和指导不足问题，现有分析代理代码表示不友好且LLMs自我反思能力有限。",
+    "objective": "设计一个新的代理式二进制分析框架ClearAgent，提供LLM友好和分析器友好的工具，实现有效漏洞检测。"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "ClearAgent框架能有效检测二进制代码中的漏洞",
+      "supported_by": [
+        "R1"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "M1",
+      "name": "ClearAgent框架",
+      "type": "module",
+      "inputs": [
+        "系统提示",
+        "探索策略",
+        "二进制文件"
+      ],
+      "outputs": [
+        "验证后的漏洞报告和PoC"
+      ],
+      "mechanism": "配置系统提示和探索策略，LLMs通过调用二进制接口工具和其他系统工具进行迭代探索，根据上下文指导行动，最终生成漏洞报告和PoC。",
+      "sub_steps": [
+        {
+          "label": "策略配置",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "工具调用",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "报告生成",
+          "relation_to_next": null
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "二进制数据库",
+      "type": "data",
+      "inputs": [
+        "二进制文件"
+      ],
+      "outputs": [
+        "汇编代码",
+        "LLVM IR",
+        "伪C代码"
+      ],
+      "mechanism": "将二进制文件静态翻译为汇编代码和LLVM IR，并按需将LLVM IR反编译为伪C代码。",
+      "sub_steps": [
+        {
+          "label": "静态翻译",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "IR反编译",
+          "relation_to_next": null
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "二进制语言服务器",
+      "type": "module",
+      "inputs": [
+        "LLMs的函数调用请求"
+      ],
+      "outputs": [
+        "查询或恢复结果"
+      ],
+      "mechanism": "通过二进制接口提供查询和恢复工具，处理LLMs的函数调用。",
+      "sub_steps": [
+        {
+          "label": "请求接收",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "工具执行",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "结果返回",
+          "relation_to_next": null
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "上下文管理器",
+      "type": "module",
+      "inputs": [
+        "二进制语言服务器的摘要和跟踪信息"
+      ],
+      "outputs": [
+        "指导LLMs下一步行动的上下文信息"
+      ],
+      "mechanism": "记录探索跟踪信息，根据经验策略为LLMs提供上下文指导。",
+      "sub_steps": [
+        {
+          "label": "信息记录",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "策略分析",
+          "relation_to_next": "sequential"
+        },
+        {
+          "label": "指导输出",
+          "relation_to_next": null
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "source_id": "M1",
+      "target_id": "M2",
+      "relation_type": "dependency",
+      "label": "二进制数据"
+    },
+    {
+      "source_id": "M1",
+      "target_id": "M3",
+      "relation_type": "control",
+      "label": "函数调用请求"
+    },
+    {
+      "source_id": "M3",
+      "target_id": "M1",
+      "relation_type": "feedback",
+      "label": "查询或恢复结果"
+    },
+    {
+      "source_id": "M3",
+      "target_id": "M4",
+      "relation_type": "dependency",
+      "label": "摘要和跟踪信息"
+    },
+    {
+      "source_id": "M4",
+      "target_id": "M1",
+      "relation_type": "control",
+      "label": "上下文指导"
+    },
+    {
+      "source_id": "M1",
+      "target_id": "M1",
+      "relation_type": "verification",
+      "label": "漏洞验证"
+    }
+  ],
+  "evaluation": {
+    "setup": "在NYU CTF基准和一个IoT固件上进行初步评估。",
+    "metrics": [
+      "漏洞检测准确率"
+    ],
+    "baselines": [],
+    "results": [
+      {
+        "id": "R1",
+        "metric": "漏洞检测准确率",
+        "value": "展示了ClearAgent的潜力",
+        "baseline": null
+      }
+    ]
+  },
+  "limitations": [
+    "未明确评估场景是否能完全代表所有真实世界的二进制分析任务",
+    "未提及框架在处理极端复杂二进制代码时的性能表现"
+  ],
+  "consistency_checks": {
+    "unresolved_terms": [],
+    "dangling_nodes": [],
+    "missing_evidence_claims": []
+  }
+}

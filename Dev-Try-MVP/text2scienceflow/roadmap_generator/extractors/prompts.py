@@ -352,6 +352,295 @@ def _format_flexible_examples(examples: List[Dict[Any, Any]]) -> str:
     return "\n\n".join(formatted)
 
 
+# ---------------------------------------------------------------------------
+# v3: Research logic extraction prompt
+# ---------------------------------------------------------------------------
+
+def build_research_logic_prompt(
+    method_text: str,
+    examples: List[Dict[Any, Any]] | None = None,
+) -> str:
+    """
+    Build a research-mode extraction prompt (v3).
+
+    Extracts the logical reasoning chain of a paper/technical report:
+    problem → components → relations → evaluation → claims.
+    Output validates against the ResearchLogic Pydantic schema.
+
+    Args:
+        method_text: Full paper/doc text (first 12000 chars used)
+        examples: Optional few-shot examples (ResearchLogic JSON dicts)
+
+    Returns:
+        Complete prompt string
+    """
+    schema_doc = _build_research_schema_doc()
+    rules = _build_research_rules()
+    example_str = _format_research_examples(examples or _get_research_examples())
+
+    prompt = f"""你是一个科研论文逻辑结构分析专家。
+
+{schema_doc}
+
+{rules}
+
+{'='*60}
+FEW-SHOT EXAMPLES:
+{'='*60}
+
+{example_str}
+
+{'='*60}
+INPUT TEXT (first 12000 chars):
+{'='*60}
+
+\"\"\"
+{method_text[:12000]}
+\"\"\"
+
+{'='*60}
+OUTPUT REQUIREMENTS:
+{'='*60}
+
+1. 输出纯 JSON，不要任何解释性文字或 markdown 代码块
+2. 严格按照上方 Schema 的字段名和类型
+3. components 中所有 id 必须全局唯一（建议 M1/M2… 或 A1/A2… 等前缀）
+4. relations 中的 source_id / target_id 必须来自 components 的 id
+5. claims 的 supported_by 中的每个 id 必须来自 evaluation.results 的 id
+6. consistency_checks 根据你的分析自动填入（找不到就留空列表）
+7. logic_type 必须从以下选一：system_architecture / method_verification / protocol_upgrade / experimental_pipeline / survey_taxonomy / custom
+8. relation_type 必须从以下选一：causal / dependency / control / feedback / verification
+9. component.type 必须从以下选一：module / algorithm / data / protocol / metric / tool
+10. 每个 component 必须包含 2-4 个 sub_steps，label 为 2-6 字短标签
+11. sub_steps.relation_to_next 必须从以下选一：sequential / parallel / branch / merge / null（最后一个必须为 null）
+
+Output JSON only:
+"""
+    return prompt
+
+
+def _build_research_schema_doc() -> str:
+    return """OUTPUT JSON SCHEMA (ResearchLogic):
+
+{
+  "meta": {
+    "title": "论文/文档标题",
+    "domain": "研究领域（如 systems / NLP / CV / security / education 等）",
+    "logic_type": "system_architecture | method_verification | protocol_upgrade | experimental_pipeline | survey_taxonomy | custom"
+  },
+  "problem": {
+    "context": "研究背景与动机（1-3句）",
+    "gap": "当前技术/研究的不足或空白（1-2句）",
+    "objective": "本研究的具体目标（1-2句）"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "核心主张或假设的陈述",
+      "supported_by": ["R1", "R2"]  // evaluation.results 中的 id
+    }
+  ],
+  "components": [
+    {
+      "id": "M1",
+      "name": "组件名称",
+      "type": "module | algorithm | data | protocol | metric | tool",
+      "inputs": ["输入数据或信号描述"],
+      "outputs": ["输出数据或信号描述"],
+      "mechanism": "关键机制或算法简述（1-2句，可选）",
+      "sub_steps": [
+        {"label": "步骤A", "relation_to_next": "sequential"},
+        {"label": "步骤B", "relation_to_next": "parallel"},
+        {"label": "步骤C", "relation_to_next": null}
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "source_id": "M1",
+      "target_id": "M2",
+      "relation_type": "causal | dependency | control | feedback | verification",
+      "label": "边标签，如 '升级指令' / '日志数据' / '形式化验证'（可选）"
+    }
+  ],
+  "evaluation": {
+    "setup": "实验设置描述（数据集、平台、环境等）",
+    "metrics": ["指标名称1", "指标名称2"],
+    "baselines": ["对比方法1", "对比方法2"],
+    "results": [
+      {
+        "id": "R1",
+        "metric": "指标名称",
+        "value": "结果数值或描述",
+        "baseline": "对比的 baseline（可选）"
+      }
+    ]
+  },
+  "limitations": [
+    "局限条件或失效场景描述"
+  ],
+  "consistency_checks": {
+    "unresolved_terms": ["使用不一致或未定义的术语"],
+    "dangling_nodes": ["未被任何 relation 引用的 component id"],
+    "missing_evidence_claims": ["supported_by 引用了不存在 result id 的 claim id"]
+  }
+}"""
+
+
+def _build_research_rules() -> str:
+    return """EXTRACTION RULES:
+
+【逻辑链完整性】
+1. 必须存在从"问题"到"验证"的完整链路：
+   problem.gap → 至少一个 component → 至少一个 relation → evaluation
+2. 至少有一条 verification 类型的 relation（说明有验证步骤）
+3. 若论文有实验，evaluation.results 不能为空
+
+【关系语义精确性】
+4. causal：A 是 B 的直接原因或触发条件
+5. dependency：B 的执行依赖 A 的输出（数据/结果依赖）
+6. control：A 发出指令/信号控制 B 的行为
+7. feedback：B 向 A 返回结果、状态或监控数据
+8. verification：A 对 B 进行形式化验证、测试或评估
+
+【组件粒度】
+9. 粒度以"可在图中作为独立节点"为准
+10. 过细的实现细节合并为一个组件；过粗的"整个系统"应拆分
+11. 每个 component 的 mechanism 字段尽量填写核心算法/技术简述
+
+【精简原则】
+12. claims 控制在 1-4 个（只保留论文核心主张）
+13. components 控制在 4-15 个（忠实原文，不臆造）
+14. limitations 控制在 1-5 条（来自论文明确表述或合理推断）
+
+【术语一致性】
+15. 同一个组件或概念在整个 JSON 中使用相同名称
+16. 若发现不一致，统一后放入 consistency_checks.unresolved_terms
+
+【子步骤提取（sub_steps）— 非常重要】
+17. 每个 component 必须包含 2-4 个 sub_steps，从 mechanism 中提炼核心处理步骤
+18. sub_steps.label 必须是 2-6 个中文字或一个短英文术语（如"反编译""IR分析""PoC生成"），绝不是整句话
+19. sub_steps 不是简单拆分组件名的词语，而是组件内部真正的处理流程或核心概念
+20. relation_to_next 必须真实反映步骤间的逻辑关系：
+    - sequential：步骤A的输出是步骤B的输入（如"解析 → 转换 → 输出"）
+    - parallel：步骤A和步骤B是并行或并列的概念（如"精度 | 召回"）
+    - branch：步骤A之后有分支选择（如"匹配成功 -?> 路径A / 路径B"）
+    - merge：多个步骤汇聚为一个结果（如"特征A + 特征B → 融合"）
+21. 最后一个 sub_step 的 relation_to_next 必须为 null
+22. 示例 — 对于 mechanism="采用现有静态翻译与反编译技术将二进制映射到 LLVM IR，需要时生成伪 C 代码"，好的 sub_steps 是：
+    [{"label": "反汇编", "relation_to_next": "sequential"},
+     {"label": "IR映射", "relation_to_next": "branch"},
+     {"label": "伪C生成", "relation_to_next": null}]
+    不好的 sub_steps 是：
+    [{"label": "Static", "relation_to_next": "sequential"},
+     {"label": "Binary", "relation_to_next": "sequential"},
+     {"label": "Transl", "relation_to_next": null}]"""
+
+
+def _get_research_examples() -> List[Dict[Any, Any]]:
+    """Built-in few-shot examples for research logic extraction."""
+    return [
+        {
+            "input_summary": "一篇关于在轨卫星软件高可靠升级协议的论文，使用 ZeroMQ 总线集成多个模块，并通过形式化方法验证协议正确性。",
+            "output_json": {
+                "meta": {
+                    "title": "基于 ZeroMQ 的在轨软件高可靠升级协议",
+                    "domain": "systems",
+                    "logic_type": "system_architecture"
+                },
+                "problem": {
+                    "context": "卫星在轨运行期间需对星载软件进行升级，传统方法可靠性不足。",
+                    "gap": "缺乏在轨升级协议的形式化验证手段，升级过程存在状态不一致风险。",
+                    "objective": "设计一套基于消息总线的高可靠升级协议并进行形式化离线验证。"
+                },
+                "claims": [
+                    {
+                        "id": "C1",
+                        "statement": "所提协议可在 Z3 形式化验证框架下证明其状态转换的正确性。",
+                        "supported_by": ["R1"]
+                    }
+                ],
+                "components": [
+                    {"id": "M1", "name": "ZeroMQ 消息总线", "type": "module",
+                     "inputs": ["升级指令", "遥测数据"], "outputs": ["分发消息"],
+                     "mechanism": "发布-订阅模式实现模块间解耦通信",
+                     "sub_steps": [
+                         {"label": "发布订阅", "relation_to_next": "sequential"},
+                         {"label": "消息路由", "relation_to_next": "sequential"},
+                         {"label": "解耦分发", "relation_to_next": None}
+                     ]},
+                    {"id": "M2", "name": "RUPS 升级协议状态机", "type": "protocol",
+                     "inputs": ["地面升级指令"], "outputs": ["升级结果", "升级过程监控"],
+                     "mechanism": "有限状态机定义合法升级状态转换序列",
+                     "sub_steps": [
+                         {"label": "指令解析", "relation_to_next": "sequential"},
+                         {"label": "状态转换", "relation_to_next": "sequential"},
+                         {"label": "结果上报", "relation_to_next": None}
+                     ]},
+                    {"id": "M3", "name": "Z3 形式化验证器", "type": "tool",
+                     "inputs": ["协议状态机规范"], "outputs": ["验证报告"],
+                     "mechanism": "SMT 求解器对协议属性进行离线验证",
+                     "sub_steps": [
+                         {"label": "规范建模", "relation_to_next": "sequential"},
+                         {"label": "SMT求解", "relation_to_next": "sequential"},
+                         {"label": "属性判定", "relation_to_next": None}
+                     ]},
+                    {"id": "M4", "name": "CSE 仿真环境", "type": "module",
+                     "inputs": ["硬件状态数据"], "outputs": ["物理仿真结果"],
+                     "mechanism": "提供完善的仿真运行时支撑",
+                     "sub_steps": [
+                         {"label": "硬件建模", "relation_to_next": "parallel"},
+                         {"label": "运行仿真", "relation_to_next": "sequential"},
+                         {"label": "结果采集", "relation_to_next": None}
+                     ]}
+                ],
+                "relations": [
+                    {"source_id": "M1", "target_id": "M2", "relation_type": "control",
+                     "label": "地面升级指令"},
+                    {"source_id": "M2", "target_id": "M1", "relation_type": "feedback",
+                     "label": "升级结果与监控"},
+                    {"source_id": "M3", "target_id": "M2", "relation_type": "verification",
+                     "label": "Z3 离线形式化验证"},
+                    {"source_id": "M4", "target_id": "M1", "relation_type": "dependency",
+                     "label": "实时遥测数据"}
+                ],
+                "evaluation": {
+                    "setup": "在 CSE 仿真平台上运行升级协议，同时用 Z3 对协议状态机进行离线验证。",
+                    "metrics": ["状态转换正确率", "升级成功率", "形式化验证覆盖率"],
+                    "baselines": ["传统直接刷写方法"],
+                    "results": [
+                        {"id": "R1", "metric": "形式化验证覆盖率",
+                         "value": "所有关键状态转换均通过 Z3 验证", "baseline": None}
+                    ]
+                },
+                "limitations": [
+                    "形式化验证基于离线模型，未覆盖运行时硬件异常场景",
+                    "当前实现针对特定硬件平台，跨平台适配需额外工作"
+                ],
+                "consistency_checks": {
+                    "unresolved_terms": [],
+                    "dangling_nodes": [],
+                    "missing_evidence_claims": []
+                }
+            }
+        }
+    ]
+
+
+def _format_research_examples(examples: List[Dict[Any, Any]]) -> str:
+    formatted = []
+    for i, example in enumerate(examples, 1):
+        summary = example.get("input_summary", "")
+        output_json = example.get("output_json", {})
+        example_json = json.dumps(output_json, indent=2, ensure_ascii=False)
+        formatted.append(
+            f"Example {i}:\n\n"
+            f"Input Summary:\n\"\"\"{summary}\"\"\"\n\n"
+            f"Output JSON:\n{example_json}"
+        )
+    return "\n\n".join(formatted)
+
+
 if __name__ == "__main__":
     # Test prompt generation
     test_text = "这是一个测试方法文本。"

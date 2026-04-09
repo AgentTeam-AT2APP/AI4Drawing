@@ -1,0 +1,38 @@
+# Engineering Report Style (Reference)
+
+1. Visual Medium & Texture
+   - Flat vector style
+   - Minimal shadows, clean edges
+
+2. Color System
+   - Light background + thin colored borders
+   - Low saturation with restrained accents (blue/green/orange/red zones)
+
+3. Typography & Layout
+   - Sans-serif font
+   - Bold titles, clear hierarchy
+
+4. Shape Language
+   - Consistent rounded-rectangle cards
+   - Clear section blocks
+
+5. Lines & Connections
+   - Thin strokes
+   - Straight arrows with clear direction
+
+6. Icons & Illustration
+   - Linear icons
+   - Consistent line weight, light decoration
+
+7. Information Structure & Narrative
+   - Logical and well organized
+   - Clear structure and hierarchy
+   - Concise yet insightful
+
+8. Whitespace & Grid
+   - Strict grid alignment
+   - Balanced whitespace
+
+9. Tone & Scene Tag
+   - Engineering architecture infographic
+   - Enterprise technical report style

@@ -72,8 +72,8 @@ fi
 
 # 5. 端到端测试（需要 API）
 echo -e "\n[5/5] 端到端测试..."
-if [ -z "$UNIAPI_API_KEY" ] || [ -z "$UNIAPI_API_URL" ]; then
-  echo "  ⚠️  未设置 UNIAPI_API_KEY / UNIAPI_API_URL，跳过端到端测试"
+if [ -z "$DOUBAO_API_KEY" ] || [ -z "$DOUBAO_API_URL" ]; then
+  echo "  ⚠️  未设置 DOUBAO_API_KEY / DOUBAO_API_URL，跳过端到端测试"
 else
   pytest tests/test_end_to_end_v2.py -v -s
 fi

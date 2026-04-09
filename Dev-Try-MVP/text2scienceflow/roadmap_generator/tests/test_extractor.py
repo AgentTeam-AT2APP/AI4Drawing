@@ -12,15 +12,15 @@ from extractors.schemas import Roadmap
 
 
 @pytest.mark.skipif(
-    not os.getenv("UNIAPI_API_KEY") or not os.getenv("UNIAPI_API_URL"),
-    reason="API keys not configured (set UNIAPI_API_KEY and UNIAPI_API_URL)"
+    not os.getenv("DOUBAO_API_KEY") or not os.getenv("DOUBAO_API_URL"),
+    reason="API keys not configured (set DOUBAO_API_KEY and DOUBAO_API_URL)"
 )
 def test_extract_example():
     """Test extracting roadmap from example text."""
 
     # Get API credentials from environment
-    api_key = os.getenv("UNIAPI_API_KEY")
-    base_url = os.getenv("UNIAPI_API_URL")
+    api_key = os.getenv("DOUBAO_API_KEY")
+    base_url = os.getenv("DOUBAO_API_URL")
 
     # Create extractor
     extractor = StructuredExtractor(api_key, base_url, model="gpt-5.1")

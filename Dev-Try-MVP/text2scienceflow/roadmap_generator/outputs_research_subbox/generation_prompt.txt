@@ -1,0 +1,156 @@
+# Academic Paper Figure Style
+
+1. Visual Medium & Texture
+   - Flat design
+   - Soft or no shadows
+   - Suitable for black-and-white printing
+
+2. Color System
+   - Primary: black/white/gray
+   - Accents: deep blue, deep red (for emphasis only)
+   - Low saturation for print clarity
+
+3. Typography & Layout
+   - Serif font (formal academic tone)
+   - Clear 3-level sizing hierarchy
+   - Comfortable line spacing, high readability
+
+4. Shape Language
+   - Right angles or slight rounding (professional)
+   - Large section frames
+   - Consistent border style
+
+5. Lines & Connections
+   - Medium-weight solid lines
+   - Arrow connections with clear direction
+   - High contrast
+
+6. Icon Style
+   - Simple linear icons
+   - Minimal or no decoration
+
+7. Information Structure
+   - Process or architecture layout
+   - Clear hierarchy
+   - Moderate information density
+
+8. Whitespace & Grid
+   - Strict alignment
+   - Balanced whitespace
+   - Standard margins
+
+9. Tone
+   - Academic paper figure
+   - Professional, rigorous, clear
+
+============================================================
+DIAGRAM TITLE: ClearAgent: Agentic Binary Analysis for Effective Vulnerability Detection
+LOGIC TYPE: system_architecture
+
+LAYOUT GUIDANCE:
+Layout: Central-bus architecture diagram
+- Place the central message bus / coordinator in the CENTER
+- Distribute functional modules around it (top-left, top-right, bottom-left, bottom-right)
+- Each module box shows: name (bold) + type tag + key mechanism (smaller text)
+- Use bidirectional arrows where feedback loops exist
+- Dashed arrows for verification/formal-proof edges
+
+CRITICAL NODE RENDERING RULE:
+Each component is a CONTAINER BOX with a title bar at top.
+Inside each container, draw 2-4 SMALL SUB-BOXES (keyword chips).
+Sub-boxes contain short keywords (2-6 chars each), NOT sentences.
+If sub-boxes have a logical order, connect them with INTERNAL ARROWS inside the container.
+If sub-boxes are parallel concepts, place them side-by-side without arrows.
+Below the sub-boxes, show a one-line summary text (mechanism description).
+NO paragraph text anywhere. Every piece of information uses a sub-box or short label.
+============================================================
+CRITICAL STRUCTURE REQUIREMENTS (MUST FOLLOW EXACTLY):
+Total Components (nodes): 8
+Total Relations (edges): 14
+
+COMPONENT NODES (each is a CONTAINER with internal sub-boxes):
+  CONTAINER [M1]: System Prompt & Exploration   (data, green (#27AE60))
+    SUB-BOXES inside this container:
+      [System] --> [Prompt] --> [Explor] --> [Strate]
+    SUMMARY: 使用链式思维提示对探索策略进行自然语言描
+  CONTAINER [M2]: General-purpose LLMs with To  (module, steel blue (#4A90D9))
+    SUB-BOXES inside this container:
+      [Genera] --> [purpos] --> [LLMs] --> [Tool]
+    SUMMARY: 基于 GPT-4、Claude 等通用 
+  CONTAINER [M3]: Binary Database  (data, green (#27AE60))
+    SUB-BOXES inside this container:
+      [Binary] --> [Databa] --> [将导入的多个] --> [LLVM]
+    SUMMARY: 将导入的多个二进制静态翻译为汇编和 LL
+  CONTAINER [M4]: Static Binary Translator & D  (tool, gray (#7F8C8D))
+    SUB-BOXES inside this container:
+      [Static] --> [Binary] --> [Transl] --> [Decomp]
+    SUMMARY: 采用现有静态翻译与反编译技术将二进制映射
+  CONTAINER [M5]: Static Analysis Engine & Met  (module, steel blue (#4A90D9))
+    SUB-BOXES inside this container:
+      [Static] --> [Analys] --> [Engine] --> [Metada]
+    SUMMARY: 在 LLVM IR 上高效执行静态分析算
+  CONTAINER [M6]: Binary Language Server  (module, steel blue (#4A90D9))
+    SUB-BOXES inside this container:
+      [Binary] --> [Langua] --> [Server] --> [Query]
+    SUMMARY: 实现 Query 与 Recover 等
+  CONTAINER [M7]: Context Manager  (module, steel blue (#4A90D9))
+    SUB-BOXES inside this container:
+      [Contex] --> [Manage] --> [围绕调用图和] --> [结合经验策略]
+    SUMMARY: 围绕调用图和控制流图记录分析路径与摘要，
+  CONTAINER [M8]: System Tools for PoC and Rep  (tool, gray (#7F8C8D))
+    SUB-BOXES inside this container:
+      [System] --> [Tools] --> [PoC] --> [Report]
+    SUMMARY: 通过操作系统提供的文本编辑、文件系统、网
+
+EDGES (directed, labeled):
+  System Prompt & Exploration  --[control: "控制/系统提示与探索策略约"]--> General-purpose LLMs with To   (solid arrow with label, distinct color)
+  Binary Database --[dependency: "依赖/提供原始二进制以生成"]--> Static Binary Translator & D   (solid arrow)
+  Static Binary Translator & D --[feedback: "反馈/将汇编/IR/伪 C"]--> Binary Database   (curved dashed arrow)
+  Binary Database --[dependency: "依赖/为静态分析提供 LL"]--> Static Analysis Engine & Met   (solid arrow)
+  Static Analysis Engine & Met --[feedback: "反馈/写回指针与污点等元数"]--> Binary Database   (curved dashed arrow)
+  General-purpose LLMs with To --[control: "控制/发起 Query/R"]--> Binary Language Server   (solid arrow with label, distinct color)
+  Binary Language Server --[dependency: "依赖/查询汇编、IR 与伪"]--> Binary Database   (solid arrow)
+  Binary Language Server --[dependency: "依赖/获取 points-"]--> Static Analysis Engine & Met   (solid arrow)
+  Binary Language Server --[feedback: "反馈/返回多格式代码与分析"]--> General-purpose LLMs with To   (curved dashed arrow)
+  Binary Language Server --[feedback: "反馈/记录摘要与探索轨迹"]--> Context Manager   (curved dashed arrow)
+  Context Manager --[feedback: "反馈/提供上下文感知的探索"]--> General-purpose LLMs with To   (curved dashed arrow)
+  General-purpose LLMs with To --[control: "控制/生成并执行 PoC "]--> System Tools for PoC and Rep   (solid arrow with label, distinct color)
+  System Tools for PoC and Rep --[feedback: "反馈/返回 PoC 执行结"]--> General-purpose LLMs with To   (curved dashed arrow)
+  System Tools for PoC and Rep --[verification: "验证/用运行时结果验证基于"]--> Binary Language Server   (dashed arrow, distinct color (e.g. red or orange))
+
+CAPTION / SUBTITLE:
+  提出 ClearAgent 这一新的 agentic 二进制分析框架，提供同时对 LLM 与分析器友好的二进制接口和上下文管理策略，实现对真实世界二进制的有效漏洞定位与验证。
+============================================================
+VISUAL REQUIREMENTS:
+1. CONTAINER NODE RENDERING (CRITICAL):
+   a. Each component is a CONTAINER BOX with a colored title bar at the top
+   b. Title bar shows: component name (bold) + type tag (small)
+   c. Inside the container: draw 2-4 SMALL ROUNDED SUB-BOXES (keyword chips)
+   d. Each sub-box contains a SHORT keyword (2-6 characters), NOT a sentence
+   e. If sub-boxes are sequential, connect them with SMALL INTERNAL ARROWS (-->) inside the container
+   f. If sub-boxes are parallel, place them SIDE-BY-SIDE without arrows
+   g. Below the sub-boxes: ONE short summary line (max 15 chars)
+   h. ABSOLUTELY NO paragraph text or long sentences inside any container
+   i. Think of each container as a mini-diagram with its own internal structure
+2. EXTERNAL ARROWS between containers MUST carry semantic labels
+3. Verification edges: dashed arrow style
+4. Feedback edges: curved arrow style
+5. Control edges: solid, with label clearly visible
+6. Component type color coding (title bar color):
+  - module: steel blue (#4A90D9)
+  - algorithm: purple (#9B59B6)
+  - data: green (#27AE60)
+  - protocol: orange (#E67E22)
+  - tool: gray (#7F8C8D)
+  - metric: teal (#16A085)
+7. Relation arrow style guide:
+  - causal: solid arrow, bold
+  - dependency: solid arrow
+  - control: solid arrow with label, distinct color
+  - feedback: curved dashed arrow
+  - verification: dashed arrow, distinct color (e.g. red or orange)
+8. Layout must clearly show causal/logic chain from left/top to right/bottom
+9. Output: clean, publication-quality, suitable for academic paper figures
+10. High resolution, white or light-gray background
+11. Sub-boxes inside containers should be visibly SMALLER than the container
+12. Internal arrows inside containers should be THINNER than external arrows
